@@ -117,7 +117,7 @@ def test_run_config_records_prompt_and_split(tmp_path, monkeypatch):
 
 
 def test_config_diff(tmp_path, monkeypatch):
-    old = train_grpo.run_config(parse(tmp_path, monkeypatch, "--model", "/mnt/data/zhenhao/grpo-passk/models/Qwen3-0.6B"))
+    old = train_grpo.run_config(parse(tmp_path, monkeypatch, "--model", "/data/grpo-passk/models/Qwen3-0.6B"))
     moved = train_grpo.run_config(parse(
         tmp_path / "other", monkeypatch, "--model", "/workspace/grpo-passk/models/Qwen3-0.6B/", "--micro-batch", "4",
         "--report-to", "wandb", "--vllm-gpu-memory-utilization", "0.5"))
@@ -136,19 +136,19 @@ def test_config_diff(tmp_path, monkeypatch):
     assert set(train_grpo.config_diff(old, edited)) == {"prompt", "eval_split_sha256"}
 
 
-# args of runs/len2k-s1/run_config.json, written on 11/20 before --loss-type and --no-vllm-is existed (the run was
+# args of runs/len2k-s1/run_config.json (paths replaced), written on 11/20 before --loss-type and --no-vllm-is existed (the run was
 # still training when they were added)
 LEN2K_S1_ARGS = {
-    "run_name": "len2k-s1", "model": "/mnt/data/zhenhao/grpo-passk/models/Qwen3-0.6B", "prompt_style": "reason",
+    "run_name": "len2k-s1", "model": "/data/grpo-passk/models/Qwen3-0.6B", "prompt_style": "reason",
     "beta": 0.0, "num_generations": 8, "temperature": 1.0, "rollouts_per_step": 256, "micro_batch": 4,
     "max_steps": 400, "save_steps": 50, "learning_rate": 1e-06, "epsilon": 0.2, "max_completion_length": 2048,
     "seed": 1, "vllm_gpu_memory_utilization": 0.3, "report_to": "none",
-    "output_root": "/mnt/data/zhenhao/grpo-passk/runs", "max_train_rows": None, "cpu": False}
+    "output_root": "/data/grpo-passk/runs", "max_train_rows": None, "cpu": False}
 
 
 def test_config_diff_fills_flags_added_later(tmp_path, monkeypatch):
     old = {"args": LEN2K_S1_ARGS, "prompt": PROMPTS["reason"],
-           "eval_split": {"path": "/home/zhenhao/grpo-passk/splits/countdown_eval.jsonl",
+           "eval_split": {"path": "/workspace/grpo-passk/splits/countdown_eval.jsonl",
                           "sha256": hashlib.sha256(EVAL_SPLIT.read_bytes()).hexdigest()}}
     assert not set(train_grpo.ADDED_ARGS) & set(old["args"])
     command = ["--run-name", "len2k-s1", "--max-completion-length", "2048", "--micro-batch", "4", "--seed", "1"]

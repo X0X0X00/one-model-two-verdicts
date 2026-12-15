@@ -19,7 +19,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-D = Path(os.environ.get("GRPO_PASSK_DATA", "/mnt/data/zhenhao/grpo-passk"))
+D = Path(os.environ.get("GRPO_PASSK_DATA", Path(__file__).resolve().parents[1] / "data"))
 OUT = ROOT / "release"
 OUTCOMES = ["correct", "wrong_value", "div_by_zero", "wrong_numbers", "malformed", "no_answer"]
 SPLITS = {}  # sha256 -> name

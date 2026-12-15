@@ -15,7 +15,7 @@ from grpo_passk import floor
 from grpo_passk.countdown import PROMPTS, build_messages, load_eval
 
 ROOT = Path(__file__).resolve().parent.parent
-BASE = Path(os.environ.get("GRPO_PASSK_DATA", "/mnt/data/zhenhao/grpo-passk")) / "models" / "Qwen3-0.6B"
+BASE = Path(os.environ.get("GRPO_PASSK_DATA", Path(__file__).resolve().parents[1] / "data")) / "models" / "Qwen3-0.6B"
 
 
 def load_script(name):

@@ -11,7 +11,7 @@ from grpo_passk.countdown import (CORRECT, COUNTDOWN_PARQUET, DEFAULT_PROMPT, DI
                                   OUTCOMES, PROMPTS, WRONG_NUMBERS, WRONG_VALUE, build_messages, countdown_reward,
                                   load_eval, load_rows, problem_key, train_rows, verify)
 
-DATA = Path(os.environ.get("GRPO_PASSK_DATA", "/mnt/data/zhenhao/grpo-passk"))
+DATA = Path(os.environ.get("GRPO_PASSK_DATA", Path(__file__).resolve().parents[1] / "data"))
 NUMS, TARGET = [44, 19, 35], 98
 SHOT_NUMS, SHOT_TARGET = [2, 9, 30, 44], 37  # the worked example inside the "shot" prompt
 # sha256 of each prompt for NUMS and TARGET. Evals and runs are compared by style, so a style's text never changes.

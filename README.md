@@ -70,7 +70,7 @@ cd one-model-two-verdicts
 scripts/bootstrap.sh                 # .venv from the lock file (PYTHON=/path/to/python3.12 to choose the interpreter)
 source .venv/bin/activate
 export PYTHONPATH=$PWD               # makes grpo_passk importable
-export GRPO_PASSK_DATA=/path/to/data # models, runs, evals and analysis outputs; set it, the scripts' default is our machine's path
+export GRPO_PASSK_DATA=/path/to/data # models, runs, evals and analysis outputs (default: data/ in this repository)
 python scripts/fetch_assets.py       # pinned models and datasets into $GRPO_PASSK_DATA
 pytest                               # unit tests
 python scripts/smoke_test.py         # CPU: the whole pipeline on a tiny random model

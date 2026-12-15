@@ -21,7 +21,7 @@ import os
 import re
 from pathlib import Path
 
-DATA = Path(os.environ.get("GRPO_PASSK_DATA", "/mnt/data/zhenhao/grpo-passk"))
+DATA = Path(os.environ.get("GRPO_PASSK_DATA", Path(__file__).resolve().parents[1] / "data"))
 DEFAULT_INPUT = DATA / "analysis" / "paper"
 DEFAULT_EVALS = DATA / "evals"
 REPO = Path(__file__).resolve().parents[1]

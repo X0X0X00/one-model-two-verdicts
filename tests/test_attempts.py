@@ -13,7 +13,7 @@ from grpo_passk.attempts import canonical, extract_attempts, final_key, summariz
 from grpo_passk.countdown import CORRECT, MALFORMED, NO_ANSWER, WRONG_VALUE
 
 NUMS, TARGET = [15, 8, 41, 77], 70
-PROBES = Path(os.environ.get("GRPO_PASSK_DATA", "/mnt/data/zhenhao/grpo-passk")) / "analysis"
+PROBES = Path(os.environ.get("GRPO_PASSK_DATA", Path(__file__).resolve().parents[1] / "data")) / "analysis"
 
 
 def texts(completion, nums=NUMS, target=TARGET):
