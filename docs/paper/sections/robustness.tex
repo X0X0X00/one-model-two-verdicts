@@ -1,0 +1,31 @@
+\section{Robustness and scope}
+\label{sec:robustness}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\figwidth]{f7_knobs}
+  \caption{Every training run against its identically prompted base: change in 4-number pass@1 (a) and pass@128 (b),
+  one point per run (single evaluations, $n = 256$, lenient), 95-percent paired problem-bootstrap intervals. Blue:
+  reasoning prompt; orange: answer-only prompt. The \QwenLarge{} answer-only base produces no answer within 64 tokens,
+  so that row is ahead by construction.}
+  \label{fig:knobs}
+\end{figure}
+
+Figure~\ref{fig:knobs} puts every training run on one axis. With the reasoning prompt, every run lies right of zero
+in both panels, including three seeds at step 3200, the continuations to step 1600, the DAPO loss
+\alt{lossDapo}{same}{(within the seed spread)}\alt{lossDapo}{differs}{(beyond the seed spread)} and \QwenLarge{}:
+no knob we varied turns expansion into narrowing, and KL only scales both gains down. With the answer-only prompt,
+every \QwenSmall{} run gains pass@1 and loses pass@128, except under the strongest KL term ($\beta = \cBetaHuge{}$),
+which keeps the base's coverage, with almost none of the gain. At \QwenLarge{}, the answer-only base produces no
+answer within 64 tokens (\nKTruncQSeventeenDirectBaseFour{} cut); the trained model still ends with one answer per
+problem (pass@1 \nKOneQSeventeenDirectFourHundredFour{}, pass@128
+\nKOneTwentyEightQSeventeenDirectFourHundredFour{}).  Table~\ref{tab:robust} (Appendix~\ref{app:robust}) adds the
+evaluation-cap, temperature\alt{ruleTen}{t1}{ (a hotter base, \cTHotA{} or \cTHotB{}, does not beat the \cTOne{}
+curve)}\alt{ruleTen}{hotter}{ (a hotter base gains at large $k$)} and prompt-only controls.
+
+\paragraph{Limits.}
+One task, one prompt per format, one learning rate, one algorithm. Every result is conditional on its token cap and
+bounded by $k \le n/2$. The candidate-level numbers rest on an automatic extractor (Appendix~\ref{app:extractor}). The
+dev split was fixed before training but also used for the pilot. We therefore registered the three headline claims
+again and tested them on 745 problems generated after training from outside the training file.
+All three hold (Appendix~\ref{app:fresh}).

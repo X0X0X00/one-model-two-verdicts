@@ -1,0 +1,66 @@
+\section{Setup and measurement}
+\label{sec:setup}
+\begin{figure}[t]
+  \centering
+  \fbox{\begin{minipage}{0.97\linewidth}\footnotesize
+  \textbf{Input} (reasoning prompt): \textit{Using the numbers [2, 46, 82, 23], write an arithmetic expression that
+  equals 36. Use each number exactly once, with only +, -, *, / and parentheses. First reason step by step: try
+  candidate expressions and check their values. Then give only the final expression inside
+  \texttt{<answer> </answer>} tags, for example \texttt{<answer>(1 + 2) / 3</answer>}.} The answer-only prompt
+  asks the model to \textit{think briefly} instead.\\[3pt]
+  \textbf{Output} (GRPO, step 400; abridged from Appendix~\ref{app:trace}):\\
+  \texttt{Let's try (2 + 46) + (82 - 23) = 48 + 59 = 107. Too big.}\\
+  \texttt{[... five more candidates ...]}\\
+  \texttt{How about (82 - 23) - (46 /2) = 59 -23 = 36. Yes! That works.}\\
+  \texttt{So the expression would be <answer>(82 - 23 - (46 / 2))</answer>}\\[3pt]
+  \textbf{Scoring.} The answer uses each number once and equals 36, so it is correct. The base sample in Appendix~\ref{app:trace} answers \texttt{(82 - 46)}: its value is 36, but it leaves out 2 and 23, so both
+  verifiers reject it.
+  \end{minipage}}
+  \caption{A 4-number Countdown problem from the evaluation split, with a trained model's answer. Each expression
+  a sample writes down and evaluates is a \emph{candidate}; pass@$k$ is the probability that at least one of $k$
+  samples is correct.}
+  \label{fig:example}
+\end{figure}
+\paragraph{Task, model, training.}
+A Countdown problem gives three or four numbers and a target; a solution is an expression over $+,-,\times,\div$
+that uses every number once and equals the target. Figure~\ref{fig:example} shows a problem, the prompt and a trained model's answer. We hold out a fixed evaluation split of \nProblemsAll{} problems
+(\nProblemsThree{} with three numbers, \nProblemsFour{} with four), deduplicated against the training problems; the
+4-number stratum is the headline, since at large $k$ almost any sampler solves the 3-number problems (Appendix~\ref{app:reach}). The \emph{strict} verifier accepts a final expression that uses exactly the given numbers
+and equals the target; the \emph{lenient} one repairs the format and applies the same test (lenient first, strict in
+parentheses). The policy is \QwenSmall{} \citep{yang2025qwen3} in non-thinking mode, trained with GRPO
+\citep{shao2024deepseekmath} in TRL \citep{vonwerra2020trl} with vLLM rollouts \citep{kwon2023vllm}: per-response
+loss, learning rate $10^{-6}$, $G = 8$ completions per prompt, 256 rollouts per step at temperature \cTrainT{}, clip
+$\epsilon = \cEps$ \citep{schulman2017ppo}, no KL term unless stated, 400 steps, binary reward from the strict
+verifier. The \emph{reasoning} prompt asks for work towards the target and a final answer in a tag (1024-token cap);
+the \emph{answer-only} prompt asks for the expression alone (64-token cap). Ablations change one thing: KL
+($\beta = \cBetaSmall$, $\cBetaLarge$), group size ($G = 4$, $16$ at the same rollouts per step), loss (DAPO
+\citep{yu2025dapo}), training cap (128 to 2048 tokens), training time (3200 steps), seed, and model (\QwenLarge{}).
+\paragraph{Evaluation and chance curves.}
+Each evaluation draws $n = 256$ samples per problem at temperature \cEvalT{}, top-$p$ \cEvalTopP{}, no top-$k$; eight
+evaluation seeds of the base and the step-400 checkpoints are pooled to $n = 2048$. The base is also decoded at
+temperature \cTOne{} with top-$p$ off, the stronger large-$k$ setting among those tested, and the trained models likewise for
+the matched comparison. We use the unbiased pass@k estimator \citep{chen2021codex}, reporting pass@k up to
+$k = n/2$. Three target-blind samplers are computed exactly for every problem: a \emph{uniform guess} over valid
+expressions; the \emph{prior sampler}, which draws an answer shape (a template with slots for the numbers in rank
+order) using its success frequency estimated on training problems; and the \emph{greedy list}, the fixed order of shapes that
+covers the most problems after each draw. The proposal's registered above-chance test (H1, Appendix~\ref{app:hypotheses}) equals coverage for a one-answer policy and is passed trivially by a policy that
+answers only after checking, so the mechanism question is asked at the candidate level.
+\paragraph{Statistics.}
+A trained model is compared with the identically decoded base on the same problems: the pass@k difference is
+paired over problems and bootstrapped within strata, with a simultaneous band over all $k$
+\citep{yang2026crossover}; the model is \emph{certified ahead} where the band lies above zero and \emph{behind}
+where it lies below, and a crossover is certified when both ranges exist. ``Gained / lost'' counts problems one
+model solves at least once in $n$ samples and the other never does, read against the same count for the base
+against itself across evaluation seeds. The exchange rate $k_{\mathrm{eq}}(k)/k$ is the number of base samples
+that match $k$ trained samples. Training seeds are the unit of replication: effects are seed means with $t$
+intervals, ablation effects are claimed only beyond the seed spread, and nine confirmatory endpoints fixed
+before the data (Appendix~\ref{app:stats}) are tested with a Holm correction.
+\paragraph{Inside a sample.}
+An extractor lists the \emph{candidates} of a reasoning trace (every arithmetic expression over the given numbers
+that the trace evaluates), in order, and whether each hits the target: per sample, the number tried, the rank of
+the first hit and whether a hit was followed by a correct answer; across a problem's samples, the distinct
+candidates and first-candidate entropy. From these come the first-hit curve (comparable with the base only at the
+ranks the base reaches) and the split of the pass@1 gain into \emph{answer format}, \emph{persistence} (candidates
+tried before answering) and \emph{proposal quality} (the per-candidate hit rate). The extractor is automatic and
+validated in Appendix~\ref{app:extractor}; the \emph{target-swap} test (the same numbers with a different target; the
+share of candidates that change) checks it without the extractor.

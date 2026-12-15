@@ -1,0 +1,47 @@
+\noindent\textbf{Base model} (a wrong sample of median length):
+\begin{footnotesize}\begin{verbatim}
+Let's try to find an arithmetic expression using the numbers **2, 46, 82, 23**
+  exactly once, and only using the operations +, -, *, /, and parentheses. We need
+  to get the result **36**.
+
+### Step-by-step reasoning:
+
+Let's try different combinations:
+
+Try:
+
+**2 + 46 = 48**
+Then subtract 23: **48 - 23 = 25**
+Too low.
+
+Try:
+
+[...]
+**82 - 46 = 36** (check)
+
+So the expression is:
+
+<answer>(82 - 46)</answer>
+\end{verbatim}\end{footnotesize}
+\noindent\textbf{GRPO, step 400} (a correct sample):
+\begin{footnotesize}\begin{verbatim}
+Let's try a few possibilities.
+
+Let's try (2 + 46) + (82 - 23) = 48 + 59 = 107. Too big.
+
+How about (82 - 46) + (23 - 2) = 36 + 21 = 57. Still too big.
+
+How about (82 / (46 - 23)) + 2 = 82 /23 +2 = 3.6 +2 = 5.6. Not helpful.
+
+How about (82 - 46) - (23 -2) = 36 -21=15. Not 36.
+
+How about (2 * 46) - (82 +23) = 92 - 105 = -13. No.
+
+How about (2 + 23) * (82 /46) = 25 * 1.764 = 44.1. Close to 36.
+
+Not quite.
+
+How about (82 - 23) - (46 /2) = 59 -23 = 36. Yes! That works.
+
+So the expression would be <answer>(82 - 23 - (46 / 2))</answer>
+\end{verbatim}\end{footnotesize}

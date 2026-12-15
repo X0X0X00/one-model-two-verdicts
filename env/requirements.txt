@@ -1,0 +1,13 @@
+# Top-level pins (Python 3.12, NVIDIA driver >= 580: the PyPI torch 2.11 build is CUDA 13.0).
+torch==2.11.0
+vllm==0.24.0                  # same as ~/scaling-rl, runs on our A100s
+trl==1.17.1                   # needs vllm >=0.22,<0.33; trl 0.27 cannot import GRPOTrainer under vllm 0.24
+transformers==5.9.0
+accelerate==1.15.0
+peft==0.21.2
+datasets==5.1.0
+wandb==0.30.0
+pytest==9.1.1
+matplotlib==3.11.2           # scripts/plot_passk.py
+flashinfer-python==0.6.12
+flashinfer-cubin==0.6.12

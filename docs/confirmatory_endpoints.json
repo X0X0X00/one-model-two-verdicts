@@ -1,0 +1,142 @@
+{
+ "what": "The confirmatory family of decision rule 8 (plan_final.json, notes), 4-number problems, Holm at 0.05 over all nine endpoints: scripts/seed_report.py --endpoints docs/confirmatory_endpoints.json. Seeds are training runs; a tag spec a+b pools eval seeds of one checkpoint. Seeds whose tags do not exist yet are left out and listed; an endpoint with none enters Holm as p = 1. With two or more seeds an endpoint's p is the seed-level one, max(p combined, p seeds-only t) (seed_report.py; review 11/21: the combined test alone is liberal with two or three seeds).",
+ "choices": [
+  "Score: lenient for every endpoint (rule 8 names it for reason pass@1; the trained models score the same under both, the base higher under lenient, so lenient is the smaller difference). Rerun with \"score\": \"strict\" for the parenthesized numbers.",
+  "Reason-mode seeds at step 400: the replicates of the main recipe (beta = 0, G = 8, loss grpo, cap 1024): main, main-s1 and the fresh seeds long-s2..s4 of R01 (decision rule 5 and plan A09); at T 1.0 the same runs' X6 / R04 / R01 tags. g4, g16 and g16-s1 (G = 4 and 16) are ablation arms, not seeds (review 11/21; they were in this list before), and seed_report.py refuses runs of different recipes as seeds.",
+  "Reference: the base pooled over its eight eval seeds (n 2048) at the matching temperature.",
+  "k = 512 at T 1.0 needs n >= 1024 per seed: main and main-s1 pooled over eight eval seeds (R04), long-s2..s4 over four (R13 step-400 half).",
+  "Late change: last step minus step 400 of the three fresh seeds (R01, 3200 steps; rule 7 also names R02's main-long / main-s1-long to 1600, not in this family) and of the three fresh direct seeds (R07)."
+ ],
+ "endpoints": [
+  {
+   "name": "reason: pass@1 - base, T 0.6",
+   "kind": "vs_base",
+   "base": "base+base-s1+base-s2+base-s3+base-s4+base-s5+base-s6+base-s7",
+   "seeds": [
+    "main-400",
+    "main-s1-400",
+    "long-s2-400",
+    "long-s3-400",
+    "long-s4-400"
+   ],
+   "k": 1,
+   "score": "lenient"
+  },
+  {
+   "name": "reason: pass@128 - base, T 0.6",
+   "kind": "vs_base",
+   "base": "base+base-s1+base-s2+base-s3+base-s4+base-s5+base-s6+base-s7",
+   "seeds": [
+    "main-400",
+    "main-s1-400",
+    "long-s2-400",
+    "long-s3-400",
+    "long-s4-400"
+   ],
+   "k": 128,
+   "score": "lenient"
+  },
+  {
+   "name": "reason: pass@128 - base, T 1.0",
+   "kind": "vs_base",
+   "base": "base-t1+base-t1-s1+base-t1-s2+base-t1-s3+base-t1-s4+base-t1-s5+base-t1-s6+base-t1-s7",
+   "seeds": [
+    "main-t1-400",
+    "main-s1-t1-400",
+    "long-s2-t1-400",
+    "long-s3-t1-400",
+    "long-s4-t1-400"
+   ],
+   "k": 128,
+   "score": "lenient"
+  },
+  {
+   "name": "reason: pass@512 - base, T 1.0, pooled",
+   "kind": "vs_base",
+   "base": "base-t1+base-t1-s1+base-t1-s2+base-t1-s3+base-t1-s4+base-t1-s5+base-t1-s6+base-t1-s7",
+   "seeds": [
+    "main-t1-400+main-t1-seed1-400+main-t1-seed2-400+main-t1-seed3-400+main-t1-seed4-400+main-t1-seed5-400+main-t1-seed6-400+main-t1-seed7-400",
+    "main-s1-t1-400+main-s1-t1-seed1-400+main-s1-t1-seed2-400+main-s1-t1-seed3-400+main-s1-t1-seed4-400+main-s1-t1-seed5-400+main-s1-t1-seed6-400+main-s1-t1-seed7-400",
+    "long-s2-t1-400+long-s2-t1-seed1-400+long-s2-t1-seed2-400+long-s2-t1-seed3-400",
+    "long-s3-t1-400+long-s3-t1-seed1-400+long-s3-t1-seed2-400+long-s3-t1-seed3-400",
+    "long-s4-t1-400+long-s4-t1-seed1-400+long-s4-t1-seed2-400+long-s4-t1-seed3-400"
+   ],
+   "k": 512,
+   "score": "lenient"
+  },
+  {
+   "name": "reason: late change pass@128, T 0.6",
+   "kind": "late",
+   "from": [
+    "long-s2-400",
+    "long-s3-400",
+    "long-s4-400"
+   ],
+   "to": [
+    "long-s2-3200",
+    "long-s3-3200",
+    "long-s4-3200"
+   ],
+   "k": 128,
+   "score": "lenient"
+  },
+  {
+   "name": "direct: pass@1 - base, T 0.6",
+   "kind": "vs_base",
+   "base": "direct-base+direct-base-s1+direct-base-s2+direct-base-s3+direct-base-s4+direct-base-s5+direct-base-s6+direct-base-s7",
+   "seeds": [
+    "direct-400",
+    "direct-s1-400",
+    "direct-s2-400",
+    "direct-s3-400",
+    "direct-s4-400"
+   ],
+   "k": 1,
+   "score": "lenient"
+  },
+  {
+   "name": "direct: pass@128 - base, T 0.6",
+   "kind": "vs_base",
+   "base": "direct-base+direct-base-s1+direct-base-s2+direct-base-s3+direct-base-s4+direct-base-s5+direct-base-s6+direct-base-s7",
+   "seeds": [
+    "direct-400",
+    "direct-s1-400",
+    "direct-s2-400",
+    "direct-s3-400",
+    "direct-s4-400"
+   ],
+   "k": 128,
+   "score": "lenient"
+  },
+  {
+   "name": "direct: pass@128 - base, T 1.0",
+   "kind": "vs_base",
+   "base": "direct-base-t1+direct-base-t1-s1+direct-base-t1-s2+direct-base-t1-s3+direct-base-t1-s4+direct-base-t1-s5+direct-base-t1-s6+direct-base-t1-s7",
+   "seeds": [
+    "direct-t1-400",
+    "direct-s1-t1-400",
+    "direct-s2-t1-400",
+    "direct-s3-t1-400",
+    "direct-s4-t1-400"
+   ],
+   "k": 128,
+   "score": "lenient"
+  },
+  {
+   "name": "direct: late change pass@128, T 0.6",
+   "kind": "late",
+   "from": [
+    "direct-s2-400",
+    "direct-s3-400",
+    "direct-s4-400"
+   ],
+   "to": [
+    "direct-s2-3200",
+    "direct-s3-3200",
+    "direct-s4-3200"
+   ],
+   "k": 128,
+   "score": "lenient"
+  }
+ ]
+}

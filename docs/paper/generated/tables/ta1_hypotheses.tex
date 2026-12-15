@@ -1,0 +1,14 @@
+\scriptsize\compactpendingtrue
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.2cm}}
+\toprule
+ & registered prediction (short) & refuted if & measured & verdict \\
+\midrule
+H1, reasoning & above-luck coverage (prior null) unchanged & CI leaves $\pm 0.05$ & \nTAboveLuckMainFourHundredReasonSingle{} \nTAboveLuckMainFourHundredReasonSingleCI{}; \nTAboveLuckMainSOneFourHundredReasonSingle{} \nTAboveLuckMainSOneFourHundredReasonSingleCI{} & refuted \\
+H1, answer-only & same & same & \nTAboveLuckDirectFourHundredDirectSingle{} \nTAboveLuckDirectFourHundredDirectSingleCI{}; \nTAboveLuckDirectSOneFourHundredDirectSingle{} \nTAboveLuckDirectSOneFourHundredDirectSingleCI{} & not refuted \\
+H2 & validity and breadth explain more than half of the gain in log pass@1 & v+M share at most 0.5 & \nHTwoShareMainFourHundred{} \nHTwoShareMainFourHundredCI{}; \nHTwoShareMainSOneFourHundred{} \nHTwoShareMainSOneFourHundredCI{} & refuted \\
+H3 & answer-only loses more above-luck coverage than reasoning & (direction) & reasoning \nAboveLuckPriorMainFour{}; answer-only \nAboveLuckPriorDirFour{} (pooled n 2048) & see Section~\ref{sec:results} \\
+H4 & larger $G$ and $\beta > 0$ lose less coverage & effect beyond the seed gap & $\beta$ 0.04 at 128: \nAblBetaFourOneTwentyEightReasonFour{} \nAblBetaFourOneTwentyEightReasonFourCI{}; $G$ 16: \nAblGSixteenOneTwentyEightReasonFour{} \nAblGSixteenOneTwentyEightReasonFourCI{} & see Section~\ref{sec:budget} \\
+H5 & answer-only gains on 3-number problems come from frequent shapes (lift over own shapes below 2) & lift reaches 2 or own-null coverage grows & 3-number lift, pooled seeds: \nLiftOwnDirThreeStr{} \nLiftOwnDirThreeStrCI{}; \nLiftOwnDirSOneThreeStr{} \nLiftOwnDirSOneThreeStrCI{}; base \nLiftOwnDirBaseThreeStr{} & refuted: lift below 2, but own-null coverage grows (\nOwnCovChangeDirThreeStr{} \nOwnCovChangeDirThreeStrCI{}; \nOwnCovChangeDirSOneThreeStr{} \nOwnCovChangeDirSOneThreeStrCI{}) \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,20 @@
+{
+ "seed": 20261124,
+ "strata": {
+  "3": {
+   "drawn": 245,
+   "tried": 10968,
+   "unsolvable": 10583,
+   "in_file_or_dup": 140
+  },
+  "4": {
+   "drawn": 500,
+   "tried": 3844,
+   "unsolvable": 3342,
+   "in_file_or_dup": 2
+  }
+ },
+ "n": 745,
+ "sha256": "9952772b2d851c1a7611ffe503bf50d48a196161810519dd549c9b63d7c0b0cc",
+ "rule": "nums uniform 1..99, target uniform 10..100, solvable, not in the training file"
+}

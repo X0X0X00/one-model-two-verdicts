@@ -1,0 +1,47 @@
+\section{Budget, format and training time}
+\label{sec:budget}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\figwidth]{f4_budget}
+  \caption{Left: change in 4-number pass@1 and pass@128 against the base at the same cap, as a function of the
+  training cap (64 tokens with the answer-only prompt, marked; 128 to 2048 with the reasoning prompt), per seed and
+  at both decoding temperatures. Right: pass@1 and pass@128 of the base at both temperatures, of the step-400 model
+  and of the model trained at 2048 tokens, against the evaluation cap.}
+  \label{fig:budget}
+\end{figure}
+
+\paragraph{Truncation is censoring.}
+A trained reasoning sample that runs into the cap has been stopped, not refuted. Of the step-400 model's samples,
+\nTruncMainFour{} are cut at 1024 tokens (base \nTruncBaseFour{}). With a 2048-token cap, the same weights reach
+pass@1 \nKOneMainLTwoKFourHundredFour{} and pass@128 \nKOneTwentyEightMainLTwoKFourHundredFour{} (from
+\nKOneMainFourHundredFour{} and \nKOneTwentyEightMainFourHundredFour{}), while the base does not move
+(\nKOneTwentyEightBaseLTwoKFour{}). Against the evaluation cap (Figure~\ref{fig:budget}, right), the base saturates
+early and the trained model keeps rising. A fixed cap measures the trained model with its search cut off.
+
+\paragraph{The training cap decides the verdict.}
+Changing only the completion cap during training gives a dose--response (Figure~\ref{fig:budget}, left). The change in
+pass@128 against the base at the same cap is \nTrendOneTwentyEightLenOneTwentyEightFourHundred{} at 128 tokens,
+\nTrendTenTwentyFourMainFourHundred{} at 1024 and \nTrendTwentyFortyEightLenTwoKFourHundred{} at 2048 (rank correlation
+with the log cap \nTrendSpearman{}, permutation $p$ \nTrendP{}). At 128 tokens, the seeds diverge.
+Seed 0 still reasons (\nKTruncLenOneTwentyEightFourHundredFour{} cut) and loses coverage. Seed 1 collapses to
+\nKTokensLenOneTwentyEightSOneFourHundredFour{}-token answers with one answer per problem, the answer-only outcome under the
+reasoning prompt. \alt{rule6}{budget}{By the rule fixed in advance, both collapse: the budget, not the format, turns
+expansion into collapse.}\alt{rule6}{format}{By the rule fixed in advance, neither collapses: the format or the missing
+reward must explain the answer-only collapse.}\alt{rule6}{unresolved}{By the rule fixed in advance, the arm is
+unresolved, leaving the cause open.} The starting reward is a confound, since at 128 tokens the base's pass@1 is
+\nKOneBaseLOneTwentyEightFour{}. Training at 2048 tokens gives about what the 1024-trained weights give at the same
+evaluation cap: the policy grows into whatever cap training gives it.
+
+\paragraph{Training time.}
+Whereas pass@1 keeps rising to step 400 in every reasoning run, pass@128 stops rising early in some (Figure~\ref{fig:dynamics}, Appendix~\ref{app:robust}). Between steps 200 and 400, the pooled change in the two main
+seeds is \nLateBootLateMainFour{}, and three fresh seeds trained to 3200 steps give \nLateBootLateFreshFour{} at
+$k = 128$ against step 200\alt{rule7}{narrowing}{, a certified narrowing}\alt{rule7}{change}{: by the rule fixed in
+advance, a change, not a certified narrowing}. Eight times the training does not bring the base back: at step 3200
+and temperature \cTOne{}, the three seeds reach pass@128 \nPassOneTwentyEightLongSTwoTOneEndFour{},
+\nPassOneTwentyEightLongSThreeTOneEndFour{} and \nPassOneTwentyEightLongSFourTOneEndFour{} (base
+\nPassOneTwentyEightBaseTOneFour{}), certified ahead up to $k =
+\nAheadToLongSTwoTOneEndFour{}$, \nAheadToLongSThreeTOneEndFour{} and \nAheadToLongSFourTOneEndFour{} of $n = 1024$. The
+policy narrows what it tries first (entropy of the first candidate \nFirstEntropyBase{} to
+\nFirstEntropyMainFourHundred{} nats) while widening how far it searches (distinct candidates in 256 samples
+\nUnionBase{} to \nUnionMainFourHundred{}).

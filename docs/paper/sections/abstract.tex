@@ -1,0 +1,14 @@
+Reinforcement learning with verifiable rewards raises a model's pass@1; whether it also raises pass@k at large $k$,
+and so expands what the model can solve, is disputed. We test this question where the alternatives can be made
+exact. On Countdown, with one model (\QwenSmall{}), one split, one GRPO recipe and two output formats, we compute
+exact target-blind chance curves, pair every trained model against the identically decoded base with simultaneous
+bands over $k$ at $n = 2048$ samples per problem, and treat training seeds as replicates. Two verdicts result. With
+answer-only outputs, GRPO collapses onto one answer per problem: pass@1 rises from \nPassOneDirBaseFour{} to
+\nPassOneDirFour{} and the base is certified ahead from $k = \nBehindFromDirFour{}$ on, in every seed and
+checkpoint. With a reasoning prompt, the same recipe lifts the whole curve (pass@1 from \nPassOneBaseFour{} to
+\nPassOneMainFour{}; pass@1024 from \nPassTenTwentyFourBaseFour{} to \nPassTenTwentyFourMainFour{}), certified ahead
+at every $k$ up to \nAheadToMainFour{} against the base at either decoding temperature. In both formats, what changes
+is how a sample is spent: the reasoning policy tries more candidates and answers only after a verified hit; the
+answer-only policy keeps one better-informed guess. A sampler that never reads the target overtakes both models
+from $k = 512$ at the default decoding, so a large-$k$ gain counts as capability only against such a curve. Each
+verdict is bounded by the base's decoding, the token budget and training time.

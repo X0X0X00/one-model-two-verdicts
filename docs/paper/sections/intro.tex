@@ -1,0 +1,48 @@
+\section{Introduction}
+\label{sec:intro}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\figwidth]{f1_passk}
+  \caption{pass@k on 4-number Countdown problems (lenient score), $k$ up to $n/2$ of the pooled evaluations
+  ($n = 2048$ for the base and the step-400 checkpoints; seed means with thin per-seed lines; dashed: decoded at
+  temperature \cTOne{}). Grey: three samplers that never read the target. (a) Answer-only prompt: GRPO collapses onto
+  one answer per problem and the base overtakes it at small $k$. (b) Reasoning prompt: the same recipe is ahead at
+  every $k$. Shading marks the $k$ ranges where the simultaneous band certifies one side ahead.}
+  \label{fig:passk}
+\end{figure}
+
+Does reinforcement learning with verifiable rewards (RLVR) teach a language model anything it could not already do?
+One camp reads pass@k, the chance that one of $k$ samples is correct, and finds the base model ahead once $k$ is
+large: RLVR \emph{sharpens} a distribution whose support it rarely widens \citep{yue2025limit,wu2025leash}. The
+other finds trained models ahead at every $k$ on many tasks and concludes that training \emph{expands} the reasoning boundary
+\citep{liu2025prorl}. Both camps compare the same statistic and face the same two objections. First, success at
+large $k$ is within reach of guessing, since on a task with a small answer space, a sampler that never reads the
+problem solves most instances in a few hundred draws. Second, a ``sample'' is not a fixed unit of work, since in
+one format it is a guess and in another a whole search with its own verification.
+
+We measure the dispute where both objections can be answered exactly. Countdown asks for an arithmetic expression
+over a few given numbers that equals a target. Its answer space is small enough that the success of target-blind
+guessing can be computed for every problem and every $k$, its verifier is exact, and the same model can be trained
+to answer in one line or reason first. We take one model (\QwenSmall{}), one evaluation split, one GRPO recipe
+and two output formats. For both formats, we ask: over what range of $k$ is the trained model ahead of the
+identically decoded base, and what does the answer depend on?
+
+The two formats give opposite verdicts (Figure~\ref{fig:passk}). With answer-only outputs, GRPO collapses onto one
+answer per problem; pass@1 rises from \nPassOneDirBaseFour{} to \nPassOneDirFour{} on 4-number problems and the
+base is certified ahead from $k = \nBehindFromDirFour{}$ on, in every seed and checkpoint: the sharpening camp's
+result, reproduced at sub-billion scale with a certified crossover. With a reasoning prompt, the same recipe raises
+pass@1 to \nPassOneMainFour{} and pass@1024 from \nPassTenTwentyFourBaseFour{} to \nPassTenTwentyFourMainFour{}, and is
+certified ahead at every $k$ up to \nAheadToMainFour{}, against the base at its default decoding and at the
+temperature that maximises the base's own coverage. What the formats share is a mechanism, not a verdict: GRPO
+changes how a sample is spent. The reasoning policy tries more candidate expressions per sample and answers only
+after a verified hit, so its remaining failures are almost all truncations at the token cap; the answer-only
+policy, which cannot search inside a sample, keeps a single answer that is better informed than the base's guess
+but no longer diverse.
+
+Our contributions: exact target-blind chance curves for pass@k and a protocol that pairs every claim against the
+identically decoded base, with simultaneous bands over $k$ and training seeds as replicates (Section~\ref{sec:setup});
+the two-format contrast under one recipe, certified in every seed, with a matched-$n$ account of new reach
+(Section~\ref{sec:results}); a candidate-level account of the reasoning gain (Section~\ref{sec:mechanism}); and the bounds
+of both verdicts across budget, training time, loss, KL, group size, decoding and model size
+(Sections~\ref{sec:budget}--\ref{sec:robustness}).

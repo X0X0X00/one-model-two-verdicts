@@ -1,0 +1,30 @@
+\scriptsize\compactpendingtrue
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & $n$ & model only & base only & both & neither & BH model & BH base & ratio $>$ 1 \\
+\midrule
+\multicolumn{9}{l}{\emph{Pairs (8 eval seeds per side)}} \\
+Reasoning seed 0, T 0.6 & \nReachNMain{} & \nReachModelOnlyMainFourStr{} & \nReachBaseOnlyMainFourStr{} & \nReachBothMainFourStr{} & \nReachNeitherMainFourStr{} & \nReachBhModelOnlyMainFourStr{} & \nReachBhBaseOnlyMainFourStr{} & \nReachRatioAboveOneMainFourStr{} \\
+Reasoning seed 0, T 1.0 & \nReachNMainTOne{} & \nReachModelOnlyMainTOneFourStr{} & \nReachBaseOnlyMainTOneFourStr{} & \nReachBothMainTOneFourStr{} & \nReachNeitherMainTOneFourStr{} & \nReachBhModelOnlyMainTOneFourStr{} & \nReachBhBaseOnlyMainTOneFourStr{} & \nReachRatioAboveOneMainTOneFourStr{} \\
+Reasoning seed 1, T 0.6 & \nReachNMainSOne{} & \nReachModelOnlyMainSOneFourStr{} & \nReachBaseOnlyMainSOneFourStr{} & \nReachBothMainSOneFourStr{} & \nReachNeitherMainSOneFourStr{} & \nReachBhModelOnlyMainSOneFourStr{} & \nReachBhBaseOnlyMainSOneFourStr{} & \nReachRatioAboveOneMainSOneFourStr{} \\
+Reasoning seed 1, T 1.0 & \nReachNMainSOneTOne{} & \nReachModelOnlyMainSOneTOneFourStr{} & \nReachBaseOnlyMainSOneTOneFourStr{} & \nReachBothMainSOneTOneFourStr{} & \nReachNeitherMainSOneTOneFourStr{} & \nReachBhModelOnlyMainSOneTOneFourStr{} & \nReachBhBaseOnlyMainSOneTOneFourStr{} & \nReachRatioAboveOneMainSOneTOneFourStr{} \\
+Answer-only seed 0, T 0.6 & \nReachNDir{} & \nReachModelOnlyDirFourStr{} & \nReachBaseOnlyDirFourStr{} & \nReachBothDirFourStr{} & \nReachNeitherDirFourStr{} & \nReachBhModelOnlyDirFourStr{} & \nReachBhBaseOnlyDirFourStr{} & \nReachRatioAboveOneDirFourStr{} \\
+Answer-only seed 0, T 1.0 & \nReachNDirTOne{} & \nReachModelOnlyDirTOneFourStr{} & \nReachBaseOnlyDirTOneFourStr{} & \nReachBothDirTOneFourStr{} & \nReachNeitherDirTOneFourStr{} & \nReachBhModelOnlyDirTOneFourStr{} & \nReachBhBaseOnlyDirTOneFourStr{} & \nReachRatioAboveOneDirTOneFourStr{} \\
+\midrule
+ & problems & base solved & model solved & model only & base only & neither & & \\
+\midrule
+E7 gained set, seed 0 & \nSetESevenProblems{} & \nSetESevenBaseSolvedStr{} & \nSetESevenMainGainedFourHundredSolvedStr{} & \nSetESevenMainGainedFourHundredModelOnlyStr{} & \nSetESevenMainGainedFourHundredBaseOnlyStr{} & \nSetESevenMainGainedFourHundredNeitherStr{} &  &  \\
+X4 lost set, seed 0 & \nSetXFourReasonProblems{} & \nSetXFourReasonBaseSolvedStr{} & \nSetXFourReasonMainLostFourHundredSolvedStr{} & \nSetXFourReasonMainLostFourHundredModelOnlyStr{} & \nSetXFourReasonMainLostFourHundredBaseOnlyStr{} & \nSetXFourReasonMainLostFourHundredNeitherStr{} &  &  \\
+X4 lost set, seed 1 & \nSetXFourReasonProblems{} & \nSetXFourReasonBaseSolvedStr{} & \nSetXFourReasonMainSOneLostFourHundredSolvedStr{} & \nSetXFourReasonMainSOneLostFourHundredModelOnlyStr{} & \nSetXFourReasonMainSOneLostFourHundredBaseOnlyStr{} & \nSetXFourReasonMainSOneLostFourHundredNeitherStr{} &  &  \\
+X4 lost set, answer-only & \nSetXFourDirectProblems{} & \nSetXFourDirectBaseSolvedStr{} & \nSetXFourDirectDirectLostFourHundredSolvedStr{} & \nSetXFourDirectDirectLostFourHundredModelOnlyStr{} & \nSetXFourDirectDirectLostFourHundredBaseOnlyStr{} & \nSetXFourDirectDirectLostFourHundredNeitherStr{} &  &  \\
+\midrule
+ & \multicolumn{8}{l}{share of the bin the trained model never solves (bins by the base at T 1.0 or T 0.6)} \\
+ & 0 & (0, 1/64] & (1/64, 1/8] & (1/8, 1/2] & (1/2, 1] & & & \\
+\midrule
+Reasoning, seed 0 (T 1.0 bins) & \nDroppedReasonBinZeroFour{} & \nDroppedReasonBinLowFour{} & \nDroppedReasonBinMidFour{} & \nDroppedReasonBinHighFour{} & \nDroppedReasonBinTopFour{} &  &  &  \\
+Answer-only, seed 0 (T 1.0 bins) & \nDroppedDirectBinZeroFour{} & \nDroppedDirectBinLowFour{} & \nDroppedDirectBinMidFour{} & \nDroppedDirectBinHighFour{} & empty &  &  &  \\
+Reasoning, seed 0 (T 0.6 bins) & \nDroppedTZeroSixReasonBinZeroFour{} & \nDroppedTZeroSixReasonBinLowFour{} & \nDroppedTZeroSixReasonBinMidFour{} & \nDroppedTZeroSixReasonBinHighFour{} & \nDroppedTZeroSixReasonBinTopFour{} &  &  &  \\
+Answer-only, seed 0 (T 0.6 bins) & \nDroppedTZeroSixDirectBinZeroFour{} & \nDroppedTZeroSixDirectBinLowFour{} & \nDroppedTZeroSixDirectBinMidFour{} & \nDroppedTZeroSixDirectBinHighFour{} & empty &  &  &  \\
+\bottomrule
+\end{tabular}

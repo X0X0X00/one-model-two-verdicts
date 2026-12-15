@@ -1,0 +1,17 @@
+{
+  "source": {
+    "repo": "Jiayi-Pan/Countdown-Tasks-3to4",
+    "revision": "408f70d177020686d34a56bba5952feb45aaaee4",
+    "file": "data/countdown/data/train-00000-of-00001.parquet",
+    "rows": 490364,
+    "sha256": "a1b37bea0f439c858b11b908daa682e521f13f9592f1866b08650f58b730d126"
+  },
+  "seed": 4705,
+  "eval_problems": {
+    "3_numbers": 245,
+    "4_numbers": 500
+  },
+  "train_rows": 489578,
+  "rows_dropped_from_train": 786,
+  "distinct_problems": 449570
+}

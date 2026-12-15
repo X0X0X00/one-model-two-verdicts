@@ -1,0 +1,49 @@
+\makeatletter
+\definecolor{pendingred}{HTML}{C8102E}
+\definecolor{todoblue}{HTML}{1F4FB4}
+\newif\ifshowpartial \showpartialtrue
+
+\newif\ifcompactpending \compactpendingfalse   %
+\DeclareRobustCommand{\pending}[1]{%
+  \typeout{PENDING: \detokenize{#1}}%
+  {\setlength{\fboxsep}{1pt}\fcolorbox{pendingred}{pendingred!8}{\textcolor{pendingred}{\bfseries\scriptsize
+   \ifcompactpending pending\else #1\fi}}}}
+\DeclareRobustCommand{\pendingrow}[1]{{\compactpendingfalse\pending{#1}}}
+\DeclareRobustCommand{\todo}[1]{%
+  \typeout{TODO: \detokenize{#1}}%
+  {\textcolor{todoblue}{\bfseries[TODO: #1]}}}
+\DeclareRobustCommand{\partialnote}[1]{%
+  \ifshowpartial\textsuperscript{\textcolor{pendingred}{#1}}\fi}
+
+\newcommand{\nval}[1]{\ifcsname n#1\endcsname\csname n#1\endcsname\else\pending{no number n#1}\fi}  %
+\newcommand{\nci}[1]{\ifcsname n#1CI\endcsname\csname n#1CI\endcsname\else\pending{no number n#1CI}\fi}
+\newcommand{\withci}[1]{\nval{#1}~\nci{#1}}                         %
+\newcommand{\lenstr}[1]{\nval{#1}\ (\nval{#1Str})}                  %
+\newcommand{\lenstrci}[1]{\withci{#1}\ (strict \withci{#1Str})}
+\newcommand{\ci}[2]{[#1, #2]}
+\newcommand{\nrange}[2]{#1--#2}
+\newcommand{\passk}[1]{pass@#1}
+\newcommand{\seedsof}[2]{#1 of #2 seeds}
+\newcommand{\nis}[1]{$n = #1$}
+\newcommand{\kis}[1]{$k = #1$}
+
+\newcommand{\setdecision}[2]{\expandafter\def\csname grpo@dec@#1\endcsname{#2}}
+\newcommand{\decision}[1]{\ifcsname grpo@dec@#1\endcsname\csname grpo@dec@#1\endcsname\else\pending{rule #1}\fi}
+\newcommand{\grpo@pendingalt}[3]{%
+  \typeout{PENDING-ALT: \detokenize{#1=#2}}%
+  \textcolor{pendingred}{\bfseries[#1=#2:}\,#3\,\textcolor{pendingred}{\bfseries]}}
+\newcommand{\alt}[3]{%
+  \ifcsname grpo@dec@#1\endcsname
+    \edef\grpo@cur{\csname grpo@dec@#1\endcsname}\edef\grpo@opt{#2}%
+    \ifx\grpo@cur\grpo@opt\expandafter\@firstofone\else\expandafter\@gobble\fi{#3}%
+  \else\grpo@pendingalt{#1}{#2}{#3}\fi}
+\newcommand{\ifdecision}[4]{%
+  \ifcsname grpo@dec@#1\endcsname
+    \edef\grpo@cur{\csname grpo@dec@#1\endcsname}\edef\grpo@opt{#2}%
+    \ifx\grpo@cur\grpo@opt\expandafter\@firstoftwo\else\expandafter\@secondoftwo\fi{#3}{#4}%
+  \else\grpo@pendingalt{#1}{#2?}{#3 / #4}\fi}
+
+\newcommand{\tablefont}{\small}
+\newcommand{\figwidth}{0.92\linewidth}   %
+\makeatother
+

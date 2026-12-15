@@ -1,0 +1,38 @@
+\section{Related work}
+\label{sec:related}
+\paragraph{Sharpening or expanding.}
+\citet{yue2025limit} find the base ahead of RLVR models at large $k$ and read RLVR as sharpening. \citet{wu2025leash}
+measure per-problem support at $n$ up to $16{,}384$ and find shrinkage exceeding expansion, while noting that a
+success of rate $s$ is seen with probability $1-(1-s)^n$. \citet{liu2025prorl} report the opposite under prolonged
+training and tie it to the base's starting coverage. \citet{yuan2025compose} find gains on compositions of skills the base
+already has, and \citet{zhang2025interplay} at the edge of competence. \citet{zhou2026inversion}, \citet{nguyen2025paradox}, \citet{he2025unlikely} and
+\citet{matsutani2025squeezes} describe the collapse of per-problem diversity behind a crossover.
+\citet{qin2025decomposing} split problem solving into planning, execution and verification and find a ``coverage
+wall''. \citet{bangera2026pencil} and \citet{rath2026passk} report both-rise outcomes and what pass@k misses. We add
+not a third verdict but a design in which one recipe gives both, so the difference can be attributed to format, budget
+and decoding rather than to task or model.
+\paragraph{pass@k as a statistic.}
+We use the unbiased estimator of \citet{chen2021codex} at $k \le n/2$ and the paired bootstrap with simultaneous
+bands and certified crossovers of \citet{yang2026crossover}, who also show that asymmetric truncation can create or
+mask a crossover. \citet{dragoi2025beyond} argue for breadth and depth beyond pass@k and \citet{hariri2025dontpass}
+for credible intervals. \citet{kazdan2025passk} and \citet{schaeffer2025monkeys} model the heavy-tailed per-problem
+success rates behind pass@k scaling and forecast it beyond the sampled budget. \citet{brown2024monkeys} document log-linear coverage growth.
+Hypothesis-only baselines \citep{poliak2018hypothesis} are the NLP precedent for our target-blind curves. No prior
+work on this question computes such a curve.
+\paragraph{Countdown, search and sampling.}
+Countdown is a standard testbed for RL on small models \citep{pan2025tinyzero,gandhi2024sos,gandhi2025habits,
+park2025countdown,khalifa2026countdowncode}. Closest is \citet{qin2025backtrack}: with models trained from scratch,
+best-of-$n$ sampling beats in-trace search at equal compute, and after GRPO a direct-answer model loses diversity
+while a backtracking one does not. We add a pretrained model, exact chance curves, matched-$n$ coverage and the
+candidate-level account. \citet{gai2025smoothing} see a crossover on Countdown only at $K$ in the thousands, which
+bounds how far a lead measured to $k = 1024$ can be read. \citet{qiu2025es} report low accuracy for a sub-1B model under every fine-tuning
+method they compare; with a reasoning prompt and a different model and split, our runs do better.
+\paragraph{Diversity, KL, length.}
+Reverse KL is mode-seeking \citep{li2025divergence}, though \citet{gxchen2025kl} argue that in KL-regularized RL the
+collapse depends on the regularization strength and reward scale rather than on the direction of the KL. DAPO \citep{yu2025dapo} drops the KL term and the
+length bias of the per-response loss, under which wrong answers lengthen \citep{liu2025drgrpo,fatemi2025concise}. Proposed remedies include larger rollout groups \citep{hu2025brorl}, entropy
+control \citep{cui2025entropy}, exploration bonuses \citep{song2025outcome}, and objectives that reward pass@k or
+diversity among correct answers \citep{walder2025pkpo,chen2025passktraining,lochab2026ucpo}.
+\citet{wu2025position} argue for budget-matched comparisons, \citet{snell2024scaling} compare test-time and
+parameter scaling at matched FLOPs, and \citet{chen2025rethinking} match fine-tuning to the test-time pass@$N$ strategy. We test KL, group size,
+loss and cap as controls.

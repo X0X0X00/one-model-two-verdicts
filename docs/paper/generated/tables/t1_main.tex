@@ -1,0 +1,35 @@
+\footnotesize\compactpendingtrue
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lrllllrrr}
+\toprule
+ & $n$ & pass@1 & @16 & @128 & @1024 & ahead\,/\,behind & gained\,/\,lost & cut \\
+\midrule
+\multicolumn{9}{l}{\emph{Reasoning prompt, T 0.6 (GRPO at step 400)}} \\
+Base & 2048 & \nPassOneBaseFour{} (\nPassOneBaseFourStr{}) & \nPassSixteenBaseFour{} & \nPassOneTwentyEightBaseFour{} & \nPassTenTwentyFourBaseFour{} & -- & noise \nNoiseFloorBaseFour{} & \nTruncBaseFour{} \\
+GRPO seed 0 & 2048 & \nPassOneMainFour{} (\nPassOneMainFourStr{}) & \nPassSixteenMainFour{} & \nPassOneTwentyEightMainFour{} & \nPassTenTwentyFourMainFour{} & \nAheadToMainFour{}\,/\,\nBehindFromMainFour{} & \nGainedMainFour{}\,/\,\nLostMainFour{} & \nTruncMainFour{} \\
+GRPO seed 1 & 2048 & \nPassOneMainSOneFour{} (\nPassOneMainSOneFourStr{}) & \nPassSixteenMainSOneFour{} & \nPassOneTwentyEightMainSOneFour{} & \nPassTenTwentyFourMainSOneFour{} & \nAheadToMainSOneFour{}\,/\,\nBehindFromMainSOneFour{} & \nGainedMainSOneFour{}\,/\,\nLostMainSOneFour{} & \nTruncMainSOneFour{} \\
+GRPO, all seeds & 256 & \nPassOneRangeReasonFour{} & -- & \nPassOneTwentyEightRangeReasonFour{} & -- & \nAheadToRangeReasonFour{}\,/\,\nBehindFromRangeReasonFour{} & -- & -- \\
+Base, T 0.3 & 256 & \nKOneBaseTZeroPtThreeFour{} (\nKOneBaseTZeroPtThreeFourStr{}) & -- & -- & -- & -- & -- & \nKTruncBaseTZeroPtThreeFour{} \\
+Base, greedy & 1 & \nKOneBaseGreedyFour{} (\nKOneBaseGreedyFourStr{}) & -- & -- & -- & -- & -- & \nKTruncBaseGreedyFour{} \\
+\midrule
+\multicolumn{9}{l}{\emph{Reasoning prompt, T 1.0}} \\
+Base & 2048 & \nPassOneBaseTOneFour{} (\nPassOneBaseTOneFourStr{}) & \nPassSixteenBaseTOneFour{} & \nPassOneTwentyEightBaseTOneFour{} & \nPassTenTwentyFourBaseTOneFour{} & -- & noise \nNoiseFloorBaseTOneFour{} & \nTruncBaseTOneFour{} \\
+GRPO seed 0 & 2048 & \nPassOneMainTOneFour{} (\nPassOneMainTOneFourStr{}) & \nPassSixteenMainTOneFour{} & \nPassOneTwentyEightMainTOneFour{} & \nPassTenTwentyFourMainTOneFour{} & \nAheadToMainTOneFour{}\,/\,\nBehindFromMainTOneFour{} & \nGainedMainTOneFour{}\,/\,\nLostMainTOneFour{} & \nTruncMainTOneFour{} \\
+GRPO seed 1 & 2048 & \nPassOneMainSOneTOneFour{} (\nPassOneMainSOneTOneFourStr{}) & \nPassSixteenMainSOneTOneFour{} & \nPassOneTwentyEightMainSOneTOneFour{} & \nPassTenTwentyFourMainSOneTOneFour{} & \nAheadToMainSOneTOneFour{}\,/\,\nBehindFromMainSOneTOneFour{} & \nGainedMainSOneTOneFour{}\,/\,\nLostMainSOneTOneFour{} & \nTruncMainSOneTOneFour{} \\
+GRPO, all seeds & 1k--2k & \nPassOneRangeReasonTOnePooledFour{} & -- & \nPassOneTwentyEightRangeReasonTOnePooledFour{} & -- & \nAheadToRangeReasonTOnePooledFour{}\,/\,\nBehindFromRangeReasonTOnePooledFour{} & -- & -- \\
+seed 2, step 3200 & 1024 & \nPassOneLongSTwoTOneEndFour{} (\nPassOneLongSTwoTOneEndFourStr{}) & \nPassSixteenLongSTwoTOneEndFour{} & \nPassOneTwentyEightLongSTwoTOneEndFour{} & -- & \nAheadToLongSTwoTOneEndFour{}\,/\,\nBehindFromLongSTwoTOneEndFour{} & -- & \nTruncLongSTwoTOneEndFour{} \\
+seed 3, step 3200 & 1024 & \nPassOneLongSThreeTOneEndFour{} (\nPassOneLongSThreeTOneEndFourStr{}) & \nPassSixteenLongSThreeTOneEndFour{} & \nPassOneTwentyEightLongSThreeTOneEndFour{} & -- & \nAheadToLongSThreeTOneEndFour{}\,/\,\nBehindFromLongSThreeTOneEndFour{} & -- & \nTruncLongSThreeTOneEndFour{} \\
+seed 4, step 3200 & 1024 & \nPassOneLongSFourTOneEndFour{} (\nPassOneLongSFourTOneEndFourStr{}) & \nPassSixteenLongSFourTOneEndFour{} & \nPassOneTwentyEightLongSFourTOneEndFour{} & -- & \nAheadToLongSFourTOneEndFour{}\,/\,\nBehindFromLongSFourTOneEndFour{} & -- & \nTruncLongSFourTOneEndFour{} \\
+\midrule
+\multicolumn{9}{l}{\emph{Answer-only prompt, T 0.6}} \\
+Base & 2048 & \nPassOneDirBaseFour{} (\nPassOneDirBaseFourStr{}) & \nPassSixteenDirBaseFour{} & \nPassOneTwentyEightDirBaseFour{} & \nPassTenTwentyFourDirBaseFour{} & -- & noise \nNoiseFloorDirBaseFour{} & \nTruncDirBaseFour{} \\
+GRPO seed 0 & 2048 & \nPassOneDirFour{} (\nPassOneDirFourStr{}) & \nPassSixteenDirFour{} & \nPassOneTwentyEightDirFour{} & \nPassTenTwentyFourDirFour{} & \nAheadToDirFour{}\,/\,\nBehindFromDirFour{} & \nGainedDirFour{}\,/\,\nLostDirFour{} & \nTruncDirFour{} \\
+GRPO seed 1 & 2048 & \nPassOneDirSOneFour{} (\nPassOneDirSOneFourStr{}) & \nPassSixteenDirSOneFour{} & \nPassOneTwentyEightDirSOneFour{} & \nPassTenTwentyFourDirSOneFour{} & \nAheadToDirSOneFour{}\,/\,\nBehindFromDirSOneFour{} & \nGainedDirSOneFour{}\,/\,\nLostDirSOneFour{} & \nTruncDirSOneFour{} \\
+GRPO, all seeds & 256 & \nPassOneRangeDirectFour{} & -- & \nPassOneTwentyEightRangeDirectFour{} & -- & \nAheadToRangeDirectFour{}\,/\,\nBehindFromRangeDirectFour{} & -- & -- \\
+\midrule
+\multicolumn{9}{l}{\emph{Answer-only prompt, T 1.0}} \\
+Base & 2048 & \nPassOneDirBaseTOneFour{} (\nPassOneDirBaseTOneFourStr{}) & \nPassSixteenDirBaseTOneFour{} & \nPassOneTwentyEightDirBaseTOneFour{} & \nPassTenTwentyFourDirBaseTOneFour{} & -- & noise \nNoiseFloorDirBaseTOneFour{} & \nTruncDirBaseTOneFour{} \\
+GRPO seed 0 & 2048 & \nPassOneDirTOneFour{} (\nPassOneDirTOneFourStr{}) & \nPassSixteenDirTOneFour{} & \nPassOneTwentyEightDirTOneFour{} & \nPassTenTwentyFourDirTOneFour{} & \nAheadToDirTOneFour{}\,/\,\nBehindFromDirTOneFour{} & \nGainedDirTOneFour{}\,/\,\nLostDirTOneFour{} & \nTruncDirTOneFour{} \\
+GRPO seed 1 & 2048 & \nPassOneDirSOneTOneFour{} (\nPassOneDirSOneTOneFourStr{}) & \nPassSixteenDirSOneTOneFour{} & \nPassOneTwentyEightDirSOneTOneFour{} & \nPassTenTwentyFourDirSOneTOneFour{} & \nAheadToDirSOneTOneFour{}\,/\,\nBehindFromDirSOneTOneFour{} & \nGainedDirSOneTOneFour{}\,/\,\nLostDirSOneTOneFour{} & \nTruncDirSOneTOneFour{} \\
+\bottomrule
+\end{tabular}

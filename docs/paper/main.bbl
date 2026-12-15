@@ -1,0 +1,354 @@
+\begin{thebibliography}{48}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Bangera and Gupta(2026)]{bangera2026pencil}
+Shreeyam Bangera and Manya Gupta.
+\newblock {RLVR} sharpens the pencil, not the mind.
+\newblock \emph{arXiv preprint arXiv:2611.02574}, 2026.
+\newblock MOSS Workshop at COLM 2026.
+
+\bibitem[Brown et~al.(2024)Brown, Juravsky, Ehrlich, Clark, Le, R{\'e}, and
+  Mirhoseini]{brown2024monkeys}
+Bradley Brown, Jordan Juravsky, Ryan Ehrlich, Ronald Clark, Quoc~V. Le,
+  Christopher R{\'e}, and Azalia Mirhoseini.
+\newblock Large language monkeys: Scaling inference compute with repeated
+  sampling.
+\newblock \emph{arXiv preprint arXiv:2407.21787}, 2024.
+
+\bibitem[Chen et~al.(2025{\natexlab{a}})Chen, Raventos, Cheng, Ganguli, and
+  Druckmann]{chen2025rethinking}
+Feng Chen, Allan Raventos, Nan Cheng, Surya Ganguli, and Shaul Druckmann.
+\newblock Rethinking fine-tuning when scaling test-time compute: Limiting
+  confidence improves mathematical reasoning.
+\newblock \emph{arXiv preprint arXiv:2502.07154}, 2025{\natexlab{a}}.
+
+\bibitem[Chen et~al.(2021)Chen, Tworek, Jun, Yuan, et~al.]{chen2021codex}
+Mark Chen, Jerry Tworek, Heewoo Jun, Qiming Yuan, et~al.
+\newblock Evaluating large language models trained on code.
+\newblock \emph{arXiv preprint arXiv:2107.03374}, 2021.
+
+\bibitem[Chen et~al.(2025{\natexlab{b}})Chen, Qin, Wu, Ling, Ye, Zhao, and
+  Shi]{chen2025passktraining}
+Zhipeng Chen, Xiaobo Qin, Youbin Wu, Yue Ling, Qinghao Ye, Wayne~Xin Zhao, and
+  Guang Shi.
+\newblock Pass@k training for adaptively balancing exploration and exploitation
+  of large reasoning models.
+\newblock \emph{arXiv preprint arXiv:2508.10751}, 2025{\natexlab{b}}.
+
+\bibitem[Cui et~al.(2025)Cui, Zhang, Chen, Yuan, Wang, Zuo,
+  et~al.]{cui2025entropy}
+Ganqu Cui, Yuchen Zhang, Jiacheng Chen, Lifan Yuan, Zhi Wang, Yuxin Zuo, et~al.
+\newblock The entropy mechanism of reinforcement learning for reasoning
+  language models.
+\newblock \emph{arXiv preprint arXiv:2505.22617}, 2025.
+
+\bibitem[Dragoi et~al.(2025)Dragoi, Pintilie, Gogianu, and
+  Brad]{dragoi2025beyond}
+Marius Dragoi, Ioana Pintilie, Florin Gogianu, and Florin Brad.
+\newblock Beyond {Pass@k}: Breadth-depth metrics for reasoning boundaries.
+\newblock \emph{arXiv preprint arXiv:2510.08325}, 2025.
+
+\bibitem[Fatemi et~al.(2025)Fatemi, Rafiee, Tang, and
+  Talamadupula]{fatemi2025concise}
+Mehdi Fatemi, Banafsheh Rafiee, Mingjie Tang, and Kartik Talamadupula.
+\newblock Concise reasoning via reinforcement learning.
+\newblock \emph{arXiv preprint arXiv:2504.05185}, 2025.
+
+\bibitem[Gai et~al.(2025)Gai, Zeng, Zhang, and Raghunathan]{gai2025smoothing}
+Jingchu Gai, Guanning Zeng, Huaqing Zhang, and Aditi Raghunathan.
+\newblock Differential smoothing mitigates sharpening and improves {LLM}
+  reasoning.
+\newblock \emph{arXiv preprint arXiv:2511.19942}, 2025.
+
+\bibitem[Gandhi et~al.(2024)Gandhi, Lee, Grand, Liu, Cheng, Sharma, and
+  Goodman]{gandhi2024sos}
+Kanishk Gandhi, Denise Lee, Gabriel Grand, Muxin Liu, Winson Cheng, Archit
+  Sharma, and Noah~D. Goodman.
+\newblock Stream of search ({SoS}): Learning to search in language.
+\newblock \emph{arXiv preprint arXiv:2404.03683}, 2024.
+
+\bibitem[Gandhi et~al.(2025)Gandhi, Chakravarthy, Singh, Lile, and
+  Goodman]{gandhi2025habits}
+Kanishk Gandhi, Ayush Chakravarthy, Anikait Singh, Nathan Lile, and Noah~D.
+  Goodman.
+\newblock Cognitive behaviors that enable self-improving reasoners, or, four
+  habits of highly effective {STaRs}.
+\newblock \emph{arXiv preprint arXiv:2503.01307}, 2025.
+
+\bibitem[GX-Chen et~al.(2025)GX-Chen, Prakash, Guo, Fergus, and
+  Ranganath]{gxchen2025kl}
+Anthony GX-Chen, Jatin Prakash, Jeff Guo, Rob Fergus, and Rajesh Ranganath.
+\newblock {KL}-regularized reinforcement learning is designed to mode collapse.
+\newblock \emph{arXiv preprint arXiv:2510.20817}, 2025.
+
+\bibitem[Hariri et~al.(2026)Hariri, Samandar, Hinczewski, and
+  Chaudhary]{hariri2025dontpass}
+Mohsen Hariri, Amirhossein Samandar, Michael Hinczewski, and Vipin Chaudhary.
+\newblock Don't {Pass@k}: A {Bayesian} framework for large language model
+  evaluation.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2026.
+\newblock arXiv:2510.04265.
+
+\bibitem[He et~al.(2025)He, Fried, and Welleck]{he2025unlikely}
+Andre He, Daniel Fried, and Sean Welleck.
+\newblock Rewarding the unlikely: Lifting {GRPO} beyond distribution
+  sharpening.
+\newblock \emph{arXiv preprint arXiv:2506.02355}, 2025.
+
+\bibitem[Hu et~al.(2025)Hu, Liu, Lu, Wu, Harchaoui, Diao, Choi, Molchanov,
+  Yang, Kautz, and Dong]{hu2025brorl}
+Jian Hu, Mingjie Liu, Ximing Lu, Fang Wu, Zaid Harchaoui, Shizhe Diao, Yejin
+  Choi, Pavlo Molchanov, Jun Yang, Jan Kautz, and Yi~Dong.
+\newblock {BroRL}: Scaling reinforcement learning via broadened exploration.
+\newblock \emph{arXiv preprint arXiv:2510.01180}, 2025.
+
+\bibitem[Kazdan et~al.(2025)Kazdan, Schaeffer, Allouah, Sullivan, Yu, Levi, and
+  Koyejo]{kazdan2025passk}
+Joshua Kazdan, Rylan Schaeffer, Youssef Allouah, Colin Sullivan, Kyssen Yu,
+  Noam Levi, and Sanmi Koyejo.
+\newblock Efficient prediction of pass@k scaling in large language models.
+\newblock \emph{arXiv preprint arXiv:2510.05197}, 2025.
+
+\bibitem[Khalifa et~al.(2026)Khalifa, Khan, Tafveez, Peng, and
+  Wang]{khalifa2026countdowncode}
+Muhammad Khalifa, Zohaib Khan, Omer Tafveez, Hao Peng, and Lu~Wang.
+\newblock {Countdown-Code}: A testbed for studying the emergence and
+  generalization of reward hacking in {RLVR}.
+\newblock In \emph{Proceedings of EMNLP}, 2026.
+\newblock arXiv:2603.07084.
+
+\bibitem[Kwon et~al.(2023)Kwon, Li, Zhuang, Sheng, Zheng, Yu, Gonzalez, Zhang,
+  and Stoica]{kwon2023vllm}
+Woosuk Kwon, Zhuohan Li, Siyuan Zhuang, Ying Sheng, Lianmin Zheng, Cody~Hao Yu,
+  Joseph~E. Gonzalez, Hao Zhang, and Ion Stoica.
+\newblock Efficient memory management for large language model serving with
+  {PagedAttention}.
+\newblock In \emph{Proceedings of the 29th Symposium on Operating Systems
+  Principles (SOSP)}, 2023.
+
+\bibitem[Li et~al.(2026)Li, Zhou, Hao, Liu, Miao, Pang, Tan, Chu, Wang, Pan,
+  Qu, and Qi]{li2025divergence}
+Long Li, Zhijian Zhou, Jiaran Hao, Jason~Klein Liu, Yanting Miao, Wei Pang,
+  Xiaoyu Tan, Wei Chu, Zhe Wang, Shirui Pan, Chao Qu, and Yuan Qi.
+\newblock The choice of divergence: A neglected key to mitigating diversity
+  collapse in reinforcement learning with verifiable reward.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2026.
+\newblock arXiv:2509.07430.
+
+\bibitem[Liu et~al.(2025{\natexlab{a}})Liu, Diao, Lu, Hu, Dong, Choi, Kautz,
+  and Dong]{liu2025prorl}
+Mingjie Liu, Shizhe Diao, Ximing Lu, Jian Hu, Xin Dong, Yejin Choi, Jan Kautz,
+  and Yi~Dong.
+\newblock {ProRL}: Prolonged reinforcement learning expands reasoning
+  boundaries in large language models.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2025{\natexlab{a}}.
+\newblock arXiv:2505.24864.
+
+\bibitem[Liu et~al.(2025{\natexlab{b}})Liu, Chen, Li, Qi, Pang, Du, Lee, and
+  Lin]{liu2025drgrpo}
+Zichen Liu, Changyu Chen, Wenjun Li, Penghui Qi, Tianyu Pang, Chao Du, Wee~Sun
+  Lee, and Min Lin.
+\newblock Understanding {R1-Zero}-like training: A critical perspective.
+\newblock \emph{arXiv preprint arXiv:2503.20783}, 2025{\natexlab{b}}.
+
+\bibitem[Lochab et~al.(2026)Lochab, Li, and Zhang]{lochab2026ucpo}
+Anamika Lochab, Bolian Li, and Ruqi Zhang.
+\newblock Uniform-correct policy optimization: Breaking {RLVR}'s indifference
+  to diversity.
+\newblock \emph{arXiv preprint arXiv:2605.00365}, 2026.
+
+\bibitem[Matsutani et~al.(2026)Matsutani, Takashiro, Minegishi, Kojima,
+  Iwasawa, and Matsuo]{matsutani2025squeezes}
+Kohsei Matsutani, Shota Takashiro, Gouki Minegishi, Takeshi Kojima, Yusuke
+  Iwasawa, and Yutaka Matsuo.
+\newblock {RL} squeezes, {SFT} expands: A comparative study of reasoning
+  {LLMs}.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2026.
+\newblock arXiv:2509.21128.
+
+\bibitem[Nguyen et~al.(2025)Nguyen, La, Nguyen, Chawla, Nguyen, and
+  Doan]{nguyen2025paradox}
+Phuc~Minh Nguyen, Chinh~D. La, Duy M.~H. Nguyen, Nitesh~V. Chawla, Binh~T.
+  Nguyen, and Khoa~D. Doan.
+\newblock The reasoning boundary paradox: How reinforcement learning constrains
+  language models.
+\newblock \emph{arXiv preprint arXiv:2510.02230}, 2025.
+
+\bibitem[Orly et~al.(2026)Orly, Shem-Ur, and Oz]{orly2026temperature}
+Aviv Orly, Ori Shem-Ur, and Yaron Oz.
+\newblock One temperature to rule them all?
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2026.
+\newblock arXiv:2611.13077.
+
+\bibitem[Pan et~al.(2025)Pan, Zhang, Wang, Yuan, Peng, and
+  Suhr]{pan2025tinyzero}
+Jiayi Pan, Junjie Zhang, Xingyao Wang, Lifan Yuan, Hao Peng, and Alane Suhr.
+\newblock {TinyZero}.
+\newblock \url{https://github.com/Jiayi-Pan/TinyZero}, 2025.
+
+\bibitem[Park et~al.(2025)Park, Kaur, and Arora]{park2025countdown}
+Simon Park, Simran Kaur, and Sanjeev Arora.
+\newblock How does {RL} post-training induce skill composition? {A} case study
+  on {Countdown}.
+\newblock \emph{arXiv preprint arXiv:2512.01775}, 2025.
+
+\bibitem[Poliak et~al.(2018)Poliak, Naradowsky, Haldar, Rudinger, and
+  Van~Durme]{poliak2018hypothesis}
+Adam Poliak, Jason Naradowsky, Aparajita Haldar, Rachel Rudinger, and Benjamin
+  Van~Durme.
+\newblock Hypothesis only baselines in natural language inference.
+\newblock In \emph{Proceedings of the Seventh Joint Conference on Lexical and
+  Computational Semantics (*SEM)}, 2018.
+
+\bibitem[Qin et~al.(2025{\natexlab{a}})Qin, Alvarez-Melis, Jelassi, and
+  Malach]{qin2025backtrack}
+Tian Qin, David Alvarez-Melis, Samy Jelassi, and Eran Malach.
+\newblock To backtrack or not to backtrack: When sequential search limits model
+  reasoning.
+\newblock In \emph{Conference on Language Modeling (COLM)}, 2025{\natexlab{a}}.
+\newblock arXiv:2504.07052.
+
+\bibitem[Qin et~al.(2025{\natexlab{b}})Qin, Park, Kwun, Walsman, Malach, Anand,
+  Tanaka, and Alvarez-Melis]{qin2025decomposing}
+Tian Qin, Core~Francisco Park, Mujin Kwun, Aaron Walsman, Eran Malach, Nikhil
+  Anand, Hidenori Tanaka, and David Alvarez-Melis.
+\newblock Decomposing elements of problem solving: What ``math'' does {RL}
+  teach?
+\newblock \emph{arXiv preprint arXiv:2505.22756}, 2025{\natexlab{b}}.
+
+\bibitem[Qiu et~al.(2026)Qiu, Gan, Hayes, Liang, Xu, Dailey, Meyerson, Hodjat,
+  and Miikkulainen]{qiu2025es}
+Xin Qiu, Yulu Gan, Conor~F. Hayes, Qiyao Liang, Yinggan Xu, Roberto Dailey,
+  Elliot Meyerson, Babak Hodjat, and Risto Miikkulainen.
+\newblock Evolution strategies at scale: {LLM} fine-tuning beyond reinforcement
+  learning.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, 2026.
+\newblock arXiv:2509.24372.
+
+\bibitem[Rath et~al.(2026)Rath, Dandekar, Dandekar, and Panat]{rath2026passk}
+Subham Rath, Raj Dandekar, Rajat Dandekar, and Sreedath Panat.
+\newblock What pass@k cannot measure: Evaluating diversity and capability
+  retention after post-training.
+\newblock \emph{arXiv preprint arXiv:2610.07405}, 2026.
+\newblock NeurIPS 2026 Workshop on Transitioning from Pre-training to
+  Post-training.
+
+\bibitem[Schaeffer et~al.(2025)Schaeffer, Kazdan, Hughes, Juravsky, Price,
+  Lynch, Jones, Kirk, Mirhoseini, and Koyejo]{schaeffer2025monkeys}
+Rylan Schaeffer, Joshua Kazdan, John Hughes, Jordan Juravsky, Sara Price,
+  Aengus Lynch, Erik Jones, Robert Kirk, Azalia Mirhoseini, and Sanmi Koyejo.
+\newblock How do large language monkeys get their power (laws)?
+\newblock \emph{arXiv preprint arXiv:2502.17578}, 2025.
+
+\bibitem[Schulman et~al.(2017)Schulman, Wolski, Dhariwal, Radford, and
+  Klimov]{schulman2017ppo}
+John Schulman, Filip Wolski, Prafulla Dhariwal, Alec Radford, and Oleg Klimov.
+\newblock Proximal policy optimization algorithms.
+\newblock \emph{arXiv preprint arXiv:1707.06347}, 2017.
+
+\bibitem[Shao et~al.(2024)Shao, Wang, Zhu, Xu, Song, Bi, Zhang, Zhang, Li, Wu,
+  and Guo]{shao2024deepseekmath}
+Zhihong Shao, Peiyi Wang, Qihao Zhu, Runxin Xu, Junxiao Song, Xiao Bi, Haowei
+  Zhang, Mingchuan Zhang, Y.~K. Li, Y.~Wu, and Daya Guo.
+\newblock {DeepSeekMath}: Pushing the limits of mathematical reasoning in open
+  language models.
+\newblock \emph{arXiv preprint arXiv:2402.03300}, 2024.
+
+\bibitem[Snell et~al.(2024)Snell, Lee, Xu, and Kumar]{snell2024scaling}
+Charlie Snell, Jaehoon Lee, Kelvin Xu, and Aviral Kumar.
+\newblock Scaling {LLM} test-time compute optimally can be more effective than
+  scaling model parameters.
+\newblock \emph{arXiv preprint arXiv:2408.03314}, 2024.
+
+\bibitem[Song et~al.(2025)Song, Kempe, and Munos]{song2025outcome}
+Yuda Song, Julia Kempe, and Remi Munos.
+\newblock Outcome-based exploration for {LLM} reasoning.
+\newblock \emph{arXiv preprint arXiv:2509.06941}, 2025.
+
+\bibitem[von Werra et~al.(2020)von Werra, Belkada, Tunstall, Beeching, Thrush,
+  Lambert, Huang, Rasul, Gallou{\'e}dec, Dirhoussi, Villanova~del Moral, and
+  Paniego~Blanco]{vonwerra2020trl}
+Leandro von Werra, Younes Belkada, Lewis Tunstall, Edward Beeching, Tristan
+  Thrush, Nathan Lambert, Shengyi Huang, Kashif Rasul, Quentin Gallou{\'e}dec,
+  Amine Dirhoussi, Albert Villanova~del Moral, and Sergio Paniego~Blanco.
+\newblock {TRL}: Transformers reinforcement learning.
+\newblock \url{https://github.com/huggingface/trl}, 2020.
+
+\bibitem[Walder and Karkhanis(2025)]{walder2025pkpo}
+Christian Walder and Deep Karkhanis.
+\newblock Pass@k policy optimization: Solving harder reinforcement learning
+  problems.
+\newblock \emph{arXiv preprint arXiv:2505.15201}, 2025.
+
+\bibitem[Wu et~al.(2025{\natexlab{a}})Wu, Tu, Xuan, Qi, Huang, Zeng,
+  et~al.]{wu2025position}
+Fang Wu, Aaron Tu, Weihao Xuan, Heli Qi, Xu~Huang, Qingcheng Zeng, et~al.
+\newblock Position: The hidden costs and measurement gaps of reinforcement
+  learning with verifiable rewards.
+\newblock \emph{arXiv preprint arXiv:2509.21882}, 2025{\natexlab{a}}.
+
+\bibitem[Wu et~al.(2025{\natexlab{b}})Wu, Xuan, Xing, Lu, Liu, Dong, Harchaoui,
+  and Choi]{wu2025leash}
+Fang Wu, Weihao Xuan, Danny Xing, Ximing Lu, Mingjie Liu, Yi~Dong, Zaid
+  Harchaoui, and Yejin Choi.
+\newblock The invisible leash: Why {RLVR} may or may not escape its origin.
+\newblock \emph{arXiv preprint arXiv:2507.14843}, 2025{\natexlab{b}}.
+
+\bibitem[Yang et~al.(2025)]{yang2025qwen3}
+An~Yang et~al.
+\newblock {Qwen3} technical report.
+\newblock \emph{arXiv preprint arXiv:2505.09388}, 2025.
+
+\bibitem[Yang(2026)]{yang2026crossover}
+Chen Yang.
+\newblock When pass@$k$ crossovers are real -- and why: Paired inference and
+  the {Markov} kernel of {RLVR}.
+\newblock \emph{arXiv preprint arXiv:2609.22547}, 2026.
+
+\bibitem[Yu et~al.(2025)Yu, Zhang, Zhu, Yuan, Zuo, Yue, et~al.]{yu2025dapo}
+Qiying Yu, Zheng Zhang, Ruofei Zhu, Yufeng Yuan, Xiaochen Zuo, Yu~Yue, et~al.
+\newblock {DAPO}: An open-source {LLM} reinforcement learning system at scale.
+\newblock \emph{arXiv preprint arXiv:2503.14476}, 2025.
+
+\bibitem[Yuan et~al.(2026)Yuan, Chen, Zhang, Cui, Wang, You, Ding, Liu, Sun,
+  and Peng]{yuan2025compose}
+Lifan Yuan, Weize Chen, Yuchen Zhang, Ganqu Cui, Hanbin Wang, Ziming You, Ning
+  Ding, Zhiyuan Liu, Maosong Sun, and Hao Peng.
+\newblock From $f(x)$ and $g(x)$ to $f(g(x))$: {LLMs} learn new skills in {RL}
+  by composing old ones.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2026.
+\newblock arXiv:2509.25123.
+
+\bibitem[Yue et~al.(2025)Yue, Chen, Lu, Zhao, Wang, Yue, Song, and
+  Huang]{yue2025limit}
+Yang Yue, Zhiqi Chen, Rui Lu, Andrew Zhao, Zhaokai Wang, Yang Yue, Shiji Song,
+  and Gao Huang.
+\newblock Does reinforcement learning really incentivize reasoning capacity in
+  {LLMs} beyond the base model?
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2025.
+\newblock Oral. arXiv:2504.13837.
+
+\bibitem[Zhang et~al.(2025)Zhang, Neubig, and Yue]{zhang2025interplay}
+Charlie Zhang, Graham Neubig, and Xiang Yue.
+\newblock On the interplay of pre-training, mid-training, and {RL} on reasoning
+  language models.
+\newblock \emph{arXiv preprint arXiv:2512.07783}, 2025.
+
+\bibitem[Zhou(2026)]{zhou2026inversion}
+Todd Zhou.
+\newblock When {RLVR} shrinks the reasoning boundary: Diagnosing pass@k
+  inversion.
+\newblock \emph{arXiv preprint arXiv:2607.20543}, 2026.
+
+\end{thebibliography}

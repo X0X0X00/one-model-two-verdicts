@@ -1,0 +1,8 @@
+\section{Conclusion}
+\label{sec:conclusion}
+One model, one task, one recipe: two output formats give two opposite pass@k verdicts, each certified in every seed.
+With answer-only outputs, GRPO collapses onto one better-informed answer and the base overtakes it at small $k$. With
+a reasoning prompt, GRPO is ahead at every $k$ we can measure, at either decoding temperature and after eight times
+the training. In both, what changes is how a sample is spent. A pass@k comparison meant to settle whether RLVR
+sharpens or expands should report a chance curve, the base at its best decoding, the per-sample budget, and a
+comparison at equal tokens or candidates: each can move or remove the crossover.

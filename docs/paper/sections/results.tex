@@ -1,0 +1,88 @@
+\section{One model, two verdicts}
+\label{sec:results}
+
+\begin{table}[t]
+  \centering
+  \caption{Main results on 4-number problems (the answer-only 3-number block is Table~\ref{tab:threenum}): pooled
+  $n$; lenient score, strict in parentheses for pass@1; ahead / behind: the $k$ ranges certified by the paired band;
+  gained / lost: problems solved by one model and never by the other in $n$ samples, with the base-against-base
+  noise floor; cut: share of samples at the token cap. Seed rows: ranges over training seeds at $n = 256$ with the
+  number of seeds certified.}
+  \label{tab:main}
+  \input{generated/tables/t1_main}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\figwidth]{f2_diff_exchange}
+  \caption{Left: paired difference (GRPO minus base) in pass@k on 4-number problems, with its simultaneous band
+  (lenient; both prompts, both decoding temperatures). Right: the sample exchange rate $k_{\mathrm{eq}}(k)/k$, the
+  number of base samples one trained sample is worth at each $k$; dashed: at equal generated tokens.}
+  \label{fig:diff}
+\end{figure}
+
+\subsection{Chance first}
+\label{sec:chance}
+On 4-number problems, the prior sampler (which never reads the target) reaches pass@256 \nPriorTwoFiftySixFour{} and
+pass@512 \nPriorFiveTwelveFour{}. The greedy list of shapes covers \nGreedyTwoFiftySixFour{} of these problems after
+256 entries. The base (pooled $n = 2048$) has pass@256 \nPassTwoFiftySixBaseFour{}, behind the prior sampler from
+$k = 256$ on. The step-400 reasoning model at default decoding is ahead of the prior sampler at $k = 256$ (\nPassTwoFiftySixMainFour{}) and
+behind it at $k = 512$ (\nPassFiveTwelveMainFour{}). Large-$k$ pass@k is within reach of target-blind guessing here.
+Comparisons below are paired against the identically decoded base at $k \le n/2$. The registered above-chance test
+(H1) gives \nAboveLuckPriorMainFour{} for the reasoning model and \nAboveLuckPriorDirFour{} for the answer-only model (Appendix~\ref{app:hypotheses}).
+
+\subsection{Answer-only prompt: collapse onto one better-informed answer}
+\label{sec:direct}
+GRPO raises pass@1 from \nPassOneDirBaseFour{} to \nPassOneDirFour{} and lowers pass@1024 from
+\nPassTenTwentyFourDirBaseFour{} to \nPassTenTwentyFourDirFour{}; the curve is flat from pass@16 on, and
+\nModalShareDirFourStr{} of a problem's samples fall on its modal answer (base \nModalShareDirBaseFourStr{}). The base
+is certified ahead from $k = \nBehindFromDirFour{}$ on (seeds: \nBehindFromRangeDirectFour{}); \alt{directCross}{all}{every
+seed}\alt{directCross}{some}{\nSeedsCrossoverDirectFour{} of \nSeedsDirect{} seeds} and every checkpoint from step 50 has
+a certified crossover, also at temperature \cTOne{} (base ahead from $k = \nBehindFromDirTOneFour{}$). The
+\nSetXFourDirectProblems{} problems seed 0 lost at $n = 256$, resampled 2048 times, are solved by the base in
+\nSetXFourDirectBaseSolved{} cases and by the trained model in \nSetXFourDirectDirectLostFourHundredSolved{}. The
+surviving answer is not the base's modal answer; it is correct for \nModalCorrectDirFourStr{} of the problems (base
+\nModalCorrectDirBaseFourStr{}), hits \nLiftPriorDirFourStr{} times as often as the prior sampler (base
+\nLiftPriorDirBaseFourStr{}), and changes with the target in \nSwapSDirFour{} of the cases (base \nSwapSDirBaseFour{}):
+a move to one answer that reads the target more, not a sharpening of the base's own distribution.
+
+\subsection{Reasoning prompt: the whole curve}
+\label{sec:reason}
+The same recipe raises pass@1 from \nPassOneBaseFour{} to \nPassOneMainFour{} (strict \nPassOneBaseFourStr{} to
+\nPassOneMainFourStr{}) and pass@1024 from \nPassTenTwentyFourBaseFour{} to \nPassTenTwentyFourMainFour{}. The paired
+difference is \nDiffOneMainFour{} at $k = 1$ and \nDiffOneTwentyEightMainFour{} at $k = 128$, and the model is
+certified ahead at every $k$ up to \nAheadToMainFour{} (Figure~\ref{fig:diff}). Across five training seeds, pass@1
+ranges over \nPassOneRangeReasonFour{}. All five are certified ahead at $k = 128$, and none has a crossover
+(seed-level gain \nSeedDiffOneTwentyEightReasonFour{} at $k = 128$, Holm $p$ \nConfReasonOneTwentyEightHolm{}). The
+verdict does not turn on the base's decoding. Temperature \cTOne{} is the base's best large-$k$ decoding (pass@1024
+\nPassTenTwentyFourBaseTOneFour{}), in line with \citet{orly2026temperature}, who find for the same model on MATH-500
+that the pass@$K$-optimal temperature rises with the sampling budget and reaches \cTOne{} at $K = 1024$. Decoded the same way, the model reaches \nPassTenTwentyFourMainTOneFour{} and is
+certified ahead at every $k$ up to \nAheadToMainTOneFour{}; \alt{rule5}{a}{every seed is certified ahead at every
+$k \le 512$ under both scores}\alt{rule5}{b}{a seed has a certified crossover}\alt{rule5}{c}{the lead is certified up
+to $k = 128$ in every seed and unresolved beyond}. The exchange rate (Figure~\ref{fig:diff}, right) decays with $k$:
+a lead that narrows but does not close.
+
+\subsection{What was within the base's reach}
+\label{sec:reach}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\figwidth]{f6_reach}
+  \caption{Per-problem solve rate of GRPO at step 400 against the base on the 500 4-number problems (pooled
+  $n = 2048$, strict; zero drawn at the left and bottom edges; dotted: equal rates). (a) Answer-only: most problems the
+  base solves fall to zero (red) or to one fixed answer. (b) Reasoning: almost every problem moves up, and the
+  problems only the trained model solves (blue) sit where the base's rate is below $1/2048$.}
+  \label{fig:reach}
+\end{figure}
+
+Figure~\ref{fig:reach} shows the two verdicts problem by problem. At matched $n = 2048$ (strict), the reasoning model
+solves \nReachModelOnlyMainFourStr{} problems the base never does and loses \nReachBaseOnlyMainFourStr{}, with
+\nReachCertifiedLossesMainFourStr{} certified losses (noise floor \nNoiseFloorBaseFourStr{}); the answer-only model
+gains \nReachModelOnlyDirFour{} and loses \nReachBaseOnlyDirFour{}. Much of the apparent new reach at $n = 256$ is
+sampling: of the \nSetESevenProblems{} problems the base never solved in 256 samples but some checkpoint of the main
+run did, the base solves \nSetESevenBaseSolvedStr{} with 2048 samples and \nSetESevenMainGainedFourHundredModelOnlyStr{}
+stay model-only, while the \nSetXFourReasonProblems{} problems a reasoning run lost at $n = 256$ are not lost at
+$n = 2048$. \alt{cSixReach}{notnew}{By the rule fixed before the data, the gain is sample efficiency within the base's
+reach, not new reach.}\alt{cSixReach}{sampleeff}{By the rule fixed before the data, the gain is both: a large gain in
+sample efficiency within the base's reach, and a smaller set of problems the base does not reach in 2048 samples at
+either temperature.}

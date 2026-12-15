@@ -1,0 +1,47 @@
+\section{Inside a sample: mostly persistence}
+\label{sec:mechanism}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\figwidth]{f3_mechanism}
+  \caption{Left: probability of a first hit within the first $j$ candidates of a reasoning sample (4-number
+  problems, automatic extraction): the base (to the ranks it reaches, with at-risk counts), GRPO at steps 50, 200
+  and 400 (all seeds faint), the greedy list and the prior sampler; answer-only models as points at $j = 1$; marks at
+  each model's mean number of candidates. Right: the gain in $\log$ pass@1 over the base, split into answer format,
+  persistence and proposal quality; seed mean with its interval.}
+  \label{fig:mechanism}
+\end{figure}
+
+A reasoning sample is a short search: propose, evaluate, compare with the target, answer or propose again (Table~\ref{tab:inside}, Appendix~\ref{app:robust}). The base tries \nCandsBase{} candidates per 4-number sample.
+The step-400 model tries \nCandsMainFourHundred{} (seeds \nCandsRange{}) at \nTokPerCandMainFourHundred{} tokens each
+(base \nTokPerCandBase{}). The probability that some candidate hits rises from \nPHitBase{} to \nPHitMainFourHundred{}.
+Given a hit, the probability of a correct answer rises from \nSelectionBase{} to \nSelectionMainFourHundred{}.
+The trained model answers when it has a hit and keeps going otherwise, so \nTruncSearchMainFourHundred{} of its
+samples reach the cap and its wrong-value answers almost vanish.
+
+\paragraph{Three parts of the gain.}
+We split the gain in $\log$ pass@1 into \emph{answer format}, \emph{persistence} and \emph{proposal quality},
+factoring pass@1 into the probabilities of a valid answer, a hit among tried candidates, and selecting a hit.
+Persistence is the hit probability at the trained model's candidate count with the base's per-candidate hit rate;
+proposal quality is the rest. The terms are \nDecFormat{}, \nDecPersistence{} and \nDecProposal{} over the seeds
+(Figure~\ref{fig:mechanism}, right); that is, \nDecPersistenceShare{} from persistence, \nDecProposalShare{} from better
+proposals and \nDecFormatShare{} from format. Persistence is the largest term in every seed. At ranks the base
+reaches, the trained model is \nFirstHitRelOne{} more likely to have hit within one candidate and \nFirstHitRelFour{}
+within four (Figure~\ref{fig:mechanism},
+left)\alt{rule9margin}{about}{, within the margin at which we call proposals about as good as
+the base's}\alt{rule9margin}{rise}{, a rise beyond the margin at which we would call proposals about as good}. The gap
+opens at ranks the base never reaches. By step 50, the policy already answers only after a hit (selection
+\nSelectionMainFifty{}). From there to step 400, candidates increase and tokens per candidate fall
+(\nTokPerCandMainFifty{} to \nTokPerCandMainFourHundred{}).
+
+\paragraph{Without the extractor.}
+Given the same numbers with a different target, \nSwapSMainFour{} of the step-400 model's candidates change, against
+\nSwapSBaseFour{} of the base's\alt{rule9target}{reads}{}\alt{rule9target}{not}{ (not above the base by the rule fixed in
+advance)}\alt{rule9target}{mixed}{ (seeds on both sides of the rule)}: the trace reads the target more. Asked for an
+answer alone, the reasoning-trained weights hit \nLiftPriorSingleMainAsdirectFourHundred{} times as often as the prior
+sampler (base \nLiftPriorSingleDirectBase{}), so part of what training taught is in the proposal. And the base's
+per-token negative log-likelihood is \nNllMainFourHundredFour{} nats higher for the trained models' correct
+completions than for its own (Appendix~\ref{app:training}): the trained traces are not a reweighting of what the base
+already writes.
+Appendix~\ref{app:trace} shows one trace pair. Table~\ref{tab:hypotheses} gives the registered Shapley split (H2),
+which credits more to skill. The extractor's validation is in Appendix~\ref{app:extractor}.

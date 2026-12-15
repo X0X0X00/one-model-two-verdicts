@@ -1,0 +1,27 @@
+\scriptsize\compactpendingtrue
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrlrr}
+\toprule
+endpoint (4-number, lenient) & $S$ & seed mean [seed-level CI] & $p$ & Holm $p$ \\
+\midrule
+reason: pass@1 - base, T 0.6 & \nConfReasonPassOneS{} & \nConfReasonPassOne{} \nConfReasonPassOneCI{} & \nConfReasonPassOneP{} & \nConfReasonPassOneHolm{} \\
+reason: pass@128 - base, T 0.6 & \nConfReasonOneTwentyEightS{} & \nConfReasonOneTwentyEight{} \nConfReasonOneTwentyEightCI{} & \nConfReasonOneTwentyEightP{} & \nConfReasonOneTwentyEightHolm{} \\
+reason: pass@128 - base, T 1.0 & \nConfReasonOneTwentyEightTOneS{} & \nConfReasonOneTwentyEightTOne{} \nConfReasonOneTwentyEightTOneCI{} & \nConfReasonOneTwentyEightTOneP{} & \nConfReasonOneTwentyEightTOneHolm{} \\
+reason: pass@512 - base, T 1.0, pooled & \nConfReasonFiveTwelveTOneS{} & \nConfReasonFiveTwelveTOne{} \nConfReasonFiveTwelveTOneCI{} & \nConfReasonFiveTwelveTOneP{} & \nConfReasonFiveTwelveTOneHolm{} \\
+reason: late change pass@128, T 0.6 & \nConfReasonLateS{} & \nConfReasonLate{} \nConfReasonLateCI{} & \nConfReasonLateP{} & \nConfReasonLateHolm{} \\
+direct: pass@1 - base, T 0.6 & \nConfDirectPassOneS{} & \nConfDirectPassOne{} \nConfDirectPassOneCI{} & \nConfDirectPassOneP{} & \nConfDirectPassOneHolm{} \\
+direct: pass@128 - base, T 0.6 & \nConfDirectOneTwentyEightS{} & \nConfDirectOneTwentyEight{} \nConfDirectOneTwentyEightCI{} & \nConfDirectOneTwentyEightP{} & \nConfDirectOneTwentyEightHolm{} \\
+direct: pass@128 - base, T 1.0 & \nConfDirectOneTwentyEightTOneS{} & \nConfDirectOneTwentyEightTOne{} \nConfDirectOneTwentyEightTOneCI{} & \nConfDirectOneTwentyEightTOneP{} & \nConfDirectOneTwentyEightTOneHolm{} \\
+direct: late change pass@128, T 0.6 & \nConfDirectLateS{} & \nConfDirectLate{} \nConfDirectLateCI{} & \nConfDirectLateP{} & \nConfDirectLateHolm{} \\
+\midrule
+eval-seed dispersion (pooled tag, 4-number) & & ratio strict / lenient & $p$ strict & $p$ lenient \\
+\midrule
+base-n2048 &  & \nDispRatioBaseNTwentyFortyEightFourStr{} / \nDispRatioBaseNTwentyFortyEightFour{} & \nDispPBaseNTwentyFortyEightFourStr{} & \nDispPBaseNTwentyFortyEightFour{} \\
+main-400-n2048 &  & \nDispRatioMainFourHundredNTwentyFortyEightFourStr{} / \nDispRatioMainFourHundredNTwentyFortyEightFour{} & \nDispPMainFourHundredNTwentyFortyEightFourStr{} & \nDispPMainFourHundredNTwentyFortyEightFour{} \\
+direct-base-n2048 &  & \nDispRatioDirectBaseNTwentyFortyEightFourStr{} / \nDispRatioDirectBaseNTwentyFortyEightFour{} & \nDispPDirectBaseNTwentyFortyEightFourStr{} & \nDispPDirectBaseNTwentyFortyEightFour{} \\
+direct-400-n2048 &  & \nDispRatioDirectFourHundredNTwentyFortyEightFourStr{} / \nDispRatioDirectFourHundredNTwentyFortyEightFour{} & \nDispPDirectFourHundredNTwentyFortyEightFourStr{} & \nDispPDirectFourHundredNTwentyFortyEightFour{} \\
+base-t1-n2048 &  & \nDispRatioBaseTOneNTwentyFortyEightFourStr{} / \nDispRatioBaseTOneNTwentyFortyEightFour{} & \nDispPBaseTOneNTwentyFortyEightFourStr{} & \nDispPBaseTOneNTwentyFortyEightFour{} \\
+main-s1-400-n2048 &  & \nDispRatioMainSOneFourHundredNTwentyFortyEightFourStr{} / \nDispRatioMainSOneFourHundredNTwentyFortyEightFour{} & \nDispPMainSOneFourHundredNTwentyFortyEightFourStr{} & \nDispPMainSOneFourHundredNTwentyFortyEightFour{} \\
+direct-s1-400-n2048 &  & \nDispRatioDirectSOneFourHundredNTwentyFortyEightFourStr{} / \nDispRatioDirectSOneFourHundredNTwentyFortyEightFour{} & \nDispPDirectSOneFourHundredNTwentyFortyEightFourStr{} & \nDispPDirectSOneFourHundredNTwentyFortyEightFour{} \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,237 @@
+
+\newpage
+\section*{Appendix}\suppressfloats[t]%
+\section{Registered hypotheses}
+\label{app:hypotheses}
+The proposal registered five hypotheses with refutation rules before any GPU run; Table~\ref{tab:hypotheses} lists
+them with their verdicts. H1 (sharpening) predicted that GRPO raises pass@1 but leaves coverage above the
+target-blind prior unchanged within a fixed window in both formats. It is refuted in reasoning mode
+(\nAboveLuckPriorMainFour{}), and its answer-only verdict is in the table. The above-chance test cannot judge a
+trained policy on its own. For a policy with one answer per problem, the test equals coverage itself. If a policy
+answers only after checking a candidate, it passes the test whatever its proposals are worth.
+Section~\ref{sec:mechanism} therefore asks the question at the candidate level. H2 (search) attributed more than half
+of the reasoning-mode gain to validity and breadth under a registered Shapley split over validity, per-candidate
+accuracy and the number of candidates. The sequential split of Section~\ref{sec:mechanism} is reported next to it. H3
+(mode) predicted that answer-only training loses more above-chance coverage than reasoning-mode training. H4 (knobs)
+predicted that larger $G$ and $\beta > 0$ lose less. H5 (shape collapse) predicted that answer-only GRPO raises
+3-number pass@1 by concentrating on frequent shapes, with its own-shape lift staying below two. The lift does stay
+below two, but H5 is refuted by its second clause. On 3-number problems, the share solved above the model's own-shape
+null grows by \nOwnCovChangeDirThreeStr{} (seed 0) and \nOwnCovChangeDirSOneThreeStr{} (seed 1), so the answer-only
+gain is not only a shift toward frequent shapes.
+\begin{table}[tbp]
+  \centering
+  \caption{Registered hypotheses (proposal, 11/07) with their refutation rules and verdicts.}
+  \label{tab:hypotheses}
+  \input{generated/tables/ta1_hypotheses}
+\end{table}
+
+\section{Fresh confirmation split}
+\label{app:fresh}
+We ran the pilot and made every analysis choice on the dev split. Before drawing a single sample, we therefore
+registered three claims (\texttt{docs/fresh\_split\_prereg.md}) and tested them on a new split. This split has 245
+three-number and 500 four-number problems with numbers drawn uniformly from 1 to 99 and the target from 10 to 100. We
+kept only solvable problems not in the training file. Their number and target distributions and exact guessing-floor
+rates match the dev split's. The models are the step-400 checkpoints (reasoning seeds 0 and 1, answer-only seed 4).
+Sampling, nulls and the paired simultaneous band follow the main text (strict score, 4-number problems). The claims
+were: (1) the reasoning model is certified ahead of its base at every $k \le n/2$ and the base is never
+certified ahead; (2) the answer-only model is ahead at $k = 1$ and the base is certified ahead from some $k \le 128$
+on; (3) at temperature \cTOne{} for both, the reasoning model is certified ahead at every $k \le n/2$. All three hold
+(Table~\ref{tab:fresh}). The levels are close to the dev split's, and the trained reasoning model is again truncated
+by the cap in \nFrTruncMainNFour{} of its 4-number samples.
+\begin{table}[tbp]
+  \centering
+  \caption{Fresh split, 4-number problems, strict score: pass@1 and pass@128 of the base $\to$ the trained model, the
+  largest $K$ with the trained model certified ahead at every $k \le K$ ($K \le n/2$), and the $k$ from which the base
+  is certified ahead. Pooled evaluations (four eval seeds) have $n = 1024$; single ones have $n = 256$. All three
+  registered claims hold.}
+  \label{tab:fresh}
+  \footnotesize\setlength{\tabcolsep}{3pt}
+  \begin{tabular}{llrccrr}
+    \toprule
+    claim & comparison & $n$ & pass@1 & pass@128 & ahead to & base ahead from \\
+    \midrule
+    1 & reasoning, seed 0 & 1024 & \nFrPassOneBaseNFour{} $\to$ \nFrPassOneMainNFour{} & \nFrPassOneTwentyEightBaseNFour{} $\to$ \nFrPassOneTwentyEightMainNFour{} & \nFrAheadToMainNFour{} & \nFrBehindFromMainNFour{} \\
+    1 & reasoning, seed 1 & 256 & \nFrPassOneBaseSmallFour{} $\to$ \nFrPassOneMainSOneFour{} & \nFrPassOneTwentyEightBaseSmallFour{} $\to$ \nFrPassOneTwentyEightMainSOneFour{} & \nFrAheadToMainSOneFour{} & \nFrBehindFromMainSOneFour{} \\
+    2 & answer-only, seed 4 & 1024 & \nFrPassOneDirBaseNFour{} $\to$ \nFrPassOneDirNFour{} & \nFrPassOneTwentyEightDirBaseNFour{} $\to$ \nFrPassOneTwentyEightDirNFour{} & \nFrAheadToDirNFour{} & \nFrBehindFromDirNFour{} \\
+    3 & reasoning, $T$ \cTOne{} & 256 & \nFrPassOneBaseTOneFour{} $\to$ \nFrPassOneMainTOneFour{} & \nFrPassOneTwentyEightBaseTOneFour{} $\to$ \nFrPassOneTwentyEightMainTOneFour{} & \nFrAheadToMainTOneFour{} & \nFrBehindFromMainTOneFour{} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Deviations from the proposal.} The proposal planned one rented A100 and 21--49 GPU-hours. We used about
+\cGpuHours{} GPU-hours on eight A100s, covering the extra seeds, the 1600- and 3200-step runs, the token-cap, loss, KL
+and group-size grids and the \QwenLarge{} runs. The proposal planned a test set reserved before training, but none was
+reserved. The fresh split above, drawn after training from outside the training file, takes its place. Above-luck
+coverage uses one fixed threshold, $p < 10^{-4}$ per problem, instead of a Bonferroni level per stratum. The extractor
+is validated on 120 traces instead of 100.
+
+\section{Reach of the base}
+\label{app:reach}
+For each model and both decoding temperatures of the base, Table~\ref{tab:reach} gives the counts at matched $n$
+(model-only, base-only, both and neither), the certified per-problem gains and losses, the base-against-base noise
+distribution over evaluation seeds, and the resampled sets. These are the problems the main run gained at $n = 256$
+and those each run lost, sampled 2048 times by the base and by the model. Table~\ref{tab:threenum} and
+Figure~\ref{fig:threenum} show the 3-number stratum, where the base already solves almost every problem by $k = 256$
+and the greedy list reaches every problem early. Training raises pass@1 there in both formats, and the answer-only
+collapse appears as a loss of pass@k at large $k$, but no coverage effect can be measured.
+\begin{table}[tbp]
+  \centering
+  \caption{Reach at matched $n$ (4-number problems): counts of problems solved only by the model, only by the base, by
+  both and by neither; certified gains and losses; noise floor; and the resampled gained and lost sets.}
+  \label{tab:reach}
+  \input{generated/tables/ta2_reach}
+\end{table}
+\begin{table}[tbp]
+  \centering
+  \caption{Answer-only prompt on 3-number problems: the block of Table~\ref{tab:main} not needed in the main text,
+  with the same columns.}
+  \label{tab:threenum}
+  \input{generated/tables/t1b_three}
+\end{table}
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\figwidth]{fa2_three_numbers}
+  \caption{pass@k on 3-number problems, both prompts: the stratum is saturated at large $k$ for every sampler, so it
+  shows the pass@1 effect of training and the answer-only collapse but no coverage effect.}
+  \label{fig:threenum}
+\end{figure}
+
+\section{Candidate-level table, robustness table and training dynamics}
+\label{app:robust}
+Table~\ref{tab:inside} is discussed in Section~\ref{sec:mechanism}, Table~\ref{tab:robust} in
+Section~\ref{sec:robustness}, and Figure~\ref{fig:dynamics} in Section~\ref{sec:budget}. The \QwenLarge{} rows
+repeat the \QwenSmall{} pattern: with the reasoning prompt, GRPO raises candidates per sample from
+\nCandsQSeventeenBase{} to \nCandsQSeventeenMainFourHundred{} (seed 1: \nCandsQSeventeenMainSOneFourHundred{}) and
+P(correct $\mid$ hit) from \nSelectionQSeventeenBase{} to \nSelectionQSeventeenMainFourHundred{}, while the hit
+rate of the first candidate moves in opposite directions in the two seeds (\nFirstHitRateQSeventeenMainFourHundred{}
+and \nFirstHitRateQSeventeenMainSOneFourHundred{}, base \nFirstHitRateQSeventeenBase{}): more attempts, not better
+first attempts.
+\begin{table}[tbp]
+  \centering
+  \caption{Inside one sample on 4-number problems (automatic extraction, version 2): candidates per sample, tokens
+  per candidate, hit rate of the first candidate, P(some candidate hits), P(correct $\mid$ hit), P(correct $\mid$
+  finished), share cut by the cap; across 256 samples of a problem, distinct candidates and entropy of the first
+  candidate; target sensitivity $S$ from the target-swap test.}
+  \label{tab:inside}
+  \input{generated/tables/t2_inside}
+\end{table}
+\begin{table}[tbp]
+  \centering
+  \caption{Robustness and controls on 4-number problems (lenient): change in pass@1 and pass@128 against the base at
+  the same setting, the certified ranges, and candidates per sample where defined. Single evaluations at $n = 256$
+  unless stated; ablations are contrasts against the $\beta = 0$ replicates with a $t$ interval over seeds.}
+  \label{tab:robust}
+  \input{generated/tables/t3_robust}
+\end{table}
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\figwidth]{f5_dynamics}
+  \caption{Against training step (log axis; seed mean with per-seed lines; 4-number problems): (a) pass@1 and
+  pass@128, with the base's pass@128 at both temperatures as bands and the answer-only runs dashed; (b) candidates
+  per sample and distinct candidates in 256 samples, with the base's values as lines; (c) share of samples cut by
+  the cap and entropy of the first candidate.}
+  \label{fig:dynamics}
+\end{figure}
+
+\section{Statistical protocol and noise budget}
+\label{app:stats}
+Each pass@k is the unbiased estimator over $n$ samples; a model is compared with the base on the same problems, the
+difference is bootstrapped over problems within strata, and the band over $k$ is simultaneous (the sup-$t$
+construction over the $k$ grid). Each complete set of evaluation seeds is pooled once. Table~\ref{tab:stats}
+reports the dispersion of pass@1 and pass@128 across evaluation seeds for the base and the trained models, the
+between-training-seed dispersion, the bootstrap standard error at each $k$, a test that evaluation seeds behave
+as independent draws, and the nine confirmatory endpoints fixed before the data with their Holm-adjusted
+$p$-values over training seeds. Statements are made at $k \le n/2$; the sensitivity of the certified ranges to
+the band level and to equal $n$ on both sides is reported in the same table.
+\begin{table}[tbp]
+  \centering
+  \caption{Confirmatory endpoints (seed-level $t$ tests with a Holm correction) and the dispersion of pass@k across
+  evaluation seeds and training seeds.}
+  \label{tab:stats}
+  \input{generated/tables/ta3_stats}
+\end{table}
+
+\section{A trace pair}
+\label{app:trace}
+Figure~\ref{fig:trace} shows a median-length base sample and a correct trained sample on one 4-number problem that
+the base solves in a few of the 256 samples and the step-400 model in about half. The base sample keeps a fixed
+format, evaluates each expression correctly, and ends by declaring a hit on an expression that drops two of the
+four numbers. The trained sample tries candidates faster, in one line each, and answers only when a candidate over
+all four numbers equals the target.
+
+The repository's trace-pair file (\texttt{release/qualitative/trace\_pairs.md}) contains \nTpProblems{} problems from
+three groups of the split, defined by how often each model solves a problem in its 256 samples (base never, trained
+model often; both often; base sometimes, trained model never) and not drawn in proportion to the groups' sizes, with
+two random completions of each model per problem. In these \nTpCompletions{} completions per model the trained model
+behaves as in the figure: it tries more candidates and answers only with one that reaches the target. Its median is
+\nTpMainCandsMed{} candidates per completion (at most \nTpMainCandsMax{}) against the base's \nTpBaseCandsMed{} (at
+most \nTpBaseCandsMax{}), a gap that comes from the first and third groups; on the problems both often solve the two
+differ little. Each of its \nTpMainCorrect{} correct completions answers with the first candidate that reaches the
+target, and none of its completions answers wrongly; the other \nTpMainTrunc{} are cut at the token cap without an
+answer, \nTpMainTruncHit{} of them after a candidate had already reached the target. The base answers correctly in
+\nTpBaseCorrect{} completions and wrongly in \nTpBaseWrong{} (a wrong value, a malformed expression or the wrong
+numbers); \nTpBaseStopped{} of its \nTpBaseNoAns{} completions without an answer end before the cap. On the
+\nTpOnlyBaseProblems{} problems of the third group none of the base's completions here is correct, and all
+\nTpOnlyBaseMainTrunc{} trained completions are cut at the cap after \nTpOnlyBaseCandsMin{} to \nTpOnlyBaseCandsMax{}
+candidates.
+\begin{figure}[tbp]
+  \input{generated/trace_pair}
+  \caption{A base sample and a trained sample on the same problem (numbers and target in the generated file's
+  provenance comment; the base sample is abridged in the middle).}
+  \label{fig:trace}
+\end{figure}
+
+\section{Extractor validation}
+\label{app:extractor}
+The candidate extractor reads every arithmetic expression over the given numbers that a trace evaluates. Version 1
+matched expressions using a fixed grammar. Version 2 adds the forms the trained models use (chained equalities,
+expressions written across lines, a value stated before its expression). The main text's candidate-level numbers use
+this version. Table~\ref{tab:extractor} gives the candidate-level numbers under both versions, the sensitivity of the
+format / persistence / proposal split to the extractor's measured recall, and the validation on hand-labelled traces.
+Two annotators labelled \nAnnTracesBase{} base and \nAnnTracesMain{} trained traces (GRPO seed 0, step 400), shuffled
+and unmarked. Following a written guide, each worked alone, without the extractor's output. They then resolved
+their differences into one adjudicated sheet. The sheet lists each trace's full expressions and, in a separate column, its
+chains of partial steps. Against both together, version 2 has precision / recall \nAnnPrecBase{} / \nAnnRecBase{} on
+the base traces (\nAnnRefCandsBase{} labelled items) and \nAnnPrecMain{} / \nAnnRecMain{} on the trained traces
+(\nAnnRefCandsMain{}). Against the full expressions alone, version 1 has \nAnnPrecBaseVOne{} / \nAnnRecBaseVOne{} on
+the base traces (\nAnnRefCandsBaseVOne{}) and \nAnnPrecMainVOne{} / \nAnnRecMainVOne{} on the trained traces
+(\nAnnRefCandsMainVOne{}). Between the two annotators, candidate-set $F_1$ is \nAnnCandFOne{}, and Cohen's $\kappa$
+is \nAnnKappaAnyHit{} on whether a trace reaches the target and \nAnnKappaMTwo{} on whether it tries at least two
+candidates. Their lowest $\kappa$, \nAnnKappaFalseSucc{}, is on whether a trace claims a success it does not have.
+The extractor's false-success flag fires only when a trace states the target as a number after a candidate whose
+value is not the target. It finds \nAnnFalseSuccExt{} of the \nAnnFalseSuccRef{} traces the adjudicated sheet marks
+($\kappa$ \nAnnKappaFalseSuccExt{} between flag and sheet). Only numbers in this validation use that flag.
+\begin{table}[tbp]
+  \centering
+  \caption{Extractor v1 against v2, sensitivity of the split to recall, and validation on hand-labelled traces.}
+  \label{tab:extractor}
+  \input{generated/tables/ta4_extractor}
+\end{table}
+
+\section{Training curves, temperature, base likelihood and hyperparameters}
+\label{app:training}
+Figure~\ref{fig:training} shows reward, outcome shares, completion length, clipped ratio and entropy against the
+training step for the reasoning, answer-only, KL, cap, DAPO and \QwenLarge{} runs. Figure~\ref{fig:nlltemp} shows the
+base model's per-token negative log-likelihood of the trained models' correct completions against the training step,
+relative to the base's own correct completions on the problems both solved. It also shows pass@k of the base against
+its sampling temperature in both directions. Hyperparameters: learning rate $10^{-6}$, $G = 8$, 256 rollouts per step
+(32 prompts), rollout temperature \cTrainT{}, clip $\epsilon = \cEps$, no KL unless stated, 400 steps (3200 for the
+long runs), checkpoint every 50 steps (200 for the long and cap runs), micro-batch 8, bf16 training with fp32 master
+weights, vLLM rollouts with a 1024-token completion cap (64, 128, 256, 512 or 2048). Evaluation: temperature
+\cEvalT{}, top-$p$ \cEvalTopP{}, no top-$k$, $n = 256$ per seed. Compute: all runs and evaluations used eight
+A100-40GB GPUs on one server, about \cGpuHours{} GPU-hours in total.
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\figwidth]{fa1_training}
+  \caption{Training curves: reward, outcome shares, completion length, clipped ratio and entropy against the
+  training step.}
+  \label{fig:training}
+\end{figure}
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\figwidth]{fa3_nll_temperature}
+  \caption{Left: the base model's negative log-likelihood of the trained models' correct completions against the
+  training step, relative to the base's own correct completions on the problems both solved. Right: pass@k of the
+  base against its sampling temperature.}
+  \label{fig:nlltemp}
+\end{figure}

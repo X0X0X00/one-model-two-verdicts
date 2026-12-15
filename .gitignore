@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Runtime data lives on the data disk (see env.sh), never in this repo
+*.safetensors
+*.parquet
+wandb/
+runs/
+# LaTeX build products
+docs/*.aux
+docs/*.bbl
+docs/*.blg
+docs/*.log
+docs/*.out
+docs/*.pdf
+docs/refs.bib

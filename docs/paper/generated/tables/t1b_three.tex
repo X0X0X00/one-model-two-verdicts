@@ -1,0 +1,12 @@
+\footnotesize\compactpendingtrue
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lrllllrrr}
+\toprule
+ & $n$ & pass@1 & @16 & @128 & @1024 & ahead\,/\,behind & gained\,/\,lost & cut \\
+\midrule
+\multicolumn{9}{l}{\emph{Answer-only prompt, 3-number problems, T 0.6}} \\
+Base & 2048 & \nPassOneDirBaseThree{} (\nPassOneDirBaseThreeStr{}) & \nPassSixteenDirBaseThree{} & \nPassOneTwentyEightDirBaseThree{} & \nPassTenTwentyFourDirBaseThree{} & -- & noise \nNoiseFloorDirBaseThree{} & \nTruncDirBaseThree{} \\
+GRPO seed 0 & 2048 & \nPassOneDirThree{} (\nPassOneDirThreeStr{}) & \nPassSixteenDirThree{} & \nPassOneTwentyEightDirThree{} & \nPassTenTwentyFourDirThree{} & \nAheadToDirThree{}\,/\,\nBehindFromDirThree{} & \nGainedDirThree{}\,/\,\nLostDirThree{} & \nTruncDirThree{} \\
+GRPO seed 1 & 2048 & \nPassOneDirSOneThree{} (\nPassOneDirSOneThreeStr{}) & \nPassSixteenDirSOneThree{} & \nPassOneTwentyEightDirSOneThree{} & \nPassTenTwentyFourDirSOneThree{} & \nAheadToDirSOneThree{}\,/\,\nBehindFromDirSOneThree{} & \nGainedDirSOneThree{}\,/\,\nLostDirSOneThree{} & \nTruncDirSOneThree{} \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,745 @@
+{"index": 4293, "nums": [71, 34, 57], "target": 48}
+{"index": 4342, "nums": [89, 38, 67], "target": 16}
+{"index": 4540, "nums": [94, 89, 63], "target": 68}
+{"index": 6020, "nums": [81, 9, 45], "target": 54}
+{"index": 8157, "nums": [58, 97, 58], "target": 98}
+{"index": 8307, "nums": [42, 13, 21], "target": 76}
+{"index": 8631, "nums": [19, 15, 59], "target": 25}
+{"index": 11118, "nums": [57, 31, 61], "target": 87}
+{"index": 12350, "nums": [26, 76, 75], "target": 25}
+{"index": 12679, "nums": [70, 56, 80], "target": 66}
+{"index": 14381, "nums": [54, 55, 2], "target": 28}
+{"index": 15345, "nums": [80, 51, 43], "target": 14}
+{"index": 17249, "nums": [5, 29, 66], "target": 32}
+{"index": 17676, "nums": [32, 33, 61], "target": 60}
+{"index": 18257, "nums": [20, 74, 32], "target": 86}
+{"index": 19464, "nums": [50, 53, 48], "target": 51}
+{"index": 23587, "nums": [59, 63, 75], "target": 71}
+{"index": 24058, "nums": [63, 73, 14], "target": 24}
+{"index": 24290, "nums": [50, 72, 98], "target": 76}
+{"index": 26279, "nums": [34, 68, 67], "target": 65}
+{"index": 30774, "nums": [22, 96, 24], "target": 50}
+{"index": 31156, "nums": [45, 20, 61], "target": 36}
+{"index": 32896, "nums": [26, 35, 81], "target": 90}
+{"index": 34026, "nums": [58, 8, 64], "target": 14}
+{"index": 35541, "nums": [87, 29, 29], "target": 88}
+{"index": 40635, "nums": [14, 63, 3], "target": 74}
+{"index": 41520, "nums": [90, 2, 97], "target": 14}
+{"index": 41905, "nums": [95, 86, 96], "target": 87}
+{"index": 42793, "nums": [35, 37, 99], "target": 27}
+{"index": 44442, "nums": [52, 36, 16], "target": 72}
+{"index": 45466, "nums": [10, 76, 3], "target": 46}
+{"index": 45579, "nums": [76, 21, 1], "target": 97}
+{"index": 45805, "nums": [5, 67, 19], "target": 81}
+{"index": 46806, "nums": [35, 90, 7], "target": 48}
+{"index": 47752, "nums": [42, 50, 1], "target": 92}
+{"index": 47873, "nums": [21, 57, 10], "target": 88}
+{"index": 48639, "nums": [2, 13, 20], "target": 27}
+{"index": 48920, "nums": [17, 15, 5], "target": 70}
+{"index": 49844, "nums": [95, 68, 17], "target": 44}
+{"index": 50038, "nums": [2, 1, 82], "target": 40}
+{"index": 51278, "nums": [13, 51, 14], "target": 78}
+{"index": 53119, "nums": [50, 94, 47], "target": 25}
+{"index": 56528, "nums": [30, 71, 78], "target": 37}
+{"index": 58231, "nums": [3, 76, 90], "target": 11}
+{"index": 59324, "nums": [16, 29, 46], "target": 59}
+{"index": 59822, "nums": [3, 20, 23], "target": 46}
+{"index": 60135, "nums": [40, 92, 25], "target": 27}
+{"index": 61010, "nums": [31, 28, 39], "target": 98}
+{"index": 64059, "nums": [85, 83, 81], "target": 79}
+{"index": 64334, "nums": [74, 72, 61], "target": 63}
+{"index": 67476, "nums": [95, 36, 57], "target": 60}
+{"index": 68086, "nums": [8, 24, 86], "target": 89}
+{"index": 69060, "nums": [11, 53, 12], "target": 53}
+{"index": 70216, "nums": [8, 49, 37], "target": 94}
+{"index": 71011, "nums": [68, 57, 46], "target": 35}
+{"index": 71345, "nums": [15, 30, 39], "target": 78}
+{"index": 72484, "nums": [31, 23, 32], "target": 24}
+{"index": 75860, "nums": [93, 5, 21], "target": 67}
+{"index": 76792, "nums": [3, 51, 76], "target": 59}
+{"index": 78534, "nums": [63, 7, 12], "target": 44}
+{"index": 82781, "nums": [42, 39, 52], "target": 55}
+{"index": 83136, "nums": [47, 13, 65], "target": 99}
+{"index": 83773, "nums": [9, 46, 14], "target": 69}
+{"index": 84696, "nums": [60, 68, 81], "target": 47}
+{"index": 85658, "nums": [8, 48, 12], "target": 44}
+{"index": 89690, "nums": [24, 32, 43], "target": 99}
+{"index": 91708, "nums": [73, 74, 92], "target": 92}
+{"index": 96819, "nums": [44, 6, 24], "target": 14}
+{"index": 97241, "nums": [58, 63, 18], "target": 23}
+{"index": 98511, "nums": [80, 47, 92], "target": 35}
+{"index": 98910, "nums": [48, 82, 64], "target": 98}
+{"index": 98950, "nums": [71, 3, 24], "target": 44}
+{"index": 99991, "nums": [4, 29, 84], "target": 59}
+{"index": 100172, "nums": [28, 13, 5], "target": 46}
+{"index": 103415, "nums": [93, 33, 35], "target": 25}
+{"index": 107299, "nums": [89, 58, 36], "target": 67}
+{"index": 108620, "nums": [78, 68, 71], "target": 26}
+{"index": 108648, "nums": [88, 22, 11], "target": 90}
+{"index": 108659, "nums": [48, 56, 11], "target": 19}
+{"index": 111595, "nums": [32, 2, 58], "target": 84}
+{"index": 118307, "nums": [63, 34, 31], "target": 21}
+{"index": 118417, "nums": [44, 45, 54], "target": 53}
+{"index": 119047, "nums": [85, 99, 69], "target": 83}
+{"index": 122442, "nums": [55, 50, 56], "target": 61}
+{"index": 123471, "nums": [60, 84, 15], "target": 88}
+{"index": 123533, "nums": [55, 83, 14], "target": 14}
+{"index": 125505, "nums": [25, 3, 53], "target": 84}
+{"index": 126600, "nums": [79, 51, 56], "target": 28}
+{"index": 128663, "nums": [49, 48, 35], "target": 34}
+{"index": 134037, "nums": [90, 72, 58], "target": 76}
+{"index": 135654, "nums": [26, 86, 94], "target": 18}
+{"index": 139152, "nums": [74, 90, 79], "target": 95}
+{"index": 141467, "nums": [33, 22, 29], "target": 40}
+{"index": 146530, "nums": [41, 77, 8], "target": 28}
+{"index": 149188, "nums": [73, 92, 11], "target": 15}
+{"index": 150265, "nums": [42, 85, 64], "target": 63}
+{"index": 150342, "nums": [70, 86, 34], "target": 50}
+{"index": 153474, "nums": [70, 19, 39], "target": 12}
+{"index": 155946, "nums": [85, 88, 5], "target": 15}
+{"index": 155992, "nums": [44, 3, 57], "target": 63}
+{"index": 157064, "nums": [34, 93, 1], "target": 58}
+{"index": 158738, "nums": [70, 57, 64], "target": 51}
+{"index": 163139, "nums": [93, 57, 57], "target": 21}
+{"index": 165485, "nums": [68, 2, 13], "target": 47}
+{"index": 176354, "nums": [33, 23, 58], "target": 48}
+{"index": 176810, "nums": [31, 32, 4], "target": 23}
+{"index": 177668, "nums": [90, 28, 27], "target": 90}
+{"index": 178597, "nums": [20, 32, 30], "target": 18}
+{"index": 190262, "nums": [17, 37, 71], "target": 91}
+{"index": 190514, "nums": [97, 58, 60], "target": 21}
+{"index": 195677, "nums": [60, 77, 11], "target": 28}
+{"index": 195995, "nums": [99, 85, 29], "target": 15}
+{"index": 196996, "nums": [82, 68, 98], "target": 52}
+{"index": 198090, "nums": [69, 55, 79], "target": 65}
+{"index": 201967, "nums": [87, 6, 39], "target": 54}
+{"index": 207669, "nums": [44, 45, 9], "target": 10}
+{"index": 210140, "nums": [80, 70, 30], "target": 40}
+{"index": 212712, "nums": [33, 16, 66], "target": 14}
+{"index": 215995, "nums": [84, 7, 29], "target": 62}
+{"index": 216384, "nums": [65, 18, 65], "target": 18}
+{"index": 217646, "nums": [46, 91, 4], "target": 49}
+{"index": 220081, "nums": [55, 54, 36], "target": 37}
+{"index": 223267, "nums": [10, 55, 77], "target": 12}
+{"index": 223414, "nums": [59, 42, 69], "target": 86}
+{"index": 223689, "nums": [99, 4, 52], "target": 86}
+{"index": 225183, "nums": [33, 25, 84], "target": 76}
+{"index": 225998, "nums": [82, 95, 2], "target": 54}
+{"index": 228111, "nums": [77, 34, 42], "target": 69}
+{"index": 228364, "nums": [85, 8, 64], "target": 93}
+{"index": 230316, "nums": [3, 10, 75], "target": 82}
+{"index": 234694, "nums": [4, 61, 77], "target": 12}
+{"index": 235796, "nums": [53, 53, 78], "target": 77}
+{"index": 237258, "nums": [16, 42, 3], "target": 29}
+{"index": 237554, "nums": [38, 9, 59], "target": 30}
+{"index": 237864, "nums": [6, 58, 30], "target": 63}
+{"index": 238584, "nums": [38, 22, 6], "target": 66}
+{"index": 244715, "nums": [68, 51, 76], "target": 43}
+{"index": 248051, "nums": [28, 56, 37], "target": 74}
+{"index": 249111, "nums": [54, 48, 40], "target": 45}
+{"index": 249566, "nums": [70, 42, 65], "target": 37}
+{"index": 255622, "nums": [7, 96, 9], "target": 80}
+{"index": 261594, "nums": [31, 18, 81], "target": 32}
+{"index": 261950, "nums": [22, 12, 84], "target": 94}
+{"index": 265440, "nums": [72, 64, 70], "target": 62}
+{"index": 265741, "nums": [53, 92, 29], "target": 10}
+{"index": 267560, "nums": [8, 32, 39], "target": 43}
+{"index": 268112, "nums": [16, 7, 96], "target": 42}
+{"index": 268394, "nums": [23, 92, 92], "target": 88}
+{"index": 269839, "nums": [89, 97, 78], "target": 86}
+{"index": 273717, "nums": [15, 5, 48], "target": 45}
+{"index": 277956, "nums": [7, 56, 3], "target": 52}
+{"index": 279682, "nums": [75, 55, 15], "target": 11}
+{"index": 282847, "nums": [17, 96, 74], "target": 39}
+{"index": 283456, "nums": [2, 18, 12], "target": 21}
+{"index": 295297, "nums": [4, 32, 3], "target": 44}
+{"index": 296748, "nums": [56, 18, 44], "target": 82}
+{"index": 303334, "nums": [32, 72, 23], "target": 63}
+{"index": 306074, "nums": [3, 20, 24], "target": 36}
+{"index": 309732, "nums": [16, 2, 10], "target": 36}
+{"index": 312255, "nums": [13, 14, 96], "target": 69}
+{"index": 319099, "nums": [93, 68, 10], "target": 35}
+{"index": 321779, "nums": [44, 21, 16], "target": 39}
+{"index": 323817, "nums": [52, 44, 20], "target": 12}
+{"index": 328282, "nums": [43, 83, 86], "target": 81}
+{"index": 329101, "nums": [71, 30, 63], "target": 38}
+{"index": 329107, "nums": [35, 81, 27], "target": 32}
+{"index": 329464, "nums": [30, 2, 66], "target": 72}
+{"index": 332155, "nums": [49, 48, 81], "target": 80}
+{"index": 332744, "nums": [43, 58, 9], "target": 92}
+{"index": 338176, "nums": [14, 12, 90], "target": 64}
+{"index": 346421, "nums": [75, 66, 29], "target": 38}
+{"index": 349148, "nums": [1, 7, 11], "target": 88}
+{"index": 349591, "nums": [98, 2, 3], "target": 92}
+{"index": 354995, "nums": [14, 11, 18], "target": 21}
+{"index": 355205, "nums": [1, 75, 5], "target": 79}
+{"index": 358240, "nums": [96, 71, 73], "target": 48}
+{"index": 360153, "nums": [64, 16, 43], "target": 91}
+{"index": 360893, "nums": [9, 59, 67], "target": 72}
+{"index": 363000, "nums": [42, 73, 21], "target": 52}
+{"index": 367546, "nums": [91, 80, 28], "target": 39}
+{"index": 367870, "nums": [34, 12, 68], "target": 22}
+{"index": 368970, "nums": [39, 10, 61], "target": 12}
+{"index": 371098, "nums": [1, 88, 42], "target": 46}
+{"index": 371693, "nums": [34, 21, 17], "target": 38}
+{"index": 372520, "nums": [48, 14, 10], "target": 92}
+{"index": 375515, "nums": [93, 53, 5], "target": 45}
+{"index": 377956, "nums": [24, 57, 94], "target": 61}
+{"index": 378923, "nums": [78, 68, 57], "target": 47}
+{"index": 379429, "nums": [69, 18, 44], "target": 95}
+{"index": 380352, "nums": [60, 57, 82], "target": 35}
+{"index": 380415, "nums": [39, 94, 3], "target": 81}
+{"index": 381139, "nums": [70, 15, 39], "target": 46}
+{"index": 381334, "nums": [46, 52, 55], "target": 49}
+{"index": 381660, "nums": [79, 19, 78], "target": 19}
+{"index": 383628, "nums": [16, 97, 51], "target": 30}
+{"index": 386000, "nums": [46, 97, 25], "target": 76}
+{"index": 392483, "nums": [27, 85, 48], "target": 10}
+{"index": 393056, "nums": [66, 97, 85], "target": 78}
+{"index": 393877, "nums": [81, 23, 57], "target": 47}
+{"index": 393893, "nums": [72, 67, 54], "target": 85}
+{"index": 396019, "nums": [28, 26, 84], "target": 78}
+{"index": 398364, "nums": [54, 27, 61], "target": 63}
+{"index": 399133, "nums": [74, 26, 49], "target": 97}
+{"index": 404121, "nums": [28, 69, 88], "target": 47}
+{"index": 404410, "nums": [1, 67, 33], "target": 99}
+{"index": 405580, "nums": [54, 70, 65], "target": 49}
+{"index": 411838, "nums": [66, 71, 67], "target": 70}
+{"index": 412537, "nums": [16, 37, 55], "target": 34}
+{"index": 414508, "nums": [1, 24, 12], "target": 35}
+{"index": 420761, "nums": [4, 8, 74], "target": 70}
+{"index": 420857, "nums": [25, 5, 85], "target": 80}
+{"index": 430863, "nums": [47, 10, 34], "target": 23}
+{"index": 438241, "nums": [69, 10, 13], "target": 72}
+{"index": 439574, "nums": [89, 27, 30], "target": 86}
+{"index": 441136, "nums": [61, 94, 3], "target": 89}
+{"index": 441734, "nums": [14, 7, 86], "target": 65}
+{"index": 445166, "nums": [12, 44, 8], "target": 11}
+{"index": 446227, "nums": [19, 54, 5], "target": 40}
+{"index": 446396, "nums": [28, 88, 30], "target": 86}
+{"index": 447251, "nums": [17, 36, 78], "target": 25}
+{"index": 447731, "nums": [22, 32, 8], "target": 18}
+{"index": 449179, "nums": [52, 66, 42], "target": 28}
+{"index": 449804, "nums": [42, 63, 59], "target": 80}
+{"index": 450145, "nums": [82, 65, 20], "target": 37}
+{"index": 450627, "nums": [75, 69, 88], "target": 94}
+{"index": 451295, "nums": [84, 98, 42], "target": 36}
+{"index": 452489, "nums": [25, 44, 27], "target": 42}
+{"index": 454649, "nums": [50, 98, 7], "target": 41}
+{"index": 457167, "nums": [25, 73, 77], "target": 100}
+{"index": 459333, "nums": [46, 50, 75], "target": 21}
+{"index": 460355, "nums": [4, 81, 99], "target": 72}
+{"index": 461825, "nums": [7, 25, 16], "target": 34}
+{"index": 463520, "nums": [76, 79, 5], "target": 31}
+{"index": 466744, "nums": [79, 48, 81], "target": 24}
+{"index": 468422, "nums": [16, 80, 33], "target": 97}
+{"index": 473703, "nums": [21, 11, 63], "target": 95}
+{"index": 474466, "nums": [4, 36, 40], "target": 72}
+{"index": 474830, "nums": [82, 84, 8], "target": 10}
+{"index": 475257, "nums": [8, 20, 6], "target": 18}
+{"index": 476570, "nums": [41, 46, 29], "target": 34}
+{"index": 478460, "nums": [70, 19, 71], "target": 20}
+{"index": 478973, "nums": [38, 78, 25], "target": 65}
+{"index": 480983, "nums": [81, 86, 60], "target": 55}
+{"index": 485901, "nums": [26, 92, 13], "target": 90}
+{"index": 488425, "nums": [10, 50, 16], "target": 44}
+{"index": 817, "nums": [15, 8, 41, 77], "target": 70}
+{"index": 912, "nums": [4, 66, 58, 94], "target": 26}
+{"index": 2377, "nums": [7, 24, 10, 60], "target": 38}
+{"index": 4227, "nums": [4, 43, 12, 78], "target": 43}
+{"index": 7613, "nums": [7, 77, 74, 72], "target": 86}
+{"index": 7661, "nums": [8, 32, 71, 31], "target": 36}
+{"index": 8779, "nums": [98, 74, 62, 17], "target": 21}
+{"index": 8887, "nums": [96, 88, 4, 83], "target": 81}
+{"index": 17475, "nums": [23, 76, 37, 5], "target": 88}
+{"index": 18131, "nums": [17, 57, 15, 21], "target": 10}
+{"index": 18239, "nums": [14, 81, 33, 41], "target": 98}
+{"index": 19206, "nums": [53, 27, 76, 38], "target": 40}
+{"index": 21617, "nums": [13, 66, 69, 26], "target": 91}
+{"index": 21726, "nums": [67, 80, 44, 7], "target": 23}
+{"index": 22139, "nums": [16, 82, 13, 63], "target": 96}
+{"index": 22222, "nums": [19, 50, 58, 2], "target": 98}
+{"index": 22854, "nums": [93, 37, 45, 56], "target": 29}
+{"index": 23462, "nums": [79, 77, 93, 65], "target": 56}
+{"index": 24109, "nums": [18, 15, 19, 5], "target": 94}
+{"index": 24480, "nums": [20, 99, 39, 20], "target": 99}
+{"index": 24754, "nums": [29, 40, 87, 14], "target": 82}
+{"index": 25130, "nums": [35, 72, 21, 68], "target": 56}
+{"index": 27204, "nums": [29, 18, 60, 65], "target": 42}
+{"index": 28803, "nums": [83, 69, 62, 5], "target": 85}
+{"index": 32186, "nums": [7, 26, 58, 28], "target": 49}
+{"index": 37266, "nums": [24, 15, 6, 24], "target": 20}
+{"index": 39693, "nums": [76, 55, 6, 80], "target": 53}
+{"index": 41186, "nums": [5, 76, 45, 5], "target": 19}
+{"index": 41361, "nums": [81, 7, 98, 14], "target": 93}
+{"index": 41682, "nums": [66, 32, 91, 94], "target": 86}
+{"index": 42014, "nums": [72, 94, 47, 30], "target": 39}
+{"index": 43187, "nums": [52, 95, 83, 25], "target": 15}
+{"index": 44275, "nums": [37, 96, 53, 13], "target": 19}
+{"index": 44763, "nums": [65, 5, 94, 46], "target": 99}
+{"index": 45862, "nums": [19, 30, 26, 92], "target": 16}
+{"index": 48265, "nums": [60, 66, 63, 23], "target": 92}
+{"index": 49264, "nums": [73, 1, 62, 59], "target": 24}
+{"index": 51111, "nums": [65, 25, 10, 32], "target": 82}
+{"index": 51166, "nums": [61, 11, 6, 77], "target": 12}
+{"index": 51334, "nums": [35, 10, 16, 14], "target": 49}
+{"index": 51811, "nums": [20, 19, 21, 48], "target": 26}
+{"index": 53182, "nums": [56, 26, 5, 10], "target": 87}
+{"index": 53430, "nums": [15, 27, 83, 39], "target": 85}
+{"index": 54315, "nums": [43, 6, 88, 62], "target": 63}
+{"index": 55027, "nums": [22, 11, 7, 66], "target": 70}
+{"index": 55296, "nums": [4, 84, 60, 61], "target": 88}
+{"index": 55534, "nums": [69, 75, 16, 65], "target": 95}
+{"index": 56646, "nums": [7, 89, 34, 27], "target": 89}
+{"index": 57319, "nums": [90, 1, 52, 2], "target": 75}
+{"index": 58054, "nums": [69, 30, 70, 10], "target": 92}
+{"index": 61700, "nums": [31, 3, 54, 43], "target": 30}
+{"index": 62645, "nums": [2, 5, 8, 56], "target": 36}
+{"index": 62964, "nums": [90, 73, 99, 15], "target": 20}
+{"index": 63395, "nums": [95, 62, 43, 64], "target": 54}
+{"index": 63538, "nums": [55, 71, 9, 36], "target": 29}
+{"index": 63606, "nums": [13, 11, 86, 46], "target": 83}
+{"index": 68606, "nums": [98, 76, 83, 6], "target": 85}
+{"index": 69336, "nums": [30, 50, 7, 67], "target": 36}
+{"index": 72487, "nums": [49, 6, 76, 62], "target": 21}
+{"index": 72954, "nums": [57, 70, 91, 28], "target": 64}
+{"index": 74891, "nums": [86, 47, 9, 81], "target": 61}
+{"index": 75815, "nums": [34, 56, 98, 68], "target": 21}
+{"index": 75884, "nums": [42, 58, 62, 64], "target": 98}
+{"index": 76122, "nums": [88, 79, 63, 46], "target": 63}
+{"index": 77655, "nums": [7, 61, 33, 27], "target": 35}
+{"index": 77874, "nums": [90, 79, 12, 15], "target": 85}
+{"index": 78050, "nums": [2, 48, 7, 24], "target": 82}
+{"index": 79069, "nums": [70, 2, 6, 26], "target": 64}
+{"index": 81807, "nums": [64, 66, 65, 1], "target": 62}
+{"index": 82812, "nums": [24, 71, 2, 79], "target": 64}
+{"index": 83124, "nums": [8, 43, 12, 69], "target": 92}
+{"index": 89064, "nums": [48, 68, 17, 47], "target": 35}
+{"index": 90053, "nums": [70, 29, 97, 78], "target": 76}
+{"index": 91411, "nums": [5, 91, 3, 34], "target": 76}
+{"index": 91456, "nums": [18, 14, 20, 26], "target": 36}
+{"index": 93025, "nums": [48, 98, 47, 18], "target": 21}
+{"index": 95406, "nums": [4, 38, 13, 39], "target": 38}
+{"index": 96012, "nums": [37, 99, 95, 25], "target": 66}
+{"index": 97766, "nums": [54, 29, 9, 2], "target": 57}
+{"index": 98051, "nums": [75, 60, 77, 44], "target": 18}
+{"index": 98160, "nums": [42, 49, 7, 96], "target": 53}
+{"index": 99981, "nums": [48, 4, 57, 85], "target": 90}
+{"index": 100025, "nums": [82, 66, 80, 74], "target": 72}
+{"index": 100872, "nums": [36, 35, 74, 97], "target": 94}
+{"index": 101723, "nums": [85, 79, 55, 18], "target": 79}
+{"index": 102596, "nums": [22, 18, 35, 8], "target": 23}
+{"index": 102731, "nums": [2, 46, 82, 23], "target": 36}
+{"index": 102778, "nums": [37, 8, 95, 35], "target": 99}
+{"index": 103169, "nums": [27, 14, 60, 35], "target": 10}
+{"index": 103669, "nums": [77, 75, 41, 94], "target": 61}
+{"index": 106466, "nums": [54, 48, 82, 87], "target": 67}
+{"index": 107613, "nums": [65, 90, 95, 48], "target": 27}
+{"index": 107872, "nums": [20, 92, 40, 95], "target": 89}
+{"index": 107954, "nums": [66, 60, 12, 49], "target": 85}
+{"index": 108332, "nums": [90, 17, 32, 21], "target": 15}
+{"index": 110371, "nums": [55, 15, 7, 23], "target": 53}
+{"index": 111193, "nums": [64, 7, 7, 36], "target": 27}
+{"index": 111448, "nums": [13, 78, 13, 50], "target": 10}
+{"index": 113294, "nums": [9, 5, 50, 69], "target": 23}
+{"index": 113834, "nums": [12, 8, 58, 82], "target": 35}
+{"index": 114044, "nums": [51, 52, 3, 89], "target": 85}
+{"index": 115010, "nums": [58, 6, 74, 39], "target": 49}
+{"index": 115494, "nums": [18, 24, 83, 17], "target": 43}
+{"index": 116402, "nums": [50, 54, 91, 17], "target": 52}
+{"index": 116572, "nums": [96, 2, 24, 16], "target": 52}
+{"index": 117543, "nums": [37, 90, 69, 90], "target": 31}
+{"index": 119349, "nums": [36, 31, 88, 74], "target": 70}
+{"index": 119793, "nums": [82, 72, 62, 72], "target": 21}
+{"index": 120946, "nums": [61, 39, 80, 76], "target": 65}
+{"index": 121176, "nums": [42, 75, 95, 11], "target": 92}
+{"index": 121385, "nums": [26, 6, 80, 77], "target": 72}
+{"index": 121618, "nums": [38, 63, 41, 86], "target": 69}
+{"index": 123036, "nums": [33, 4, 43, 5], "target": 45}
+{"index": 124141, "nums": [71, 29, 3, 52], "target": 69}
+{"index": 125115, "nums": [40, 46, 86, 74], "target": 83}
+{"index": 128766, "nums": [98, 90, 98, 96], "target": 94}
+{"index": 129121, "nums": [82, 11, 30, 23], "target": 100}
+{"index": 129277, "nums": [18, 11, 85, 61], "target": 31}
+{"index": 130228, "nums": [21, 84, 23, 63], "target": 65}
+{"index": 130288, "nums": [46, 11, 47, 83], "target": 72}
+{"index": 131021, "nums": [77, 5, 86, 69], "target": 24}
+{"index": 132009, "nums": [77, 60, 95, 11], "target": 67}
+{"index": 132369, "nums": [9, 55, 29, 92], "target": 57}
+{"index": 132675, "nums": [13, 76, 4, 1], "target": 37}
+{"index": 134467, "nums": [63, 3, 12, 68], "target": 20}
+{"index": 136630, "nums": [87, 44, 2, 99], "target": 99}
+{"index": 137326, "nums": [6, 66, 47, 76], "target": 18}
+{"index": 137462, "nums": [15, 50, 14, 49], "target": 10}
+{"index": 138387, "nums": [68, 40, 90, 44], "target": 26}
+{"index": 140268, "nums": [16, 11, 28, 70], "target": 93}
+{"index": 140823, "nums": [2, 91, 24, 22], "target": 47}
+{"index": 140843, "nums": [50, 18, 51, 72], "target": 47}
+{"index": 141715, "nums": [81, 63, 33, 61], "target": 76}
+{"index": 141805, "nums": [18, 21, 33, 12], "target": 60}
+{"index": 142084, "nums": [77, 7, 28, 15], "target": 41}
+{"index": 142221, "nums": [77, 9, 4, 56], "target": 34}
+{"index": 142317, "nums": [30, 18, 85, 66], "target": 31}
+{"index": 143476, "nums": [2, 40, 23, 32], "target": 26}
+{"index": 144645, "nums": [96, 88, 50, 22], "target": 50}
+{"index": 147207, "nums": [63, 9, 54, 23], "target": 24}
+{"index": 148809, "nums": [5, 40, 65, 65], "target": 60}
+{"index": 149709, "nums": [13, 32, 34, 2], "target": 92}
+{"index": 150028, "nums": [75, 7, 51, 94], "target": 82}
+{"index": 150130, "nums": [6, 87, 83, 98], "target": 49}
+{"index": 151291, "nums": [8, 29, 11, 7], "target": 52}
+{"index": 152265, "nums": [5, 4, 21, 20], "target": 61}
+{"index": 153987, "nums": [82, 18, 20, 66], "target": 61}
+{"index": 155454, "nums": [41, 39, 65, 1], "target": 67}
+{"index": 155964, "nums": [11, 3, 15, 45], "target": 75}
+{"index": 156457, "nums": [28, 34, 49, 67], "target": 12}
+{"index": 156817, "nums": [76, 93, 55, 4], "target": 68}
+{"index": 157258, "nums": [86, 12, 15, 80], "target": 21}
+{"index": 158157, "nums": [7, 83, 90, 22], "target": 89}
+{"index": 159234, "nums": [95, 5, 45, 8], "target": 40}
+{"index": 160878, "nums": [34, 81, 64, 13], "target": 38}
+{"index": 161148, "nums": [71, 4, 66, 52], "target": 72}
+{"index": 162302, "nums": [38, 75, 37, 8], "target": 67}
+{"index": 163847, "nums": [81, 16, 66, 33], "target": 32}
+{"index": 163854, "nums": [6, 28, 74, 37], "target": 17}
+{"index": 164018, "nums": [75, 81, 25, 4], "target": 23}
+{"index": 164047, "nums": [11, 78, 23, 65], "target": 36}
+{"index": 164642, "nums": [74, 67, 11, 22], "target": 99}
+{"index": 165180, "nums": [4, 22, 18, 74], "target": 44}
+{"index": 165275, "nums": [33, 84, 78, 60], "target": 23}
+{"index": 165487, "nums": [44, 28, 16, 86], "target": 54}
+{"index": 165611, "nums": [89, 42, 46, 48], "target": 46}
+{"index": 166261, "nums": [68, 27, 75, 7], "target": 77}
+{"index": 166767, "nums": [6, 44, 10, 21], "target": 54}
+{"index": 167811, "nums": [10, 56, 93, 5], "target": 99}
+{"index": 168281, "nums": [14, 24, 90, 38], "target": 89}
+{"index": 171462, "nums": [97, 58, 59, 33], "target": 53}
+{"index": 171467, "nums": [3, 5, 82, 74], "target": 66}
+{"index": 171592, "nums": [68, 5, 5, 45], "target": 60}
+{"index": 172085, "nums": [27, 61, 35, 39], "target": 38}
+{"index": 174438, "nums": [74, 25, 4, 6], "target": 72}
+{"index": 174545, "nums": [47, 61, 13, 60], "target": 61}
+{"index": 175573, "nums": [72, 86, 18, 2], "target": 64}
+{"index": 176262, "nums": [44, 67, 25, 4], "target": 84}
+{"index": 176534, "nums": [90, 75, 84, 37], "target": 33}
+{"index": 176729, "nums": [40, 5, 93, 40], "target": 93}
+{"index": 177541, "nums": [29, 41, 3, 25], "target": 98}
+{"index": 178802, "nums": [43, 96, 11, 26], "target": 29}
+{"index": 179928, "nums": [60, 52, 36, 56], "target": 96}
+{"index": 180471, "nums": [70, 2, 64, 20], "target": 48}
+{"index": 182500, "nums": [44, 98, 75, 53], "target": 49}
+{"index": 183312, "nums": [37, 42, 39, 21], "target": 74}
+{"index": 183467, "nums": [28, 24, 32, 47], "target": 68}
+{"index": 184107, "nums": [53, 84, 18, 21], "target": 28}
+{"index": 185282, "nums": [31, 10, 37, 2], "target": 12}
+{"index": 185545, "nums": [31, 69, 26, 6], "target": 68}
+{"index": 186118, "nums": [86, 16, 30, 2], "target": 84}
+{"index": 189376, "nums": [2, 61, 96, 57], "target": 52}
+{"index": 190331, "nums": [23, 30, 38, 36], "target": 18}
+{"index": 191524, "nums": [67, 73, 91, 35], "target": 84}
+{"index": 191732, "nums": [25, 48, 47, 59], "target": 85}
+{"index": 192687, "nums": [72, 1, 70, 54], "target": 18}
+{"index": 193638, "nums": [89, 5, 74, 89], "target": 80}
+{"index": 193675, "nums": [60, 26, 64, 63], "target": 35}
+{"index": 194381, "nums": [33, 43, 31, 88], "target": 19}
+{"index": 194425, "nums": [30, 47, 7, 5], "target": 16}
+{"index": 195789, "nums": [22, 34, 16, 72], "target": 54}
+{"index": 195894, "nums": [59, 89, 15, 29], "target": 31}
+{"index": 195896, "nums": [12, 18, 14, 51], "target": 39}
+{"index": 196960, "nums": [90, 75, 96, 22], "target": 91}
+{"index": 198518, "nums": [33, 44, 22, 52], "target": 17}
+{"index": 201175, "nums": [19, 26, 49, 8], "target": 49}
+{"index": 203284, "nums": [68, 21, 64, 71], "target": 79}
+{"index": 203333, "nums": [44, 54, 87, 65], "target": 32}
+{"index": 204242, "nums": [4, 81, 88, 73], "target": 30}
+{"index": 206889, "nums": [20, 12, 94, 4], "target": 62}
+{"index": 207555, "nums": [17, 18, 80, 31], "target": 47}
+{"index": 208433, "nums": [49, 45, 72, 86], "target": 56}
+{"index": 209834, "nums": [32, 57, 41, 87], "target": 89}
+{"index": 211613, "nums": [76, 50, 91, 8], "target": 57}
+{"index": 213000, "nums": [69, 54, 24, 30], "target": 69}
+{"index": 213702, "nums": [26, 5, 92, 74], "target": 39}
+{"index": 215279, "nums": [66, 73, 31, 26], "target": 12}
+{"index": 216080, "nums": [12, 89, 76, 87], "target": 66}
+{"index": 216298, "nums": [18, 73, 62, 55], "target": 62}
+{"index": 216446, "nums": [4, 58, 68, 2], "target": 83}
+{"index": 216574, "nums": [38, 6, 15, 81], "target": 43}
+{"index": 216669, "nums": [33, 36, 51, 2], "target": 20}
+{"index": 218115, "nums": [50, 73, 68, 71], "target": 20}
+{"index": 218708, "nums": [37, 83, 61, 36], "target": 71}
+{"index": 219759, "nums": [61, 40, 22, 74], "target": 73}
+{"index": 219928, "nums": [83, 86, 99, 80], "target": 53}
+{"index": 220104, "nums": [3, 25, 26, 16], "target": 48}
+{"index": 220174, "nums": [52, 49, 16, 44], "target": 20}
+{"index": 220478, "nums": [40, 25, 33, 95], "target": 19}
+{"index": 223983, "nums": [36, 65, 87, 64], "target": 50}
+{"index": 225458, "nums": [94, 46, 5, 18], "target": 61}
+{"index": 226777, "nums": [73, 2, 5, 62], "target": 53}
+{"index": 228686, "nums": [64, 94, 45, 26], "target": 92}
+{"index": 229785, "nums": [29, 8, 31, 18], "target": 22}
+{"index": 230189, "nums": [6, 25, 12, 13], "target": 20}
+{"index": 231814, "nums": [37, 28, 56, 18], "target": 56}
+{"index": 234359, "nums": [13, 14, 52, 98], "target": 47}
+{"index": 236120, "nums": [13, 1, 41, 97], "target": 69}
+{"index": 240077, "nums": [30, 3, 42, 48], "target": 12}
+{"index": 240495, "nums": [92, 18, 11, 32], "target": 44}
+{"index": 241591, "nums": [19, 10, 11, 81], "target": 10}
+{"index": 241846, "nums": [2, 86, 44, 83], "target": 25}
+{"index": 243214, "nums": [25, 99, 56, 90], "target": 11}
+{"index": 243311, "nums": [83, 89, 79, 8], "target": 87}
+{"index": 244839, "nums": [2, 32, 39, 8], "target": 15}
+{"index": 245358, "nums": [4, 74, 29, 67], "target": 50}
+{"index": 245393, "nums": [86, 2, 90, 7], "target": 10}
+{"index": 247282, "nums": [74, 29, 77, 15], "target": 74}
+{"index": 247456, "nums": [69, 3, 49, 23], "target": 43}
+{"index": 247847, "nums": [1, 33, 83, 31], "target": 78}
+{"index": 249326, "nums": [16, 44, 3, 48], "target": 100}
+{"index": 250339, "nums": [91, 72, 47, 60], "target": 56}
+{"index": 251979, "nums": [56, 5, 86, 78], "target": 16}
+{"index": 253437, "nums": [34, 51, 43, 92], "target": 95}
+{"index": 254247, "nums": [20, 2, 68, 6], "target": 92}
+{"index": 255545, "nums": [4, 72, 8, 13], "target": 57}
+{"index": 256719, "nums": [2, 41, 57, 15], "target": 29}
+{"index": 260963, "nums": [60, 67, 4, 23], "target": 59}
+{"index": 263390, "nums": [71, 87, 60, 79], "target": 62}
+{"index": 264360, "nums": [45, 75, 84, 55], "target": 85}
+{"index": 265488, "nums": [96, 63, 84, 20], "target": 92}
+{"index": 265853, "nums": [40, 90, 85, 56], "target": 28}
+{"index": 271908, "nums": [36, 90, 38, 78], "target": 33}
+{"index": 272992, "nums": [48, 17, 67, 84], "target": 42}
+{"index": 274099, "nums": [75, 70, 81, 18], "target": 46}
+{"index": 274622, "nums": [67, 15, 11, 4], "target": 37}
+{"index": 276023, "nums": [72, 9, 24, 46], "target": 78}
+{"index": 276199, "nums": [86, 49, 3, 35], "target": 26}
+{"index": 276600, "nums": [26, 8, 81, 50], "target": 40}
+{"index": 276955, "nums": [30, 54, 56, 50], "target": 82}
+{"index": 279165, "nums": [36, 17, 2, 46], "target": 90}
+{"index": 279935, "nums": [6, 49, 99, 91], "target": 51}
+{"index": 281257, "nums": [51, 17, 34, 60], "target": 63}
+{"index": 281788, "nums": [88, 18, 61, 86], "target": 81}
+{"index": 283709, "nums": [6, 62, 38, 52], "target": 57}
+{"index": 284079, "nums": [39, 2, 4, 77], "target": 80}
+{"index": 284631, "nums": [1, 86, 60, 50], "target": 96}
+{"index": 285593, "nums": [6, 30, 36, 12], "target": 42}
+{"index": 286742, "nums": [38, 41, 14, 54], "target": 82}
+{"index": 287194, "nums": [68, 60, 33, 20], "target": 75}
+{"index": 289807, "nums": [70, 57, 23, 26], "target": 36}
+{"index": 289988, "nums": [48, 4, 24, 15], "target": 42}
+{"index": 290698, "nums": [7, 4, 30, 17], "target": 85}
+{"index": 293688, "nums": [14, 30, 57, 60], "target": 69}
+{"index": 294152, "nums": [8, 1, 10, 33], "target": 31}
+{"index": 294353, "nums": [70, 51, 71, 6], "target": 96}
+{"index": 294708, "nums": [60, 28, 24, 57], "target": 72}
+{"index": 295334, "nums": [60, 67, 61, 70], "target": 51}
+{"index": 295842, "nums": [69, 15, 86, 13], "target": 15}
+{"index": 296451, "nums": [18, 66, 83, 21], "target": 68}
+{"index": 301854, "nums": [59, 21, 54, 53], "target": 12}
+{"index": 305803, "nums": [39, 16, 31, 73], "target": 49}
+{"index": 306001, "nums": [55, 86, 23, 21], "target": 29}
+{"index": 307456, "nums": [37, 32, 2, 6], "target": 47}
+{"index": 308513, "nums": [7, 17, 23, 40], "target": 53}
+{"index": 308594, "nums": [32, 50, 78, 39], "target": 41}
+{"index": 311967, "nums": [40, 46, 82, 95], "target": 78}
+{"index": 312189, "nums": [26, 94, 6, 96], "target": 30}
+{"index": 312760, "nums": [93, 68, 17, 79], "target": 87}
+{"index": 312880, "nums": [22, 56, 57, 84], "target": 90}
+{"index": 313373, "nums": [77, 13, 63, 37], "target": 90}
+{"index": 313646, "nums": [41, 11, 96, 34], "target": 100}
+{"index": 313825, "nums": [69, 44, 41, 3], "target": 10}
+{"index": 315242, "nums": [19, 17, 45, 30], "target": 21}
+{"index": 315380, "nums": [64, 55, 22, 6], "target": 33}
+{"index": 316229, "nums": [99, 67, 85, 4], "target": 11}
+{"index": 317852, "nums": [49, 41, 31, 25], "target": 46}
+{"index": 319752, "nums": [4, 93, 68, 33], "target": 62}
+{"index": 320177, "nums": [17, 51, 50, 4], "target": 64}
+{"index": 321368, "nums": [31, 4, 96, 27], "target": 34}
+{"index": 321502, "nums": [28, 4, 84, 12], "target": 61}
+{"index": 322344, "nums": [6, 68, 24, 39], "target": 56}
+{"index": 324538, "nums": [92, 70, 49, 45], "target": 18}
+{"index": 324991, "nums": [47, 7, 88, 30], "target": 66}
+{"index": 325221, "nums": [13, 34, 99, 63], "target": 58}
+{"index": 325422, "nums": [22, 10, 63, 48], "target": 56}
+{"index": 326598, "nums": [90, 71, 92, 17], "target": 44}
+{"index": 330234, "nums": [7, 88, 91, 4], "target": 76}
+{"index": 331987, "nums": [27, 98, 63, 77], "target": 30}
+{"index": 332984, "nums": [17, 66, 18, 44], "target": 44}
+{"index": 333255, "nums": [22, 55, 65, 65], "target": 34}
+{"index": 333587, "nums": [23, 54, 46, 61], "target": 51}
+{"index": 337160, "nums": [45, 92, 1, 15], "target": 17}
+{"index": 338418, "nums": [82, 76, 41, 48], "target": 83}
+{"index": 338928, "nums": [58, 42, 31, 20], "target": 67}
+{"index": 341990, "nums": [18, 11, 24, 19], "target": 85}
+{"index": 342434, "nums": [67, 72, 62, 95], "target": 97}
+{"index": 343387, "nums": [61, 70, 77, 75], "target": 52}
+{"index": 343554, "nums": [94, 31, 89, 33], "target": 10}
+{"index": 343718, "nums": [14, 21, 7, 23], "target": 65}
+{"index": 347035, "nums": [48, 14, 24, 17], "target": 72}
+{"index": 347568, "nums": [36, 9, 64, 87], "target": 54}
+{"index": 347749, "nums": [16, 27, 6, 29], "target": 20}
+{"index": 348399, "nums": [67, 56, 83, 9], "target": 81}
+{"index": 348867, "nums": [86, 22, 84, 6], "target": 25}
+{"index": 350060, "nums": [65, 22, 29, 96], "target": 24}
+{"index": 350072, "nums": [26, 97, 55, 84], "target": 99}
+{"index": 350432, "nums": [59, 49, 16, 60], "target": 33}
+{"index": 350765, "nums": [90, 99, 93, 78], "target": 93}
+{"index": 351801, "nums": [50, 17, 7, 48], "target": 22}
+{"index": 352107, "nums": [1, 40, 20, 93], "target": 46}
+{"index": 352738, "nums": [55, 59, 16, 41], "target": 37}
+{"index": 353484, "nums": [52, 80, 5, 13], "target": 71}
+{"index": 355524, "nums": [5, 92, 25, 42], "target": 93}
+{"index": 355753, "nums": [6, 33, 4, 68], "target": 91}
+{"index": 355845, "nums": [41, 2, 95, 84], "target": 26}
+{"index": 356167, "nums": [23, 88, 36, 49], "target": 26}
+{"index": 357631, "nums": [92, 13, 52, 52], "target": 29}
+{"index": 359191, "nums": [83, 56, 7, 48], "target": 68}
+{"index": 360618, "nums": [39, 25, 65, 35], "target": 16}
+{"index": 361819, "nums": [5, 85, 47, 18], "target": 100}
+{"index": 363417, "nums": [17, 22, 6, 57], "target": 32}
+{"index": 363449, "nums": [16, 49, 27, 27], "target": 49}
+{"index": 367376, "nums": [15, 5, 8, 22], "target": 74}
+{"index": 368248, "nums": [46, 87, 15, 73], "target": 17}
+{"index": 369620, "nums": [77, 5, 11, 20], "target": 42}
+{"index": 371630, "nums": [41, 51, 81, 30], "target": 12}
+{"index": 372491, "nums": [70, 3, 38, 92], "target": 57}
+{"index": 372679, "nums": [60, 63, 95, 17], "target": 81}
+{"index": 372953, "nums": [12, 16, 29, 94], "target": 62}
+{"index": 373003, "nums": [43, 21, 98, 67], "target": 53}
+{"index": 373082, "nums": [95, 7, 57, 10], "target": 13}
+{"index": 373665, "nums": [43, 46, 92, 66], "target": 78}
+{"index": 373893, "nums": [21, 18, 10, 88], "target": 80}
+{"index": 375278, "nums": [5, 73, 68, 27], "target": 26}
+{"index": 375739, "nums": [9, 9, 16, 33], "target": 31}
+{"index": 376237, "nums": [29, 7, 56, 93], "target": 54}
+{"index": 377144, "nums": [38, 22, 13, 59], "target": 88}
+{"index": 377977, "nums": [59, 99, 55, 88], "target": 67}
+{"index": 380388, "nums": [2, 57, 30, 6], "target": 64}
+{"index": 380446, "nums": [81, 36, 50, 59], "target": 36}
+{"index": 382440, "nums": [40, 43, 81, 58], "target": 85}
+{"index": 382934, "nums": [1, 33, 99, 48], "target": 15}
+{"index": 383491, "nums": [81, 56, 57, 19], "target": 87}
+{"index": 386335, "nums": [6, 19, 54, 15], "target": 12}
+{"index": 386483, "nums": [61, 67, 16, 17], "target": 25}
+{"index": 388797, "nums": [30, 42, 82, 77], "target": 27}
+{"index": 388907, "nums": [62, 13, 59, 69], "target": 32}
+{"index": 389047, "nums": [45, 23, 43, 17], "target": 15}
+{"index": 389057, "nums": [85, 25, 11, 10], "target": 39}
+{"index": 390546, "nums": [83, 39, 83, 79], "target": 11}
+{"index": 390949, "nums": [79, 39, 13, 46], "target": 12}
+{"index": 392206, "nums": [5, 27, 58, 81], "target": 74}
+{"index": 394181, "nums": [25, 88, 53, 19], "target": 97}
+{"index": 394213, "nums": [28, 79, 76, 3], "target": 65}
+{"index": 395048, "nums": [24, 56, 44, 88], "target": 86}
+{"index": 396325, "nums": [29, 66, 25, 33], "target": 34}
+{"index": 397972, "nums": [57, 5, 28, 32], "target": 33}
+{"index": 398518, "nums": [56, 68, 22, 67], "target": 79}
+{"index": 398578, "nums": [70, 1, 80, 54], "target": 65}
+{"index": 400600, "nums": [51, 88, 95, 30], "target": 74}
+{"index": 400691, "nums": [59, 44, 2, 44], "target": 59}
+{"index": 401190, "nums": [13, 19, 57, 36], "target": 25}
+{"index": 401483, "nums": [41, 54, 68, 15], "target": 12}
+{"index": 401517, "nums": [48, 69, 36, 5], "target": 87}
+{"index": 401791, "nums": [27, 78, 40, 2], "target": 62}
+{"index": 402917, "nums": [42, 30, 73, 70], "target": 96}
+{"index": 403112, "nums": [45, 9, 45, 43], "target": 18}
+{"index": 405435, "nums": [45, 13, 3, 2], "target": 97}
+{"index": 405991, "nums": [24, 40, 10, 22], "target": 48}
+{"index": 406619, "nums": [33, 7, 58, 39], "target": 52}
+{"index": 410931, "nums": [40, 32, 64, 31], "target": 40}
+{"index": 411247, "nums": [94, 38, 3, 73], "target": 87}
+{"index": 411558, "nums": [25, 33, 77, 5], "target": 81}
+{"index": 411757, "nums": [87, 36, 48, 5], "target": 70}
+{"index": 411962, "nums": [56, 33, 33, 44], "target": 24}
+{"index": 413269, "nums": [92, 6, 50, 49], "target": 97}
+{"index": 413289, "nums": [81, 81, 88, 5], "target": 82}
+{"index": 415232, "nums": [31, 33, 6, 28], "target": 66}
+{"index": 416264, "nums": [62, 74, 78, 64], "target": 41}
+{"index": 416290, "nums": [41, 93, 1, 69], "target": 17}
+{"index": 416408, "nums": [85, 42, 15, 40], "target": 45}
+{"index": 416848, "nums": [2, 48, 67, 44], "target": 50}
+{"index": 417284, "nums": [41, 18, 14, 25], "target": 82}
+{"index": 418674, "nums": [5, 8, 20, 76], "target": 59}
+{"index": 421132, "nums": [67, 27, 91, 17], "target": 68}
+{"index": 421322, "nums": [16, 93, 87, 61], "target": 35}
+{"index": 423251, "nums": [6, 79, 67, 59], "target": 44}
+{"index": 423357, "nums": [86, 14, 67, 57], "target": 62}
+{"index": 423496, "nums": [1, 92, 72, 19], "target": 96}
+{"index": 424216, "nums": [99, 98, 60, 66], "target": 58}
+{"index": 424253, "nums": [23, 16, 4, 26], "target": 61}
+{"index": 424602, "nums": [41, 30, 37, 28], "target": 39}
+{"index": 426540, "nums": [9, 99, 58, 58], "target": 12}
+{"index": 427512, "nums": [15, 86, 81, 53], "target": 33}
+{"index": 427609, "nums": [66, 75, 59, 5], "target": 73}
+{"index": 428772, "nums": [57, 71, 59, 47], "target": 22}
+{"index": 428879, "nums": [82, 36, 79, 40], "target": 84}
+{"index": 429323, "nums": [57, 14, 18, 47], "target": 72}
+{"index": 430563, "nums": [84, 3, 21, 24], "target": 97}
+{"index": 432515, "nums": [41, 82, 31, 19], "target": 24}
+{"index": 433089, "nums": [94, 22, 4, 44], "target": 23}
+{"index": 433269, "nums": [64, 67, 55, 22], "target": 74}
+{"index": 433767, "nums": [91, 88, 84, 51], "target": 45}
+{"index": 435270, "nums": [64, 36, 81, 9], "target": 59}
+{"index": 435741, "nums": [58, 88, 90, 26], "target": 41}
+{"index": 436398, "nums": [92, 9, 39, 6], "target": 56}
+{"index": 439310, "nums": [79, 83, 29, 20], "target": 51}
+{"index": 439753, "nums": [8, 16, 22, 55], "target": 99}
+{"index": 440213, "nums": [9, 43, 89, 47], "target": 76}
+{"index": 440736, "nums": [70, 76, 82, 56], "target": 32}
+{"index": 441870, "nums": [26, 71, 5, 2], "target": 89}
+{"index": 443017, "nums": [22, 14, 41, 56], "target": 51}
+{"index": 444723, "nums": [30, 70, 14, 84], "target": 41}
+{"index": 445049, "nums": [98, 32, 1, 35], "target": 96}
+{"index": 446659, "nums": [75, 69, 54, 3], "target": 26}
+{"index": 446797, "nums": [42, 58, 38, 63], "target": 49}
+{"index": 447602, "nums": [40, 90, 86, 38], "target": 82}
+{"index": 448688, "nums": [58, 47, 2, 94], "target": 59}
+{"index": 449361, "nums": [46, 54, 69, 13], "target": 92}
+{"index": 450033, "nums": [80, 14, 41, 62], "target": 87}
+{"index": 450574, "nums": [40, 92, 24, 9], "target": 52}
+{"index": 454714, "nums": [89, 72, 5, 23], "target": 12}
+{"index": 455630, "nums": [97, 40, 91, 98], "target": 64}
+{"index": 456069, "nums": [68, 24, 3, 83], "target": 29}
+{"index": 456579, "nums": [44, 68, 14, 51], "target": 13}
+{"index": 459269, "nums": [53, 38, 72, 34], "target": 19}
+{"index": 459577, "nums": [13, 78, 53, 11], "target": 84}
+{"index": 459988, "nums": [18, 54, 11, 80], "target": 66}
+{"index": 460283, "nums": [69, 37, 7, 20], "target": 30}
+{"index": 460582, "nums": [20, 10, 2, 23], "target": 42}
+{"index": 460652, "nums": [45, 17, 70, 38], "target": 80}
+{"index": 461360, "nums": [79, 53, 28, 2], "target": 55}
+{"index": 461623, "nums": [3, 25, 69, 24], "target": 28}
+{"index": 466067, "nums": [79, 71, 37, 69], "target": 98}
+{"index": 466099, "nums": [82, 81, 30, 7], "target": 97}
+{"index": 466122, "nums": [24, 96, 90, 61], "target": 79}
+{"index": 467039, "nums": [5, 28, 4, 76], "target": 74}
+{"index": 468140, "nums": [6, 4, 70, 56], "target": 14}
+{"index": 468702, "nums": [60, 31, 59, 63], "target": 84}
+{"index": 469771, "nums": [12, 52, 57, 53], "target": 44}
+{"index": 470751, "nums": [41, 78, 40, 57], "target": 21}
+{"index": 470835, "nums": [31, 32, 2, 17], "target": 92}
+{"index": 471632, "nums": [31, 9, 96, 50], "target": 24}
+{"index": 472002, "nums": [48, 61, 1, 24], "target": 64}
+{"index": 472789, "nums": [57, 30, 60, 8], "target": 95}
+{"index": 474527, "nums": [12, 26, 15, 41], "target": 41}
+{"index": 474541, "nums": [49, 14, 2, 48], "target": 69}
+{"index": 475467, "nums": [15, 70, 5, 3], "target": 45}
+{"index": 477380, "nums": [7, 32, 70, 59], "target": 28}
+{"index": 478703, "nums": [97, 6, 31, 84], "target": 38}
+{"index": 480065, "nums": [43, 75, 89, 93], "target": 28}
+{"index": 480182, "nums": [17, 77, 78, 68], "target": 51}
+{"index": 480686, "nums": [88, 25, 44, 67], "target": 46}
+{"index": 480843, "nums": [14, 35, 63, 27], "target": 54}
+{"index": 481320, "nums": [36, 78, 7, 63], "target": 69}
+{"index": 481708, "nums": [60, 12, 84, 61], "target": 28}
+{"index": 482055, "nums": [83, 93, 93, 18], "target": 85}
+{"index": 482514, "nums": [97, 43, 1, 99], "target": 42}
+{"index": 483030, "nums": [31, 37, 20, 93], "target": 51}
+{"index": 484044, "nums": [40, 80, 7, 66], "target": 61}
+{"index": 484572, "nums": [2, 21, 18, 88], "target": 10}
+{"index": 485058, "nums": [68, 3, 12, 6], "target": 71}
+{"index": 485307, "nums": [84, 28, 54, 31], "target": 62}
+{"index": 486726, "nums": [78, 96, 27, 78], "target": 33}
+{"index": 486996, "nums": [64, 74, 67, 49], "target": 73}
+{"index": 487170, "nums": [3, 7, 95, 29], "target": 43}
+{"index": 487679, "nums": [23, 94, 62, 13], "target": 71}
+{"index": 487842, "nums": [52, 3, 19, 15], "target": 76}
+{"index": 488508, "nums": [18, 90, 49, 42], "target": 69}

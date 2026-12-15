@@ -1,0 +1,22 @@
+\footnotesize\compactpendingtrue
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrrrr}
+\toprule
+ & extractor & cand. & 1st hit & P(hit) & no cand. & P(c$\mid$fin.) \\
+\midrule
+Base & v1 & \nCandsBaseVOne{} & \nFirstHitRateBaseVOne{} & \nPHitBaseVOne{} & \nNoCandBaseVOne{} & \nCorrFinBaseVOne{} \\
+ & v2 & \nCandsBase{} & \nFirstHitRateBase{} & \nPHitBase{} & \nNoCandBase{} & \nCorrFinBase{} \\
+GRPO seed 0, step 400 & v1 & \nCandsMainFourHundredVOne{} & \nFirstHitRateMainFourHundredVOne{} & \nPHitMainFourHundredVOne{} & \nNoCandMainFourHundredVOne{} & \nCorrFinMainFourHundredVOne{} \\
+ & v2 & \nCandsMainFourHundred{} & \nFirstHitRateMainFourHundred{} & \nPHitMainFourHundred{} & \nNoCandMainFourHundred{} & \nCorrFinMainFourHundred{} \\
+GRPO seed 1, step 400 & v1 & \nCandsMainSOneFourHundredVOne{} & \nFirstHitRateMainSOneFourHundredVOne{} & \nPHitMainSOneFourHundredVOne{} & \nNoCandMainSOneFourHundredVOne{} & \nCorrFinMainSOneFourHundredVOne{} \\
+ & v2 & \nCandsMainSOneFourHundred{} & \nFirstHitRateMainSOneFourHundred{} & \nPHitMainSOneFourHundred{} & \nNoCandMainSOneFourHundred{} & \nCorrFinMainSOneFourHundred{} \\
+Answer-only GRPO, step 400 & v1 & \nCandsDirectFourHundredVOne{} & \nFirstHitRateDirectFourHundredVOne{} & \nPHitDirectFourHundredVOne{} & \nNoCandDirectFourHundredVOne{} & \nCorrFinDirectFourHundredVOne{} \\
+ & v2 & \nCandsDirectFourHundred{} & \nFirstHitRateDirectFourHundred{} & \nPHitDirectFourHundred{} & \nNoCandDirectFourHundred{} & \nCorrFinDirectFourHundred{} \\
+\midrule
+precision / recall, base traces & v1 & \multicolumn{5}{l}{\nAnnPrecBaseVOne{} / \nAnnRecBaseVOne{} (\nAnnRefCandsBaseVOne{} hand-labelled candidates, \nAnnTracesBase{} traces)} \\
+ & v2 & \multicolumn{5}{l}{\nAnnPrecBase{} / \nAnnRecBase{} (\nAnnRefCandsBase{} incl.\ step chains)} \\
+precision / recall, trained traces & v1 & \multicolumn{5}{l}{\nAnnPrecMainVOne{} / \nAnnRecMainVOne{} (\nAnnRefCandsMainVOne{} hand-labelled candidates, \nAnnTracesMain{} traces)} \\
+ & v2 & \multicolumn{5}{l}{\nAnnPrecMain{} / \nAnnRecMain{} (\nAnnRefCandsMain{} incl.\ step chains)} \\
+Cohen's $\kappa$, two annotators & \multicolumn{6}{l}{any hit \nAnnKappaAnyHit{}, false success \nAnnKappaFalseSucc{}, $\ge$2 cand.\ \nAnnKappaMTwo{}; candidate-set $F_1$ \nAnnCandFOne{}} \\
+\bottomrule
+\end{tabular}

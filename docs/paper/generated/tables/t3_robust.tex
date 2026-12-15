@@ -1,0 +1,50 @@
+\scriptsize\compactpendingtrue
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrr}
+\toprule
+ & $\Delta$pass@1 & $\Delta$pass@128 & ahead to & behind from & cand. \\
+\midrule
+\multicolumn{6}{l}{\emph{Token budget}} \\
+Evaluated at 2048, seed 0 & \nTDiffOneMainLTwoKFourHundredCapTwoK{} & \nTDiffOneTwentyEightMainLTwoKFourHundredCapTwoK{} & \nTAheadToMainLTwoKFourHundredCapTwoK{} & \nTBehindFromMainLTwoKFourHundredCapTwoK{} & -- \\
+Trained at 2048, seed 0 & \nTDiffOneLenTwoKFourHundredCapTwoK{} & \nTDiffOneTwentyEightLenTwoKFourHundredCapTwoK{} & \nTAheadToLenTwoKFourHundredCapTwoK{} & \nTBehindFromLenTwoKFourHundredCapTwoK{} & \nCandsLenTwoKLOneKFourHundred{} \\
+Trained at 2048, seed 1 & \nTDiffOneLenTwoKSOneFourHundredCapTwoK{} & \nTDiffOneTwentyEightLenTwoKSOneFourHundredCapTwoK{} & \nTAheadToLenTwoKSOneFourHundredCapTwoK{} & \nTBehindFromLenTwoKSOneFourHundredCapTwoK{} & -- \\
+Trained at 128, seed 0, T 0.6 & \nTDiffOneLenOneTwentyEightFourHundredCapOneTwentyEight{} & \nTDiffOneTwentyEightLenOneTwentyEightFourHundredCapOneTwentyEight{} & \nTAheadToLenOneTwentyEightFourHundredCapOneTwentyEight{} & \nTBehindFromLenOneTwentyEightFourHundredCapOneTwentyEight{} & \nCandsLenOneTwentyEightLOneKFourHundred{} \\
+Trained at 128, seed 1, T 0.6 & \nTDiffOneLenOneTwentyEightSOneFourHundredCapOneTwentyEight{} & \nTDiffOneTwentyEightLenOneTwentyEightSOneFourHundredCapOneTwentyEight{} & \nTAheadToLenOneTwentyEightSOneFourHundredCapOneTwentyEight{} & \nTBehindFromLenOneTwentyEightSOneFourHundredCapOneTwentyEight{} & -- \\
+Trained at 128, seed 0, T 1.0 & \nTDiffOneLenOneTwentyEightTOneFourHundredCapOneTwentyEightTone{} & \nTDiffOneTwentyEightLenOneTwentyEightTOneFourHundredCapOneTwentyEightTone{} & \nTAheadToLenOneTwentyEightTOneFourHundredCapOneTwentyEightTone{} & \nTBehindFromLenOneTwentyEightTOneFourHundredCapOneTwentyEightTone{} & -- \\
+Trained at 128, seed 1, T 1.0 & \nTDiffOneLenOneTwentyEightSOneTOneFourHundredCapOneTwentyEightTone{} & \nTDiffOneTwentyEightLenOneTwentyEightSOneTOneFourHundredCapOneTwentyEightTone{} & \nTAheadToLenOneTwentyEightSOneTOneFourHundredCapOneTwentyEightTone{} & \nTBehindFromLenOneTwentyEightSOneTOneFourHundredCapOneTwentyEightTone{} & -- \\
+Trained at 256, seed 0 (cut at 256) & -- & \nTrendTwoFiftySixLenTwoFiftySixLOneKFourHundredCutTwoFiftySix{} & -- & -- & -- \\
+Trained at 256, seed 1 (cut at 256) & -- & \nTrendTwoFiftySixLenTwoFiftySixSOneLOneKFourHundredCutTwoFiftySix{} & -- & -- & -- \\
+Trained at 512, seed 0 (cut at 512) & -- & \nTrendFiveTwelveLenFiveTwelveLOneKFourHundredCutFiveTwelve{} & -- & -- & -- \\
+Trained at 512, seed 1 (cut at 512) & -- & \nTrendFiveTwelveLenFiveTwelveSOneLOneKFourHundredCutFiveTwelve{} & -- & -- & -- \\
+Trend over training caps (Spearman, p) & -- & \nTrendSpearman{}, $p$ = \nTrendP{} & -- & -- & -- \\
+\midrule
+\multicolumn{6}{l}{\emph{Loss and knobs (contrast against the main-recipe seeds)}} \\
+dapo (length-unbiased) loss & \nAblDapoOneReasonFour{} & \nAblDapoOneTwentyEightReasonFour{} & \multicolumn{2}{l}{\nAblVerdictDapoOneTwentyEightReasonFour{}} & -- \\
+$\beta$ 0.01 & \nAblBetaOneOneReasonFour{} & \nAblBetaOneOneTwentyEightReasonFour{} & \multicolumn{2}{l}{\nAblVerdictBetaOneOneTwentyEightReasonFour{}} & -- \\
+$\beta$ 0.04 & \nAblBetaFourOneReasonFour{} & \nAblBetaFourOneTwentyEightReasonFour{} & \multicolumn{2}{l}{\nAblVerdictBetaFourOneTwentyEightReasonFour{}} & -- \\
+$G$ 4 & \nAblGFourOneReasonFour{} & \nAblGFourOneTwentyEightReasonFour{} & \multicolumn{2}{l}{\nAblVerdictGFourOneTwentyEightReasonFour{}} & -- \\
+$G$ 16 & \nAblGSixteenOneReasonFour{} & \nAblGSixteenOneTwentyEightReasonFour{} & \multicolumn{2}{l}{\nAblVerdictGSixteenOneTwentyEightReasonFour{}} & -- \\
+\midrule
+\multicolumn{6}{l}{\emph{Base decoding (trained model at T 0.6)}} \\
+against the base at T 1.0, seed 0 & \nDiffOneMainAdvFour{} & \nDiffOneTwentyEightMainAdvFour{} & \nAheadToMainAdvFour{} & \nBehindFromMainAdvFour{} & -- \\
+against the base at T 0.3, seed 0 & \nTDiffOneMainFourHundredVsBaseTzeroThree{} & \nTDiffOneTwentyEightMainFourHundredVsBaseTzeroThree{} & \nTAheadToMainFourHundredVsBaseTzeroThree{} & \nTBehindFromMainFourHundredVsBaseTzeroThree{} & -- \\
+against the greedy base, seed 0 & \nTDiffOneMainFourHundredVsBaseGreedy{} & -- & -- & -- & -- \\
+base at T 1.2 against base at T 1.0 & \nTDiffOneBaseTOnePtTwoBaseHot{} & \nTDiffOneTwentyEightBaseTOnePtTwoBaseHot{} & \nTAheadToBaseTOnePtTwoBaseHot{} & \nTBehindFromBaseTOnePtTwoBaseHot{} & -- \\
+base at T 1.4 against base at T 1.0 & \nTDiffOneBaseTOnePtFourBaseHot{} & \nTDiffOneTwentyEightBaseTOnePtFourBaseHot{} & \nTAheadToBaseTOnePtFourBaseHot{} & \nTBehindFromBaseTOnePtFourBaseHot{} & -- \\
+\midrule
+\multicolumn{6}{l}{\emph{Prompt (base model, against the reasoning prompt)}} \\
+persist prompt & \nTDiffOneBasePersistBaseControls{} & \nTDiffOneTwentyEightBasePersistBaseControls{} & \nTAheadToBasePersistBaseControls{} & \nTBehindFromBasePersistBaseControls{} & \nCandsBasePersist{} \\
+few-shot prompt & \nTDiffOneBaseShotBaseControls{} & \nTDiffOneTwentyEightBaseShotBaseControls{} & \nTAheadToBaseShotBaseControls{} & \nTBehindFromBaseShotBaseControls{} & \nCandsBaseShot{} \\
+reason weights, answer-only prompt: lift & \multicolumn{2}{l}{\nLiftOwnSingleMainAsdirectLOneKFourHundred{} \nLiftOwnSingleMainAsdirectLOneKFourHundredCI{}} & \multicolumn{3}{l}{answer-only base \nLiftOwnSingleDirectBase{}} \\
+\midrule
+\multicolumn{6}{l}{\emph{Answer-only knobs (R12, against the answer-only base)}} \\
+$\beta$ 0.04 & \nTDiffOneDirectBetaZeroPtZeroFourFourHundredDirectSingle{} & \nTDiffOneTwentyEightDirectBetaZeroPtZeroFourFourHundredDirectSingle{} & \nTAheadToDirectBetaZeroPtZeroFourFourHundredDirectSingle{} & \nTBehindFromDirectBetaZeroPtZeroFourFourHundredDirectSingle{} & -- \\
+$\beta$ 0.16 & \nTDiffOneDirectBetaZeroPtSixteenFourHundredDirectSingle{} & \nTDiffOneTwentyEightDirectBetaZeroPtSixteenFourHundredDirectSingle{} & \nTAheadToDirectBetaZeroPtSixteenFourHundredDirectSingle{} & \nTBehindFromDirectBetaZeroPtSixteenFourHundredDirectSingle{} & -- \\
+$G$ 4 & \nTDiffOneDirectGFourFourHundredDirectSingle{} & \nTDiffOneTwentyEightDirectGFourFourHundredDirectSingle{} & \nTAheadToDirectGFourFourHundredDirectSingle{} & \nTBehindFromDirectGFourFourHundredDirectSingle{} & -- \\
+$G$ 32, 1024 rollouts & \nTDiffOneDirectGThirtyTwoRTenTwentyFourFourHundredDirectSingle{} & \nTDiffOneTwentyEightDirectGThirtyTwoRTenTwentyFourFourHundredDirectSingle{} & \nTAheadToDirectGThirtyTwoRTenTwentyFourFourHundredDirectSingle{} & \nTBehindFromDirectGThirtyTwoRTenTwentyFourFourHundredDirectSingle{} & -- \\
+\midrule
+\multicolumn{6}{l}{\emph{Model size (Qwen3-1.7B, against its own base)}} \\
+reasoning prompt, step 400 & \nTDiffOneQSeventeenMainFourHundredQReason{} & \nTDiffOneTwentyEightQSeventeenMainFourHundredQReason{} & \nTAheadToQSeventeenMainFourHundredQReason{} & \nTBehindFromQSeventeenMainFourHundredQReason{} & -- \\
+answer-only prompt, step 400 & \nTDiffOneQSeventeenDirectFourHundredQDirect{} & \nTDiffOneTwentyEightQSeventeenDirectFourHundredQDirect{} & \nTAheadToQSeventeenDirectFourHundredQDirect{} & \nTBehindFromQSeventeenDirectFourHundredQDirect{} & -- \\
+\bottomrule
+\end{tabular}
