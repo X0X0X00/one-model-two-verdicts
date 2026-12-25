@@ -1,0 +1,29 @@
+\section{Evaluation design}
+\label{sec:design}
+
+\subsection{Task, data and models}
+\label{sec:task}
+Countdown makes it possible to score intermediate expressions exactly. A solution uses each of four given numbers once, combines them with addition, subtraction, multiplication or division, and evaluates to a specified target. We use Countdown-Tasks-3to4 \citep{pan2025tinyzero}. From the 500 four-number evaluation problems, a fixed panel of 454 admits three targets of comparable solution density. We use positions 256--383 for the common-procedure study and the fixed-input probes. Draft availability and pairing restrict the draft probe to 112 of these problems. The 128 problems are disjoint from the earlier prompt and target probes, although each had appeared in an archived evaluation, and 31 also appeared in a large-$k$ analysis (Appendices~\ref{app:setup} and~\ref{app:av3}).
+
+Our comparison is between the released Qwen3-1.7B checkpoint \citep{yang2025qwen3}, called Base, and three GRPO runs from it. We use the compact training prompt with thinking mode disabled. It asks for up to eight candidate expressions and illustrates a miss followed by a hit. Eight is a request in the prompt, not an enforced generation limit. All evaluations here use temperature 0.6 and top-$p$ 0.95. Section~\ref{sec:protocol} examines how sensitive the result is to this choice of prompting protocol.
+
+Training and evaluation impose different submission requirements. During 400 steps of GRPO with a 2,048-token completion cap, training rewards a correct expression in the last complete answer block. For our primary evaluation, strict success requires exactly one complete answer block containing a solution, no unmatched tags, only whitespace after the closing tag and a normal stop. An external retry is a new call. A trajectory begins with the initial call and succeeds as soon as any call meets the strict rule.
+
+\subsection{Common retry policies}
+
+All three procedures have an output allowance of 8,192 tokens. Native uses at most that amount in one call. Restart and History cap each call at 2,048 tokens or the remaining allowance, whichever is smaller. They stop upon strict success or exhaustion. All generated tokens count against the allowance, including invalid and truncated responses. Prompt tokens are counted separately. We keep the first response identical between Restart and History for each model, problem and repetition, and use corresponding sampling seeds across models.
+
+The two retry policies differ in what a new call sees. Restart presents only the original prompt. History includes up to four recent failed responses from that model. We filter out drafts with detected solutions, including solutions in the reasoning text, using tag checks, a candidate extractor and a separate arithmetic scanner. Only the acceptance decision determines whether to retry. The different models can still generate different histories. Section~\ref{sec:controls} therefore tests the effect of supplying exactly the same text.
+
+\subsection{Reading the search inside a response}
+\label{sec:reading}
+
+We count complete expressions that use all four numbers, including ones assembled across steps. For example, writing $8\times3=24$ and then $24+7-2=29$ completes the candidate $(8\times3)+7-2$. The first candidate is the earliest completed expression in the first response. A pre-submission hit must be complete before the first opening answer tag. We distinguish this from any hit, which can include the submitted expression itself. For example, a response that states its only correct candidate in the final answer block is a hit under the second definition alone.
+
+The extractor measures explicit search with unequal sensitivity across models. GPT and Gemini independently annotated 200 stratified responses without model identities or extractor outputs. Claude adjudicated disagreements. Against candidates accepted by both annotators, weighted precision and recall were \nExPrecision\% and \nExRecall\%. Recall was \edRecallBase\% for Base and \nExRecallTrained\% for trained 1.7B models. Fractional intermediate steps accounted for most omissions. None of the 102 missed candidates hit the target, although erroneous merging across attempts can create a spurious hit. Appendix~\ref{app:extract} reports the labeling protocol, filter audits and sensitivity checks. We treat extracted candidate order as a property of the written trace.
+
+\subsection{Estimation}
+
+For each of the 128 problems we average two repetitions per checkpoint, average the three training seeds with equal weight and subtract the Base rate. Our three primary comparisons are the success gaps under Restart and History and their difference. We use 20,000 paired problem bootstrap draws with Bonferroni-adjusted simultaneous 95\% intervals for these three quantities. Each fixed-input probe has a separately specified primary contrast. It uses 20,000 resamples of problems, or of draft pairs in Section~\ref{sec:fail}. Intervals quantify variation over problems conditional on the observed training seeds and generations.
+
+The main comparisons were specified before generating their evaluation samples. We devised the four-way breakdown of success after inspecting the main results. We label this breakdown and the archive checks as exploratory and give pointwise intervals for them. The archived next-event analysis uses 4,000 paired resamples and weights error events as detailed in Appendix~\ref{app:archive}.

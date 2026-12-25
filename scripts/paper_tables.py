@@ -318,7 +318,7 @@ def ta1(b):
     cols = ["", "registered prediction (short)", "refuted if", "measured", "verdict"]
     rag = r">{\raggedright\arraybackslash}"  # narrow text columns: ragged right, and the verdict wraps inside the text width
     L = header(cols, "l" + "".join(f"{rag}p{{{w}}}" for w in ("2.8cm", "1.6cm", "3.6cm", "3.2cm")), font=r"\scriptsize",
-               intro="TA1 registered hypotheses (docs/proposal_short.tex), "
+               intro="TA1 hypotheses registered before any GPU run, "
                "4-number problems; n 256 single evals as registered; verdicts computed from the shown numbers by the "
                "registered rule.")
     h1r = ["nTAboveLuckMainFourHundredReasonSingle", "nTAboveLuckMainSOneFourHundredReasonSingle"]

@@ -1,12 +1,48 @@
 # One Model, Two Verdicts
 
-Code and data for the paper *One Model, Two Verdicts: When GRPO Sharpens and When It Expands, Measured Against Exact Luck Baselines*. On Countdown with Qwen3-0.6B, we train with GRPO under two output formats (answer-only and a reasoning prompt), pair every trained model against the identically decoded base with simultaneous pass@k bands at n = 2048 samples per problem, and compare both against exact target-blind chance curves.
+When a model trained with Group Relative Policy Optimization (GRPO) solves more Countdown problems, where does the advantage appear? In the revised study, **the trained models led by 27.3 percentage points after one response and by 28.6 points after all retries** under a shared restart policy.
 
-Paper: [arXiv:2612.19439](https://arxiv.org/abs/2612.19439)
+| Version | Question | Materials |
+|---|---|---|
+| [Revised manuscript (v4)](docs/paper_v4/) | How much of the gain on Qwen3-1.7B appears within the first response? | [Anonymous ICML source](docs/paper_v4/icml.tex) · [Signed preprint source](docs/paper_v4/arxiv.tex) · [Tables](docs/paper_v4/tables/) · [Figures](docs/paper_v4/figures/) |
+| [Original preprint](https://arxiv.org/abs/2612.19439) | How do output format and budget affect pass@k on Qwen3-0.6B relative to exact chance baselines? | [Manuscript](docs/paper/) · [Code](grpo_passk/) · [Evaluation data](release/) · [Reproduction instructions](#reproduce-original-paper) |
 
-> This repository contains the analysis library (`grpo_passk/`), the training, sampling and analysis scripts (`scripts/`), the fixed evaluation splits (`splits/`), per-problem evaluation counts and chance rates for every reported model (`release/`), the paper's LaTeX source with its generated numbers, tables and figures (`docs/paper/`), and unit tests (`tests/`).
+## Most of the GRPO Gain on Countdown Appears Before the First Retry
 
----
+Suppose a model asked to make 24 first writes an expression worth 29. It can try another expression within the same response, or it can submit 29 and wait for a controller to request a new response. Only the second path uses an external retry. Because pass@k counts complete responses, we examine the candidates inside each response as well as the final submission.
+
+**Evaluation design.** Qwen3-1.7B and three GRPO-trained checkpoints each receive two trials on each of 128 four-number problems. The main comparison uses the compact training prompt with thinking disabled and an allowance of 8,192 output tokens per problem and trial.
+
+| Procedure | Call limit | Context after a rejected submission |
+|---|---|---|
+| Native | One call, up to 8,192 tokens | The trial ends |
+| Restart | Up to 2,048 tokens per call | The problem alone |
+| History | Up to 2,048 tokens per call | The problem and up to four filtered failed responses |
+
+Restart and History share the first response for each checkpoint, problem and repetition. Both stop at strict success or budget exhaustion. We average the three trained checkpoints equally and report differences from the base model in percentage points.
+
+| Success measure | Base | GRPO | Gap (95% interval) |
+|---|---:|---:|---:|
+| After the shared first response | 21.9% | 49.2% | +27.3 [21.2, 33.6] |
+| End of Restart | 36.7% | 65.4% | +28.6 [20.8, 37.0] |
+| End of History | 26.6% | 60.4% | +33.9 [25.7, 42.4] |
+
+Gaps use unrounded rates. The first-response interval is pointwise. The final intervals are simultaneous 95% intervals for the two procedure gaps and their difference. History lowered strict success for both groups. The estimated change in the gap was +5.2 points [−1.3, 12.0].
+
+**Inside the first response.** The largest difference occurred when the first candidate missed, a later candidate reached the target before submission and the response ended in strict success. This sequence occurred in 14.5% of all base trajectories and 38.0% of trained trajectories, a gap of +23.6 points [16.9, 30.2]. The gap in first-candidate accuracy alone was +2.73 points [−1.30, 6.77]. An exploratory check on 372 other problems in the response archive showed a similar pattern.
+
+**Fixed inputs and prompting.** Three probes give each checkpoint identical inputs. A separate single-call experiment checks how sensitive the comparison is to the prompting protocol.
+
+| Probe | Result |
+|---|---|
+| Same incorrect draft | Strict success fell from 12.5% to 3.6% for Base and from 46.1% to 35.4% for GRPO. The difference in changes was −1.8 points [−7.7, 4.2]. |
+| Four rejected expressions | The trained models had higher target specificity by 5.8 points [3.5, 8.2]. |
+| Fixed candidate list | The decision score rose by 7.3 points [4.0, 10.5]. Missing or uninterpretable choices fell by 5.66 points. |
+| Single-call evaluation on a separate set of 128 problems | The gap was +37.0 points with thinking disabled and +7.4 [2.7, 11.3] with four-fold cross-validation. Each checkpoint selected a protocol on three folds and used it on the remaining fold. |
+
+## Original pass@k study
+
+The [original paper](https://arxiv.org/abs/2612.19439) compares Qwen3-0.6B before and after GRPO training with either answer-only or reasoning prompts. Each comparison uses matched decoding and simultaneous pass@k bands with 2,048 samples per problem. Exact target-blind guessing curves provide a reference for coverage at large k.
 
 ## Layout
 
@@ -41,7 +77,8 @@ one-model-two-verdicts/
 ├── splits/                     # fixed eval split, its target-swap twins and the fresh confirmation split
 ├── release/                    # per-problem counts, chance rates and trace pairs (see release/README.md)
 ├── docs/
-│   ├── paper/                      # LaTeX source of the arXiv version (main.tex), with generated/ and figures/
+│   ├── paper/                      # original paper: LaTeX source of the arXiv version, with generated/ and figures/
+│   ├── paper_v4/                   # revised study: icml.tex (anonymous) and arxiv.tex (signed) over a shared body/
 │   ├── fresh_split_prereg.md       # registration of the confirmation on the fresh split
 │   ├── confirmatory_endpoints.json # the confirmatory family used by seed_report.py --endpoints
 │   └── annotation_guide.md         # instructions for the extractor-validation annotation
@@ -53,6 +90,8 @@ one-model-two-verdicts/
 
 ## Environment
 
+These pins are for the original paper's code. `env/requirements.txt` has the top-level pins and `env/requirements-lock.txt` all packages.
+
 | Package | Version |
 |---|---|
 | Python | 3.12 |
@@ -61,8 +100,6 @@ one-model-two-verdicts/
 | TRL | 1.17.1 |
 | transformers | 5.9.0 |
 | accelerate / peft / datasets | 1.15.0 / 0.21.2 / 5.1.0 |
-
-`env/requirements.txt` has the top-level pins and `env/requirements-lock.txt` all packages.
 
 ```bash
 git clone https://github.com/X0X0X00/one-model-two-verdicts.git
@@ -78,14 +115,20 @@ python scripts/smoke_test.py         # CPU: the whole pipeline on a tiny random 
 
 ## Data
 
-- `splits/countdown_eval.jsonl`: the fixed 745-problem evaluation split (245 three-number and 500 four-number problems); `python scripts/make_split.py` only checks that it is unchanged.
-- `splits/countdown_eval_swap.jsonl`: 716 target-swap twins (same numbers, another target), for the test of whether a model reads the target.
-- `splits/countdown_fresh.jsonl`: 745 problems generated after training, on which the three headline claims were registered (`docs/fresh_split_prereg.md`) and tested again.
-- `release/`: for every evaluated model and setting, per-problem correct counts under the strict and the lenient score, failure types, truncation and length (`counts/`), the exact target-blind chance rates of every problem (`nulls/`), and base vs. GRPO trace pairs (`qualitative/`). `release/README.md` documents the columns and gives spot-check values.
+**Original release.** The [data guide](release/README.md) documents the columns and gives reference values for pass@k.
 
-## Reproduce
+- [Fixed evaluation split](splits/countdown_eval.jsonl) contains 245 three-number and 500 four-number problems.
+- [Target-swap split](splits/countdown_eval_swap.jsonl) changes the target while keeping the same numbers for 716 problems.
+- [Fresh split](splits/countdown_fresh.jsonl) contains 745 problems generated after training for a [preregistered check](docs/fresh_split_prereg.md).
+- [Per-problem counts](release/counts/) include strict and lenient successes, failure types, truncation and output lengths. The release also provides [chance rates](release/nulls/) and [paired traces](release/qualitative/trace_pairs.md).
 
-The main runs (reasoning prompt and answer-only), each from Qwen3-0.6B:
+**Revised manuscript.** The study uses a panel of 454 four-number problems. For each problem, the second target comes from the target-swap split. The third is chosen so that the numbers of valid expressions reaching the three targets differ by at most a factor of two. The main comparison uses 128 problems from that panel. [Appendix A](docs/paper_v4/body/appendix.tex) describes the selection procedure.
+
+The [v4 directory](docs/paper_v4/) contains the manuscript and precomputed numbers, tables and figures. The new evaluation code and response archives are outside this release.
+
+## Reproduce (original paper)
+
+The reasoning and answer-only runs both start from Qwen3-0.6B.
 
 ```bash
 python scripts/guessing_floor.py     # exact uniform-guessing chance per problem (seconds)
@@ -105,16 +148,26 @@ python scripts/passk_report.py --base base --base2 base-s1 --kernel-base base-t1
 python scripts/analyze_attempts.py --tags base main-50 main-100 main-200 main-400
 ```
 
-- Training seeds: `--run-name main-s1 --seed 1` (only the data order changes).
-- n = 2048 per problem: eight n-256 eval seeds of one model pooled with `pool_counts.py` (it refuses tags that differ in anything but the seed). Claims stop at k = n/2.
-- Ablations: `--beta 0.04` (KL), `--num-generations 16`, `--loss-type dapo` or `dr_grpo`, longer training, and Qwen3-1.7B; see `python scripts/train_grpo.py --help`.
-- Every script documents its inputs and outputs in its docstring and `--help`.
+| Topic | How |
+|---|---|
+| Training seeds | `--run-name main-s1 --seed 1`. Only the data order changes. |
+| n = 2048 per problem | Pool eight n-256 eval seeds of one model with `pool_counts.py`. It refuses tags that differ in anything but the seed. Claims stop at k = n/2. |
+| Ablations | `--beta 0.04` (KL), `--num-generations 16`, `--loss-type dapo` or `dr_grpo`, longer training, and Qwen3-1.7B. See `python scripts/train_grpo.py --help`. |
+| Script inputs and outputs | Documented in each script's docstring and `--help`. |
 
-## Paper
+## Building the manuscripts
 
-`docs/paper/main.tex` is the LaTeX source of the arXiv version; its numbers, tables and figures come from `scripts/paper_numbers.py`, `scripts/paper_tables.py` and `scripts/paper_figs.py` (outputs in `docs/paper/generated/` and `docs/paper/figures/`). `python scripts/paper_numbers.py --check` verifies that the text contains no hand-typed numbers. The bibliography is in `refs.bib`, and `main.bbl` is included, so `pdflatex main` builds the paper without BibTeX.
+For the [original paper](docs/paper/main.tex), run `latexmk -pdf main.tex` in `docs/paper/`. The scripts `scripts/paper_numbers.py`, `scripts/paper_tables.py` and `scripts/paper_figs.py` generate the files in `docs/paper/generated/` and `docs/paper/figures/`. With the environment above, run `python scripts/paper_numbers.py --check` from the repository root to check the original text for hard-coded results.
 
-## Citation
+The [revised manuscript](docs/paper_v4/) has two entry files that share the body, tables, figures and bibliography. The repository includes both compiled bibliographies.
+
+```bash
+cd docs/paper_v4
+latexmk -pdf icml.tex     # Anonymous manuscript in ICML 2027 format
+latexmk -pdf arxiv.tex    # Signed preprint manuscript
+```
+
+## Citing the original paper
 
 ```bibtex
 @misc{zhang2026onemodel,

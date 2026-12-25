@@ -1,0 +1,177 @@
+\begin{thebibliography}{24}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Amjith et~al.(2025)Amjith, Dusad, Muramalla, and
+  Shah]{amjith2025flawed}
+Amjith, S., Dusad, M., Muramalla, N., and Shah, S.
+\newblock Can large reasoning models improve accuracy on mathematical tasks
+  using flawed thinking?
+\newblock \emph{arXiv preprint arXiv:2512.17079}, 2025.
+
+\bibitem[Chen et~al.(2021)Chen, Tworek, Jun, Yuan, Pinto, Kaplan,
+  et~al.]{chen2021codex}
+Chen, M., Tworek, J., Jun, H., Yuan, Q., Pinto, H. P. d.~O., Kaplan, J., et~al.
+\newblock Evaluating large language models trained on code.
+\newblock \emph{arXiv preprint arXiv:2107.03374}, 2021.
+
+\bibitem[Cheng et~al.(2026)Cheng, Zhu, Zhao, and Arora]{cheng2026contextual}
+Cheng, Y., Zhu, X., Zhao, H., and Arora, S.
+\newblock Contextual drag: How errors in the context affect {LLM} reasoning.
+\newblock \emph{arXiv preprint arXiv:2602.04288}, 2026.
+
+\bibitem[Gandhi et~al.(2024)Gandhi, Lee, Grand, Liu, Cheng, Sharma, and
+  Goodman]{gandhi2024sos}
+Gandhi, K., Lee, D., Grand, G., Liu, M., Cheng, W., Sharma, A., and Goodman,
+  N.~D.
+\newblock Stream of search ({SoS}): Learning to search in language.
+\newblock \emph{arXiv preprint arXiv:2404.03683}, 2024.
+
+\bibitem[Gandhi et~al.(2025)Gandhi, Chakravarthy, Singh, Lile, and
+  Goodman]{gandhi2025habits}
+Gandhi, K., Chakravarthy, A., Singh, A., Lile, N., and Goodman, N.~D.
+\newblock Cognitive behaviors that enable self-improving reasoners, or, four
+  habits of highly effective {STaRs}.
+\newblock \emph{arXiv preprint arXiv:2503.01307}, 2025.
+
+\bibitem[Kang et~al.(2025)Kang, Deng, Xiao, Mo, Lee, and
+  Bing]{kang2025firsttry}
+Kang, L., Deng, Y., Xiao, Y., Mo, Z., Lee, W.~S., and Bing, L.
+\newblock First try matters: Revisiting the role of reflection in reasoning
+  models.
+\newblock \emph{arXiv preprint arXiv:2510.08308}, 2025.
+
+\bibitem[Kwon et~al.(2023)Kwon, Li, Zhuang, Sheng, Zheng, Yu, Gonzalez, Zhang,
+  and Stoica]{kwon2023vllm}
+Kwon, W., Li, Z., Zhuang, S., Sheng, Y., Zheng, L., Yu, C.~H., Gonzalez, J.~E.,
+  Zhang, H., and Stoica, I.
+\newblock Efficient memory management for large language model serving with
+  {PagedAttention}.
+\newblock In \emph{Proceedings of the 29th Symposium on Operating Systems
+  Principles (SOSP)}, 2023.
+
+\bibitem[Lee et~al.(2026)Lee, Dai, Zhou, Slavin, Su, Zhang, Sahu, and
+  Campbell]{lee2026dash}
+Lee, C.-H., Dai, S., Zhou, M., Slavin, I., Su, H., Zhang, S.-X., Sahu, S., and
+  Campbell, W.
+\newblock Know when to stop: Segment-level credit assignment for reducing
+  overthinking.
+\newblock \emph{arXiv preprint arXiv:2607.00482}, 2026.
+
+\bibitem[Lian(2026)]{lian2026countdown}
+Lian, Y.
+\newblock What standard evaluation misses in small-model {RLVR}: Evidence from
+  30 {Countdown} training runs.
+\newblock \emph{arXiv preprint arXiv:2612.04560}, 2026.
+
+\bibitem[Liu et~al.(2025{\natexlab{a}})Liu, Wang, Li, Xu, Lu, Liu, Sil, and
+  Li]{liu2025tryagain}
+Liu, L., Wang, Z., Li, L., Xu, C., Lu, Y., Liu, H., Sil, A., and Li, M.
+\newblock A simple ``try again'' can elicit multi-turn {LLM} reasoning.
+\newblock \emph{arXiv preprint arXiv:2507.14295}, 2025{\natexlab{a}}.
+
+\bibitem[Liu et~al.(2025{\natexlab{b}})Liu, Diao, Lu, Hu, Dong, Choi, Kautz,
+  and Dong]{liu2025prorl}
+Liu, M., Diao, S., Lu, X., Hu, J., Dong, X., Choi, Y., Kautz, J., and Dong, Y.
+\newblock {ProRL}: Prolonged reinforcement learning expands reasoning
+  boundaries in large language models.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~38, 2025{\natexlab{b}}.
+\newblock \doi{10.52202/085713-0608}.
+
+\bibitem[Pan et~al.(2025)Pan, Zhang, Wang, Yuan, Peng, and
+  Suhr]{pan2025tinyzero}
+Pan, J., Zhang, J., Wang, X., Yuan, L., Peng, H., and Suhr, A.
+\newblock {TinyZero}.
+\newblock \url{https://github.com/Jiayi-Pan/TinyZero}, 2025.
+
+\bibitem[Qin et~al.(2025)Qin, Alvarez-Melis, Jelassi, and
+  Malach]{qin2025backtrack}
+Qin, T., Alvarez-Melis, D., Jelassi, S., and Malach, E.
+\newblock To backtrack or not to backtrack: When sequential search limits model
+  reasoning.
+\newblock In \emph{Conference on Language Modeling (COLM)}, 2025.
+\newblock arXiv:2504.07052.
+
+\bibitem[Saha et~al.(2026)Saha, Sharma, Chaturvedi, and Asher]{saha2026bodhi}
+Saha, S., Sharma, K., Chaturvedi, A., and Asher, N.
+\newblock {BODHI}: Do {LLMs} branch out and discover heterogeneous inferences?
+\newblock \emph{arXiv preprint arXiv:2608.02867}, 2026.
+
+\bibitem[Schulman et~al.(2017)Schulman, Wolski, Dhariwal, Radford, and
+  Klimov]{schulman2017ppo}
+Schulman, J., Wolski, F., Dhariwal, P., Radford, A., and Klimov, O.
+\newblock Proximal policy optimization algorithms.
+\newblock \emph{arXiv preprint arXiv:1707.06347}, 2017.
+
+\bibitem[Shao et~al.(2024)Shao, Wang, Zhu, Xu, Song, Bi, Zhang, Zhang, Li, Wu,
+  and Guo]{shao2024deepseekmath}
+Shao, Z., Wang, P., Zhu, Q., Xu, R., Song, J., Bi, X., Zhang, H., Zhang, M.,
+  Li, Y.~K., Wu, Y., and Guo, D.
+\newblock {DeepSeekMath}: Pushing the limits of mathematical reasoning in open
+  language models.
+\newblock \emph{arXiv preprint arXiv:2402.03300}, 2024.
+
+\bibitem[Toshniwal et~al.(2026)Toshniwal, Ficek, Jain, Du, Noroozi, Mahdavi,
+  Majumdar, and Gitman]{toshniwal2026genselect}
+Toshniwal, S., Ficek, A., Jain, S., Du, W., Noroozi, V., Mahdavi, S., Majumdar,
+  S., and Gitman, I.
+\newblock Learning generative selection for best-of-{N}.
+\newblock \emph{arXiv preprint arXiv:2602.02143}, 2026.
+
+\bibitem[von Werra et~al.(2020)von Werra, Belkada, Tunstall, Beeching, Thrush,
+  Lambert, Huang, Rasul, Gallou{\'e}dec, Dirhoussi, Villanova~del Moral, and
+  Paniego~Blanco]{vonwerra2020trl}
+von Werra, L., Belkada, Y., Tunstall, L., Beeching, E., Thrush, T., Lambert,
+  N., Huang, S., Rasul, K., Gallou{\'e}dec, Q., Dirhoussi, A., Villanova~del
+  Moral, A., and Paniego~Blanco, S.
+\newblock {TRL}: Transformers reinforcement learning.
+\newblock \url{https://github.com/huggingface/trl}, 2020.
+
+\bibitem[Wang et~al.(2026)Wang, Xu, Li, Luo, Li, Hao, and
+  Zhang]{wang2026resolving}
+Wang, P., Xu, S., Li, J., Luo, Y., Li, D., Hao, J., and Zhang, M.
+\newblock {Re}$^2$: Unlocking {LLM} reasoning via reinforcement learning with
+  re-solving.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2026.
+\newblock arXiv:2603.07197.
+
+\bibitem[Yang et~al.(2025)]{yang2025qwen3}
+Yang, A. et~al.
+\newblock {Qwen3} technical report.
+\newblock \emph{arXiv preprint arXiv:2505.09388}, 2025.
+
+\bibitem[Yang(2026)]{yang2026crossover}
+Yang, C.
+\newblock When pass@$k$ crossovers are real -- and why: Paired inference and
+  the {Markov} kernel of {RLVR}.
+\newblock \emph{arXiv preprint arXiv:2609.22547}, 2026.
+
+\bibitem[Yue et~al.(2025)Yue, Chen, Lu, Zhao, Wang, Yue, Song, and
+  Huang]{yue2025limit}
+Yue, Y., Chen, Z., Lu, R., Zhao, A., Wang, Z., Yue, Y., Song, S., and Huang, G.
+\newblock Does reinforcement learning really incentivize reasoning capacity in
+  {LLMs} beyond the base model?
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2025.
+\newblock Oral. arXiv:2504.13837.
+
+\bibitem[Zeng et~al.(2025)Zeng, Zhang, Kang, Wu, Zou, Fan, Kim, Lin, Kim, Koo,
+  Papailiopoulos, and Lee]{zeng2025rejump}
+Zeng, Y., Zhang, S., Kang, W., Wu, S., Zou, L., Fan, Y., Kim, H., Lin, Z., Kim,
+  J., Koo, H.~I., Papailiopoulos, D., and Lee, K.
+\newblock {ReJump}: A tree-jump representation for analyzing and improving
+  {LLM} reasoning.
+\newblock \emph{arXiv preprint arXiv:2512.00831}, 2025.
+
+\bibitem[Zhou \& Li(2026)Zhou and Li]{zhou2026locked}
+Zhou, Q. and Li, R.
+\newblock Locked at the entrance, open inside: Where {RLVR} narrows the
+  solution space.
+\newblock \emph{arXiv preprint arXiv:2608.29188}, 2026.
+
+\end{thebibliography}

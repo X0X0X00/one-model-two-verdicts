@@ -1,0 +1,56 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage{icml2027}
+\newif\ifarxiv
+\arxivfalse
+\input{common}
+
+\icmltitlerunning{Where GRPO Gains Emerge on Countdown}
+
+\begin{document}
+
+\twocolumn[
+  \icmltitle{Most of the GRPO Gain on Countdown Appears Before the First Retry}
+
+  \icmlsetsymbol{equal}{*}
+
+  \begin{icmlauthorlist}
+    \icmlauthor{Anonymous Authors}{anon}
+  \end{icmlauthorlist}
+
+  \icmlaffiliation{anon}{Anonymous Institution}
+  \icmlcorrespondingauthor{Anonymous Authors}{anon@example.com}
+
+  \icmlkeywords{reinforcement learning, GRPO, reasoning, search, evaluation}
+
+  \vskip 0.3in
+]
+
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+\input{body/abstract}
+\end{abstract}
+
+\input{body/intro}
+\input{body/related}
+\input{body/design}
+\input{body/results}
+\input{body/controls}
+\input{body/discussion}
+\label{page:endbody}
+
+\input{body/statements}
+
+\bibliography{refs}
+\bibliographystyle{icml2027}
+
+\newpage
+\appendix
+\onecolumn
+\input{body/appendix}
+
+\end{document}

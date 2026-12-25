@@ -1,0 +1,74 @@
+\section{What changes with identical inputs?}
+\label{sec:controls}
+\begin{widetable}[t]
+\caption{Fixed-input probes, with three training seeds averaged equally. Specificity and changes are in points. Other levels are percentages. Intervals use paired resampling of problems or, for drafts, pairs of problems. The primary choice score accepts an unambiguous index. Conditional accuracy among parseable choices is descriptive.}
+\label{tab:controls}
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Quantity & Base & GRPO & GRPO $-$ base \\
+\midrule
+\multicolumn{4}{@{}l}{Rejected expressions: 128 problems $\times$ 3 targets $\times$ 4 draws (Section~\ref{sec:target})} \\
+\quad target specificity $S$, with the four expressions$^\ast$ & \nRtHistBase & \nRtHistTrained & \nRtHist{} \nRtHistci \\
+\quad target specificity $S$, without them & \nRtNoneBase & \nRtNoneTrained & \nRtNone{} \nRtNoneci \\
+\midrule
+\multicolumn{4}{@{}l}{Shared incorrect draft: 112 problems in 56 pairs $\times$ 2 draws (Section~\ref{sec:fail})} \\
+\quad strict success, problem only & \nDrLvlABase & \nDrLvlATrained & \\
+\quad strict success, same-task draft & \nDrLvlBBase & \nDrLvlBTrained & \\
+\quad strict success, other-task draft & \nDrLvlCBase & \nDrLvlCTrained & \\
+\quad change, same-task draft $-$ problem only$^\ast$ & \nDrBaseBA & \nDrTrainedBA & \nDrDBA{} \nDrDBAci \\
+\midrule
+\multicolumn{4}{@{}l}{Fixed candidate sets: 128 problems $\times$ 2 sets $\times$ 4 draws (Section~\ref{sec:select})} \\
+\quad selects the correct candidate (solvable set) & \nSelTBase & \nSelTTrained & \nSelT{} \nSelTci \\
+\quad answers NONE (unsolvable set) & \nSelRBase & \nSelRTrained & \nSelR{} \nSelRci \\
+\quad correct decision, mean of the two$^\ast$ & \nSelJBase & \nSelJTrained & \nSelJ{} \nSelJci \\
+\quad correct decision with strict submission & \nSelJsBase & \nSelJsTrained & \nSelJs{} \nSelJsci \\
+\quad no interpretable choice & 11.04 & 5.37 & \edUnreadDiff{} [\textminus8.43, \textminus3.00] \\
+\quad correct among interpretable choices & 95.24 & 97.25 & \edCondGap{} \edCondCI{} \\
+\bottomrule
+\multicolumn{4}{@{}l}{\footnotesize $^\ast$ Preregistered primary quantity of the control.}
+\end{tabular}
+\end{widetable}
+Under History, models that produce different first responses can receive different inputs on the next call. Three single-call probes therefore fix what every model reads. Each call is capped at 2,048 tokens. We use the panel described in Section~\ref{sec:task}, with a paired subset for the draft probe (Table~\ref{tab:controls}).
+
+\subsection{Targeting a solution after rejected expressions}
+\label{sec:target}
+
+The first probe asks whether a model's first candidate depends specifically on the target. We use three targets per number set, with four draws per target and condition. For each target $t$, we subtract the average probability of a first candidate worth $t$ when one of the other targets is requested from that probability when $t$ is requested. Target specificity $S$ averages this difference over all three targets. An invalid or missing candidate counts as a miss.
+
+Training did not produce a consistent target-specificity advantage across panels without history. An earlier eight-draw probe on positions 0--127 found a gap of \edOldS{} points \edOldSCI{}. On the current panel the corresponding gap was \nRtNone{} points \nRtNoneci{}. The new estimate is compatible with a small effect in either direction.
+
+The primary contrast instead supplied four rejected expressions, each wrong for all three targets. Their values were hidden. With these expressions, the trained models had higher specificity than Base by \edSHist{} points \edSHistCI{}. The contrast remained positive among valid first candidates (\nRtHistValid{} points), after excluding direct copies (\nRtHistNocopy{} points), and for each training seed (\nRtHistSeeds). Base specificity fell from \nRtNoneBase{} to \nRtHistBase{}, whereas the trained mean changed from \nRtNoneTrained{} to \nRtHistTrained{}. The prompt also repeats the requested target four extra times.
+
+A model can preserve target specificity while solving fewer problems. Averaged over the three targets, adding the expressions lowered strict success from \edNoBase\% to \edYesBase\% for Base and from \edNoTrain\% to \edYesTrain\% for the trained models. This exploratory comparison uses the same outcome as the draft probe below.
+
+\subsection{What happens when the model reads an error?}
+\label{sec:fail}
+
+\begin{widefigure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_fail}
+\caption{Changes in strict success after adding failed responses. (a) Filtered history versus restart at the primary 8,192-token budget. (b) The same incorrect Base draft versus the problem alone. The diamonds show differences between changes. Intervals are paired 95\% intervals, with the simultaneous interval from Table~\ref{tab:shared} marked $\dagger$. Small ticks below each trained mean denote the three seeds.}
+\label{fig:fail}
+\end{widefigure}
+
+Keeping earlier failed responses lowered strict success at the primary budget. Relative to Restart, History changed success by \nAvBaseHR{} points \nAvBaseHRci{} for Base and \nAvTrainHR{} points \nAvTrainHRci{} after training. Thus the larger trained-minus-Base gap under History arose because Base lost more in the point estimates. The primary interaction interval includes zero. Exposure also differed. Under History, Base averaged \nAvCallsHBase{} calls and \nAvInHBase{} input tokens per trajectory, compared with \nAvCallsHTrained{} calls and \nAvInHTrained{} tokens for the trained models.
+
+The shorter-budget diagnostics show why exposure matters. At a total budget of 2,048 tokens, the interaction estimates were \edShortIntOne{} and \edShortIntTwo{} points for 1,024- and 2,048-token caps, respectively (Table~\ref{tab:av3contrasts}). When one call can exhaust this budget, some trajectories leave no opportunity to use history. Under the 2,048-token cap the trained group's observed success rate was the same with and without history.
+
+The shared-draft probe holds the text of a previous failure fixed. We selected the first eligible archived Base response per problem in seed order. It had to end normally, contain a complete candidate before its sole answer tag, submit a wrong value and pass the solution filters. Of 116 eligible problems, \nDrTasks{} formed \nDrPairs{} pairs with similar draft lengths. Each model received two draws per problem in each of three conditions: the problem alone, with its own problem's Base draft, and with its partner's Base draft. The two draft prompts used identical framing. The other-task draft controls for some of the added text and formatting while changing the numbers and their relevance. Appendix~\ref{app:draft} describes selection and blind checks.
+
+The same-task draft reduced strict success in both groups. Base fell from \nDrLvlABase\% to \nDrLvlBBase\%, and the trained mean from \nDrLvlATrained\% to \nDrLvlBTrained\%. The preregistered additive interaction was \nDrDBA{} points \nDrDBAci{}, with mixed signs across seeds (\nDrSeeds). The lower starting rate for Base leaves less room for an absolute decrease. Both groups also performed worse with a same-task draft than with an other-task draft (Base \nDrBaseBC{} points, trained \nDrTrainedBC{} points).
+
+The frequency of reproducing a wrong answer differed sharply. Base returned the same final expression as its draft in \nDrCopyBaseB\% of responses when shown the draft, compared with \nDrCopyBaseA\% by coincidence when shown only the problem. The trained seeds matched the displayed draft in \nDrCopyTrainedB\% of responses. This comparison is specific to drafts written by Base on problems for which it produced an eligible error.
+
+\subsection{Choosing from supplied candidates}
+\label{sec:select}
+
+The final probe separates a supplied choice from free generation. Each problem has four candidates with one solution. Replacing that solution with a distractor yields a matched list with no solution. We balanced the position of the correct candidate and drew four responses per condition. The prompt asks for the matching expression or NONE. The primary score $J$ averages the rates of correct selection and correct rejection, giving each list type equal weight. It accepts an unambiguous item number inside the answer tags. Strict scoring requires exact copying or NONE and a well-formed submission.
+
+Training improved the rate of returning an interpretable, correct decision. The primary score rose from \nSelJBase\% to \nSelJTrained\%, a difference of \nSelJ{} points \nSelJci{}. The gains were \nSelT{} points on lists with a solution and \nSelR{} points on lists without one. Requiring strict submission increased the gap to \nSelJs{} points.
+
+Most of the score difference coincided with fewer missing or uninterpretable answers. Of 1,024 responses per checkpoint, Base had \edUnreadBaseCount{} such outputs and the trained models averaged \edUnreadTrainCount{}. The trained-minus-Base difference was \edUnreadDiff{} points. Interpretable but incorrect decisions fell by \edWrongDrop{} points. Among interpretable decisions alone, the score difference was \edCondGap{} points \edCondCI{}. This last comparison selects different responses from each model. The unconditional score measures performance on the interface as a whole (Table~\ref{tab:sel}).

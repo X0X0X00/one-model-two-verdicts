@@ -1,0 +1,25 @@
+\section{Discussion}
+\label{sec:discussion}
+\subsection{How the decoding protocol changes the comparison}
+\label{sec:protocol}
+
+The size of the measured advantage depends on how the base checkpoint is prompted. A separate experiment on 128 other problems compared single calls with an 8,192-token limit. With the compact prompt and thinking disabled, the trained models led by \edTrainPrompt{} points. When each checkpoint could select its best protocol on the other three folds, the gap was \nFairOne{} points \nFairOneci{}. Every fold selected the compact prompt with thinking enabled for both sides. The smaller gap describes a different evaluation. We have not localized it to particular search events.
+
+The training prompt itself encourages search. It asks for several expressions and gives an example where a first attempt misses and a later one succeeds. Training may strengthen compliance with that pattern. The common prompt makes a comparison within the protocol possible, while the separate protocol experiment shows why generalizing the magnitude requires care.
+
+\subsection{What a response count misses}
+
+Budget allocation can matter even when the number of generated tokens is capped identically. In the shared first call, Base generated \edLenBase{} tokens on average and the trained models generated \edLenTrain{}. Over the full Restart trajectory the order reversed. Base used \nAvOutRBase{} tokens across \nAvCallsRBase{} calls, versus \nAvOutRTrained{} tokens across \nAvCallsRTrained{} calls after training. Earlier successful termination and fewer calls both shape these totals. An output-token cap neither equalizes realized computation nor accounts for processing longer histories.
+
+To describe retry outcomes, an evaluator must specify the denominator. Among all trajectories, the trained group's incremental gain from restarts was only \nLocLater{} points larger. Among first-call failures, later retries solved 19.0\% for Base and 30.9\%, 31.3\%, and 33.3\% for the three trained checkpoints. The latter fractions describe different sets of problems. Comparing them directly would confound retry effectiveness with the failures left over from the first response.
+
+A useful evaluation reports more than the final trajectory score. The first-call success rate, the additional successes on later calls, and the input shown on a retry answer different questions. All three are observable without classifying internal reasoning strategies.
+
+\subsection{Scope and uncertainty}
+
+The primary comparisons cover one 1.7B model, one training recipe and one arithmetic task. As a check on scale, we examined archived 0.6B runs with the same reward. Two showed a similar increase in successful responses that found a later solution, while one produced no strict successes (Appendix~\ref{app:archive}). This variability limits the scope of the claim. Three seeds cannot characterize the variability of retraining, and several analyses reuse problems. The archived comparisons use previously generated traces. Missed expressions can shift the apparent rank of a solution, and the history filter narrowly met its acceptance rule. All annotation checks used language models. A comparison using a different prompt on the same checkpoints would test transfer beyond the learned response format. Retraining a second model family would address a separate question about generalization across starting policies.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+On Countdown with the compact training prompt, the trained models held an advantage of \nLocFirstCall{} points before the first retry under our primary restart protocol. The largest observed excess of successes involved a later candidate within a successful first response. A supplied incorrect draft, by contrast, reduced success in both groups. Evaluations of reasoning systems should record when solutions appear within calls as well as what the system gains from calling again.

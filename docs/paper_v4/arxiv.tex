@@ -1,0 +1,53 @@
+\documentclass{article}
+\usepackage[final]{nips_2018}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{microtype}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black}
+\newif\ifarxiv
+\arxivtrue
+\input{common}
+\makeatletter
+\renewcommand{\@noticestring}{Preprint.}
+\makeatother
+
+\title{Most of the GRPO Gain on Countdown Appears Before the First Retry}
+
+\author{%
+  Zhenhao Zhang \\
+  Columbia University \\
+  \texttt{zz3530@columbia.edu} \\
+  \And
+  Hancen Fan \\
+  Columbia University \\
+  \texttt{hf2553@columbia.edu} \\
+  \And
+  Xinyi Yang \\
+  Columbia University \\
+  \texttt{xy2769@columbia.edu} \\
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\input{body/abstract}
+\end{abstract}
+
+\input{body/intro}
+\input{body/related}
+\input{body/design}
+\input{body/results}
+\input{body/controls}
+\input{body/discussion}
+
+\input{body/statements}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+\input{body/appendix}
+
+\end{document}

@@ -1,0 +1,32 @@
+% Shared by icml.tex (anonymous ICML 2027 submission) and arxiv.tex (signed preprint).
+% Only the style file, the author block, and the few anonymity-dependent phrases below differ.
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds,shapes.geometric}
+\usepackage{adjustbox}
+\usepackage{enumitem}
+\setlist{leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt}
+\input{numbers}
+\input{review-numbers}
+
+% Units and terms used throughout.
+\newcommand{\pts}{points}
+\newcommand{\ci}[1]{#1}
+
+% Differences that depend on the version.
+\ifarxiv
+  \newcommand{\earlierwork}{an earlier version of this preprint~\citep{zhang2026onemodel}}
+  \newcommand{\Earlierwork}{An earlier version of this preprint~\citep{zhang2026onemodel}}
+  \newenvironment{widefigure}[1][t]{\begin{figure}[#1]}{\end{figure}}
+  \newenvironment{widetable}[1][t]{\begin{table}[#1]}{\end{table}}
+  \newcommand{\colwidth}{0.66\linewidth}
+\else
+  \newcommand{\earlierwork}{an earlier evaluation of this setting}
+  \newcommand{\Earlierwork}{An earlier evaluation of this setting}
+  \newenvironment{widefigure}[1][t]{\begin{figure*}[#1]}{\end{figure*}}
+  \newenvironment{widetable}[1][t]{\begin{table*}[#1]}{\end{table*}}
+  \newcommand{\colwidth}{\columnwidth}
+\fi

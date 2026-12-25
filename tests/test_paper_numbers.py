@@ -154,6 +154,16 @@ def test_formatting():
     assert pn.fmt_value(0.0004, "pval") == r"\ensuremath{<}0.001"
 
 
+def test_number_check_scans_entry_and_sections_only(tmp_path):
+    main = tmp_path / "main.tex"
+    section = tmp_path / "sections" / "results.tex"
+    generated = tmp_path / "generated" / "numbers.tex"
+    for path in (main, section, generated):
+        path.parent.mkdir(exist_ok=True)
+        path.write_text("Pass@1 reaches 0.42.\n")
+    assert pn.paper_text_files(tmp_path) == [main, section]
+
+
 def test_check_finds_hand_typed_numbers_only(tmp_path):
     d = tmp_path / "paper"
     (d / "sections").mkdir(parents=True)

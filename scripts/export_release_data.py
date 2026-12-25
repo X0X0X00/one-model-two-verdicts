@@ -1,6 +1,5 @@
 #!/usr/bin/env python
-"""Export the per-problem eval data to release/ for the team (11/24, user: teammates get no HF access; put the data
-they need on GitHub instead).
+"""Export per-problem evaluation data to release/ for reproducible analysis.
 
 python scripts/export_release_data.py [--evals-root evals --evals-root evals_fresh]
 
@@ -121,8 +120,8 @@ def export_trace_pairs(k_problems=24, per_model=2, seed=4705):
             groups["base sometimes, GRPO never"].append(p)
     (OUT / "qualitative").mkdir(parents=True, exist_ok=True)
     L = ["# Trace pairs for the qualitative analysis (base vs GRPO step 400, seed 0; reasoning prompt, T 0.6)", "",
-         "**Open this file only after your annotation sheet for a11_main120 is submitted**: it names the model of each "
-         "trace, and the annotation must stay blind. None of these problems is in the annotation set.", "",
+         "These examples identify the model behind each trace. They are disjoint from the blind annotation set "
+         "and should be reviewed only after blind labeling is complete.", "",
          "Counts are correct samples out of 256 (strict). Two completions per model, drawn at random.", ""]
     per = {"base never, GRPO often": 10, "both often": 6, "base sometimes, GRPO never": 8}
     for g, ps in groups.items():

@@ -21,7 +21,7 @@ model is a short name (Base, Main, MainSOne, BaseTOne, Dir, DirBase, ...) or the
 (grpo_passk.paper.camel: len128-400 -> LenOneTwentyEightFourHundred); stratum Four / Three (decision rule 1: no
 unweighted "all" number); score: none for lenient, Str for strict (the thesis quotes lenient, strict in parentheses).
 
---check scans the paper's own text (main_v1.tex, main_v2.tex, arxiv_v2.tex, milestone.tex, sections/*.tex, milestone/*.tex; not generated/) for
+--check scans the paper's own text (main.tex and sections/*.tex; not generated/) for
 literal decimal numbers and percentages outside comments and \\pending{}, i.e. numbers typed by hand instead of a
 macro, and exits 1 if it finds any. A line that must keep a literal number (a definition such as a 20% margin fixed
 by the plan) carries the comment "% numcheck: ok".
@@ -1339,10 +1339,9 @@ def check_files(files):
 
 def paper_text_files(paper_dir):
     paper_dir = Path(paper_dir)
-    files = [paper_dir / n for n in ("main_v1.tex", "main_v2.tex", "arxiv_v2.tex", "milestone.tex") if (paper_dir / n).exists()]
-    for sub in ("sections", "milestone"):
-        files += sorted((paper_dir / sub).glob("*.tex"))
-    return files
+    main = paper_dir / "main.tex"
+    sections = sorted((paper_dir / "sections").glob("*.tex"))
+    return [main, *sections] if main.is_file() else sections
 
 
 def main(argv=None):

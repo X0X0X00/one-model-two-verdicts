@@ -1,0 +1,18 @@
+\section{Introduction}
+\label{sec:intro}
+
+A second attempt can happen in two places. Suppose a model asked to make 24 first writes an expression worth 29. It can try another expression before submitting an answer. Alternatively, it can submit the expression worth 29 and receive a rejection, after which a controller can request a new response. Both paths can end with the same correct answer, yet only the second depends on an external retry. Figure~\ref{fig:flow} illustrates the distinction.
+
+\input{figures/flow}
+
+This distinction matters when we evaluate reinforcement learning with verifiable rewards. A single response may contain several attempts, but pass@$k$ counts complete responses. Studies have reported both a reversal at large $k$, where a base model overtakes its trained counterpart \citep{yue2025limit}, and a persistent advantage after prolonged training \citep{liu2025prorl}. Even on Countdown, \earlierwork{} produced both patterns under different prompts and output limits (Appendix~\ref{app:prior}). A coverage curve alone cannot tell us when the trained model first gained its advantage.
+
+We study this question by changing what happens after a response ends. We compare a base model and three GRPO-trained checkpoints on the same problems, with the same output allowance and the same external verification rule. After a rejection, the controller either starts again with the problem alone or includes eligible failed responses. Both procedures reuse the very same first response for a given checkpoint and trial. This gives us a common point at which to measure success before the retry rules diverge.
+
+The trained models already lead by \nLocFirstCall{} percentage points when this shared first call ends. The gap reaches \nAvR{} points by the end of the restart procedure. In an exploratory analysis of the first response, the largest difference occurs on trajectories where the first candidate misses and a later one reaches the target before a successful submission. We check this pattern at another per-call limit and on archived responses to problems outside the main comparison.
+
+The distinction has a practical consequence. Under restarts, the trained models use more tokens on average in their first response than Base. Across all calls, the trained models use fewer output tokens per problem. Measuring only the length of a response would reverse the apparent ordering of resource use. We therefore report both the trajectory-level cost and the point at which a trajectory first succeeds.
+
+The remaining question is whether a model that keeps searching after a mistake can also use a mistake supplied as input. We test this separately by giving every checkpoint identical rejected expressions, identical incorrect drafts, or identical candidate lists. The trained models retain more target specificity in the presence of rejected expressions, but both groups lose accuracy when given a complete incorrect draft. The fixed-choice advantage also depends on whether the model returns an interpretable choice.
+
+These findings suggest a concrete test for claims about search after training. Measure the gap when the first response ends. Then give both groups the same rule for trying again and measure the additional successes on the original set of problems. Finally, change the information available to both groups in a separate, paired comparison. The first two measurements locate the difference in time. The third tests whether the information supplied by the evaluator helps either group. This design also makes the scope of the result explicit. In a separate single-call evaluation, letting both groups choose their prompting protocol reduced the estimated advantage to \nFairOne{} points (Section~\ref{sec:protocol}).

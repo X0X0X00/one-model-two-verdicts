@@ -299,18 +299,18 @@ def fake_pyplot():
     return {"matplotlib": mock.MagicMock(pyplot=plt), "matplotlib.pyplot": plt}
 
 
-def test_plot_script(evals, tmp_path):
+def test_plot_script(evals, tmp_path, monkeypatch):
     report(evals, "--base", "base", "--base2", "base-s1", "--kernel-base", "base-t1", "--models", "main-50",
            "main-400")
     out = tmp_path / "plots"
     plot = script("plot_passk")
     try:
         import matplotlib  # noqa: F401
-        modules = {}
     except ImportError:
-        modules = fake_pyplot()
-    with mock.patch.dict(sys.modules, modules):
-        written = plot.main([str(tmp_path / "report.json"), "--out-dir", str(out)])
+        # Leave real modules loaded by pyplot available to subsequent figure tests.
+        for name, module in fake_pyplot().items():
+            monkeypatch.setitem(sys.modules, name, module)
+    written = plot.main([str(tmp_path / "report.json"), "--out-dir", str(out)])
     names = {p.name for p in written}
     assert {"passk_curves.png", "d_k.png", "steps.png", "kernel.png"} <= names, names
     assert all(p.exists() for p in written)

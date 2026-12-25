@@ -1,6 +1,6 @@
 # Trace pairs for the qualitative analysis (base vs GRPO step 400, seed 0; reasoning prompt, T 0.6)
 
-**Open this file only after your annotation sheet for a11_main120 is submitted**: it names the model of each trace, and the annotation must stay blind. None of these problems is in the annotation set.
+These examples identify the model behind each trace. They are disjoint from the blind annotation set and should be reviewed only after blind labeling is complete.
 
 Counts are correct samples out of 256 (strict). Two completions per model, drawn at random.
 

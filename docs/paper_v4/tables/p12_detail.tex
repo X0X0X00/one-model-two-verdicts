@@ -1,0 +1,13 @@
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Weights & Problem & Same-task & Other-task & Same $-$ & Copies draft & Copies draft & Mean output \\
+ & only \% & draft \% & draft \% & problem & answer, A \% & answer, B \% & tokens, B \\
+\midrule
+base & 12.5 & 3.6 & 9.4 & \textminus8.9 & 12.1 & 91.1 & 438 \\
+GRPO seed 0 & 47.3 & 36.2 & 44.6 & \textminus11.2 & 0.0 & 23.2 & 1,182 \\
+GRPO seed 1 & 44.6 & 43.3 & 40.2 & \textminus1.3 & 0.0 & 11.2 & 1,359 \\
+GRPO seed 2 & 46.4 & 26.8 & 38.8 & \textminus19.6 & 0.0 & 40.6 & 1,132 \\
+\midrule
+\multicolumn{8}{@{}l}{GRPO $-$ base change: all pairs \textminus1.8 [\textminus7.7, 4.2]; using only the 28 pairs without a large-$k$ problem \textminus6.3 [\textminus14.9, 2.4]; without the pair with a suspicious draft \textminus0.9.} \\
+\bottomrule
+\end{tabular}

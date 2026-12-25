@@ -31,10 +31,9 @@ Spot-check targets (4-number problems, pooled n = 2048, from these files; the pa
 | `direct-base-n2048` | 0.025 | 0.285 | 0.360 | 0.025 |
 | `direct-400-n2048` | 0.117 | 0.139 | 0.140 | 0.117 |
 
-Worked example (do it yourself, do not adjust anything to make it match): in `counts/base-n2048.csv`, problem
-19206 has `n` = 2048 and `c_lenient` = 6, so its pass@1 is 6 / 2048 = 0.0029 and its pass@128 is
-1 - C(2042, 128) / C(2048, 128) = 0.321. Averaging over the 500 rows with `n_nums` = 4 gives 0.166 and 0.587, the
-values above. A value that does not match is a finding: report it.
+In [the base model counts](counts/base-n2048.csv), problem 19206 has 6 lenient successes in 2,048 samples.
+Its pass@1 is 6 / 2048 = 0.0029 and its pass@128 is 1 − C(2042, 128) / C(2048, 128) ≈ 0.321.
+Averaging the two estimates separately over the 500 rows with `n_nums` = 4 gives 0.166 and 0.587.
 
 ## `nulls/<split>.csv`: exact target-blind chance per problem
 

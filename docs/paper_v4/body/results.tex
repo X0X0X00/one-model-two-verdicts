@@ -1,0 +1,67 @@
+\section{When the success gap emerges}
+\label{sec:results}
+
+\begin{table}[t]
+\caption{Strict success on 128 problems with two trials per checkpoint and an 8,192-token output limit. Rates are percentages. Gaps in points use unrounded values. The three primary contrasts ($\dagger$) have simultaneous 95\% intervals. Native is a single-call reference with an ordinary paired interval.}
+\label{tab:shared}
+\centering
+\small
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}lrr@{\hspace{8pt}}l@{}}
+\toprule
+Procedure & Base & GRPO & GRPO $-$ base \\
+\midrule
+Native (reference) & \nAvLvlNBase & \nAvLvlNTrained & \nAvN{} \nAvNci \\
+\midrule
+Restart & \nAvLvlRBase & \nAvLvlRTrained & \nAvR{} \nAvRsim$^\dagger$ \\
+History & \nAvLvlHBase & \nAvLvlHTrained & \nAvH{} \nAvHsim$^\dagger$ \\
+\midrule
+History $-$ Restart (points) & \nAvBaseHR & \nAvTrainHR & \nAvI{} \nAvIsim$^\dagger$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{A gap under both retry policies}
+
+The trained models solved more problems under both shared procedures (Table~\ref{tab:shared}). Their advantage was \nAvR{} percentage points under Restart and \nAvH{} points under History. Both simultaneous intervals lie above zero. All three training runs improved on Base under Restart (\nAvRseeds{} points) and History (\nAvHseeds{} points). The interaction between model group and retry policy was \nAvI{} points \nAvIsim{}, leaving the direction of the differential effect uncertain.
+
+External retries benefited Base more than the trained checkpoints relative to a single long call. Base success rose from \nAvLvlNBase\% under Native to \nAvLvlRBase\% under Restart. The trained mean rose from \nAvLvlNTrained\% to \nAvLvlRTrained\%. The gap consequently narrowed by about \edNarrow{} points (Restart minus Native, \nAvRNci{}). This contrast changes the per-call limit as well as the opportunity to start over.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\colwidth]{figures/fig_core}
+\caption{Success by stage. (a) Each mutually exclusive event is a share of all Restart trajectories. The second row requires a later hit before the first submission in a successful first call. (b) The first row is the common first call of Restart and History, capped at 2,048 tokens. Native allows a single long call. Intervals are pointwise except where marked $\dagger$ as in Table~\ref{tab:shared}. The event breakdown is exploratory.}
+\label{fig:core}
+\end{figure}
+
+\subsection{Most of the gap precedes the first retry}
+
+The two groups differed substantially before either could benefit from a retry. The common first call succeeded in \nLocFirstBase\% of Base trajectories and \nLocFirstTrained\% of trained trajectories. This gives a difference of \nLocFirstCall{} points \nLocFirstCallci{} (Figure~\ref{fig:core}b). Later calls added \nLocLaterBase{} and \nLocLaterTrained{} points of success, respectively, a difference of \nLocLater{} points \nLocLaterci{}. Each percentage uses all trajectories. Different problems remain unsolved after the first call for different models.
+
+This timing result depends on the per-call cap. With the same total allowance but 1,024 tokens per call, the first-response gap was \edEarlyShort{} points and the final gap was \edEndShort{} points. Thus most of the point-estimate gap was already present in the first response at both caps. The additional gap after retries was larger at the shorter cap (Appendix~\ref{app:archive}).
+
+\subsection{A later candidate in the same response}
+
+The difference in first-candidate accuracy was much smaller than the difference in first-response success. At the primary cap, the first candidate hit the target in \nAvFirstRBase\% of Base and \nAvFirstRTrained\% of trained trajectories, a gap of \edHitGap{} points \edHitCI{}. This metric does not require a successful submission.
+
+To locate successful submissions, we divided Restart successes into four mutually exclusive events (Figure~\ref{fig:core}a). The largest contrast occurred when the first candidate missed, a later candidate hit before submission, and that first response ended in strict success. This sequence occurred in \nLocFoundBase\% of all Base trajectories and \nLocFoundTrained\% of trained trajectories. The gap was \nLocFound{} points \nLocFoundci{}, positive for all three seeds (\nLocFoundSeeds). First-call successes with a correct first candidate differed by \nLocFirstHit{} points \nLocFirstHitci{}. The remaining first-call successes were rare. The four events locate differences in observed success. Each combines several model decisions.
+
+A correct candidate can also appear without being submitted successfully. Under Native, where there is no second call, the pre-submission hit rate rose from \nAvBeforeNBase\% to \nAvBeforeNTrained\%, a \nAvBeforeGapN{} point gap close to the final \nAvN{} point gap. Under Restart, the rates of ever writing a solution were \nAvAnyRBase\% and \nAvAnyRTrained\%. Because these rates include submitted solutions, we examine selection separately using fixed lists in Section~\ref{sec:select}.
+
+\subsection{How far each search proceeds}
+\label{sec:depth}
+
+\begin{widefigure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/rank-progress}
+\caption{When solutions first appear, before the first answer tag. We use 32 archived responses per checkpoint on each of 372 problems outside the main evaluation. (a) Cumulative hits by output token. (b) Cumulative hits by distinct candidate rank. (c) Fraction reaching each rank. Each denominator includes early stops and misses. The curves describe observed responses, with no forced continuation.}
+\label{fig:progress}
+\end{widefigure}
+
+Archived single responses show a similar pattern on other problems. We used 32 draws per checkpoint on each of the 372 four-number problems outside the main 128. All came from an existing 500-problem evaluation. With a 2,048-token cap, the strict-success gap was \edArchGap{} points. Successes with an initial pre-submission miss followed by a pre-submission hit differed by \edArchLate{} points \edArchLateCI{}. This is a retrospective check on disjoint problems using the same weights and prompt.
+
+The gap in pre-submission hits grows along two measures of search progress (Figure~\ref{fig:progress}). By token 512 the pre-submission hit rate differed by \edByTokens{} points. By token 2,048 the difference was \edAtEnd{} points. By the fourth distinct expression, the gap had reached \edByFour{} points. First hits at rank five or later differed by a further \edAfterFour{} points across all responses. Only \edReachBase\% of Base responses contained eight distinct pre-submission candidates, compared with \edReachTrain\% after training. A curve indexed by candidate rank therefore reflects both the chance of reaching that rank and the chance of finding a solution.
+
+The trained models also changed what they wrote after a miss. In the full 500-problem archive, when at least 256 tokens remained, a new expression followed \nNextNewBase\% of eligible errors for Base and \nNextNewTrained\% for the trained models. Counting only the first eligible error per response reduced the gap from \nNextNew{} to \edFirstErr{} points. At positions two through four, new candidates hit in \edBaseNext\% and \edTrainNext\% of cases, respectively (difference \nNextHit{} points \nNextHitci{}). These rates describe the states each model reached. The evidence for a change in the frequency of new attempts is stronger than the evidence for a change in their conditional accuracy.
+
+The instruction to try up to eight candidates gives another way to assess the result. Even counting only successes where the model had already found a pre-submission solution among its first eight distinct expressions, the gap in the 372-problem archive was \edBeforeEight{} points \edBeforeEightCI{}. Additional hits also occurred beyond that rank. This is a readout of completed traces. The model might have submitted a different answer if generation had actually stopped at the eighth candidate.

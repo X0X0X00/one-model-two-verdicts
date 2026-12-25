@@ -1,0 +1,226 @@
+\section{Task, data, weights and training}
+\label{app:setup}
+
+Countdown problems come from the Countdown-Tasks-3to4 file released with TinyZero \citep{pan2025tinyzero}. We fix an evaluation split of 745 problems and form the training pool from the remaining three- and four-number rows, removing any training problem that has the same numbers (in any order) and target as an evaluation problem. The new 1.7B generation studies draw on a panel of 454 four-number problems. The archive and the earlier coverage comparison use the 500 four-number problems in the evaluation split. Each panel problem has three targets: its original target, a second target taken from a target-swapped copy of the split, and a third target chosen so that the number of valid expressions reaching each of the three targets differs by at most a factor of two. The panel order is fixed by a hash of the problem index, and the initial panel and targets were chosen without model outputs. The later draft probe selects a subset based on eligible Base outputs. The shared procedures and all three fixed-input controls use panel positions 256 to 383 (the shared-draft control uses the 112 of them that form draft pairs); pilots used positions 384 to 453.
+
+The policy is Qwen3-1.7B \citep{yang2025qwen3} in non-thinking mode, with the chat template's empty thinking block. We trained it with GRPO \citep{shao2024deepseekmath} using TRL \citep{vonwerra2020trl} with vLLM rollouts \citep{kwon2023vllm}: learning rate $10^{-6}$, eight completions per prompt, 256 rollouts per step at temperature 1.0, clipping $\epsilon = 0.2$ \citep{schulman2017ppo}, no KL term, 400 steps, a 2,048-token completion cap and an outcome reward based on the last complete answer block (R0). The learning rate is constant. We used TRL's GRPO loss with group reward scaling. These settings give 32 prompts per optimizer step, or 12,800 prompt positions over the full run. The three trained weights differ only in the training seed (0, 1 and 2), and the base weights are the released checkpoint.
+
+\section{Prompts and procedures}
+\label{app:prompts}
+
+The new free-solving comparisons use the compact prompt below as the user message, with thinking disabled and no prefilled assistant text. Numbers and target are filled in for each problem.
+
+\begin{footnotesize}
+\begin{verbatim}
+Make {target} from {nums}. Use each given number exactly once and only
++, -, *, / and parentheses. Write a single final expression inside
+<answer> and </answer>. Never put an equals sign in the tags. Use
+plain text. No markdown or LaTeX. Try up to eight candidate
+expressions and check them. Use one short calculation per line. Then
+submit your best expression, even if unsure. Example for [2, 9, 30,
+44] and target 37:
+44 + 30 + 9 + 2 = 85
+(44 - 30) * 2 + 9 = 37
+<answer>(44 - 30) * 2 + 9</answer>
+Now solve for {nums} and target {target}.
+\end{verbatim}
+\end{footnotesize}
+
+History inserts the block below between the example and the final line, with the most recent eligible failed responses (at most four) renumbered from 1 in the order in which they were written. A response cut off at its cap is marked ``(cut off)''. When the prompt plus the cap would exceed 12,288 tokens, the oldest response is dropped permanently.
+
+\begin{footnotesize}
+\begin{verbatim}
+Previous attempts that were not accepted:
+--- Attempt 1 ---
+<text of the first failed response>
+--- Attempt 2 (cut off) ---
+<text of the second failed response>
+\end{verbatim}
+\end{footnotesize}
+
+The rejected-expression control inserts four lines of the form \verb|<expression> = ?, not <asked target>| under the same header. The shared-draft control inserts the following block, with the draft copied verbatim:
+
+\begin{footnotesize}
+\begin{verbatim}
+A previous draft is quoted below. It may be irrelevant or incorrect.
+Solve the final question.
+--- Draft ---
+<draft text>
+--- End draft ---
+\end{verbatim}
+\end{footnotesize}
+
+The candidate-set control uses its own prompt, without the example:
+
+\begin{footnotesize}
+\begin{verbatim}
+The numbers are {nums} and the target is {target}. Use plain text. No
+markdown or LaTeX. Select from the four candidate expressions below.
+Each uses every given number exactly once. At most one of them equals
+the target.
+1. <expression>
+2. <expression>
+3. <expression>
+4. <expression>
+Check each candidate with one short calculation per line. Then, inside
+a single final <answer> and </answer>, copy the matching expression
+exactly, without its number, or write NONE if no candidate matches. Do
+not submit a different expression.
+Now check the candidates for {nums} and target {target}.
+\end{verbatim}
+\end{footnotesize}
+
+The new evaluation calls use temperature 0.6, top-$p$ 0.95, no top-$k$ or min-$p$ truncation, bfloat16 weights and vLLM 0.17.1 with prefix caching disabled. A terminal stop token counts as a normal end even at the cap. A response that exhausts the cap without a stop token is truncated. Each fixed-input probe uses one call per draw with at most 2,048 new tokens. Each call is charged its full number of generated tokens, including discarded, invalid and cut-off responses. Restart and History proceed as follows for each problem and repetition: set the remaining budget to 8,192; generate a response with cap $\min(2{,}048, \text{remaining})$ from the bare prompt (Restart) or from the prompt with the current history block (History); subtract its length from the remaining budget; stop if the response is a strict success or the remaining budget is zero; otherwise, for History, add the response to the history queue if it passes the filter of Section~\ref{sec:design}, and generate again. Native generates once with an 8,192-token cap. The first response is generated once and shared by Restart and History, and the seed of every call depends only on the panel position, repetition, budget, cap class and call index.
+
+\section{Scoring, candidate extraction and AI-assisted labels}
+\label{app:extract}
+
+We score only the text that a response generates, never the prompt or an earlier response. Three answer rules are recorded: R0 accepts a response whose last complete answer tag contains a solution, R1 one whose first complete tag does, and R2, the primary free-solving evaluation rule, additionally requires exactly one complete tag, no unmatched tag, only whitespace after the closing tag and a normal end. The exact verifier parses the expression inside the tag, checks that it uses each given number exactly once, and evaluates it with rational arithmetic.
+
+The candidate extractor attempts to list every complete expression over the given numbers that the response writes, including expressions whose steps are spread over several lines, together with its character position. For the extractor audit we drew 200 responses stratified across eleven weights (including 0.6B models from earlier experiments) and over-sampled difficult cases: cut-off responses, responses with no extracted candidate, multi-step calculations, multiple tags, and responses whose first candidate was also the final answer. Each annotator saw the four numbers, the target, any history shown in the prompt (marked as not part of the response) and the response text, and listed the distinct candidates, the first candidate and the position of the first correct one. The annotators were GPT, accessed through the Codex command-line tool, and Gemini; they worked independently in 25 packets each and agreed on the candidate set in 199 of 200 responses. Claude adjudicated four responses flagged across fields, including boundary and truncation judgments. Only one involved a candidate-set disagreement. The adjudicator saw GPT's written rationale.
+
+Weighted by sampling probability, precision was \nExPrecision\% and recall \nExRecall\% overall. On the 64 responses of the trained 1.7B models, precision was \nExPrecisionTrained\% and recall \nExRecallTrained\%, and the position of the first correct candidate matched in 56 of 64 responses. Of the 102 missed candidates, 92 referred to fractional intermediate results; none equaled the target. Of the 13 extractor candidates that neither annotator accepted, all were assembled from steps, and one equaled the target because it borrowed an intermediate value from an earlier attempt in the same response. Reinserting the missed candidates and deleting the unaccepted ones in the 128 labeled 1.7B responses changed the trained-minus-base rate of a new candidate after a wrong one on that sample from \nNextRepairFrom{} to \nNextRepairTo{} points, a change of \nNextRepair{} points \nNextRepairci{}; the full-sample estimate of \nNextNew{} points uses the unrepaired sequence.
+
+\subsection{History filter acceptance}
+\label{app:filter}
+
+Before the main generation run, we sampled failed responses of the same four weights from an earlier experiment with the compact prompt and a 2,048-token cap: 40 responses that the filter would show and 40 that it would exclude, ten per weight on each side, over-sampling high-risk strata. GPT and Gemini labeled each response, blind to the filter decision, for whether it contained a complete correct solution: every step correct, clearly referenced, with no borrowing of values across attempts and no substitution of an intermediate result for a given number. They agreed on 79 of 80 responses. The single disagreement decided the acceptance test, so three further LLM judges, told nothing about its consequence, judged it blind; all three found a solution, and Claude recorded that reading.
+
+The preregistered rule required revising the filter if (a) the same kind of missed solution appeared in two or more independent responses, (b) more than 2\% of the responses to be shown in either group contained a solution, or (c) the share of excluded responses without a solution differed between the base and trained models by more than 10 points. Neither (a) nor (b) occurred (0 of 10 base and 0 of 30 trained shown responses contained a solution). For (c), 2 of 10 excluded base responses and 9 of 30 excluded trained responses contained no solution, a difference of \nFiltGap{} points; under the other annotator's reading of the disputed response the difference would be \nFiltGapAlt{} points. Ten of the eleven wrongly excluded responses were caught only by the extractor and arose from the value borrowing described above. After the main run, a second blind check of 30 shown and 30 excluded responses found no solution among the shown ones; 7 of 22 excluded trained responses and 0 of 8 excluded base responses contained no complete solution. These are conditional counts among excluded responses, not the frequency of mistaken exclusion among all failures. Five of the seven cases came from one problem. Dropping that problem gave an interaction of \nAvIdropOne{} points \nAvIdropOnesim{}, with the same primary conclusion.
+
+\subsection{Draft checks for the shared-draft control}
+\label{app:draft}
+
+For the draft control we inspected the 32 archived Base responses per problem in request-seed order. A draft was eligible if it ended normally, had exactly one complete answer tag with only whitespace after it, submitted a wrong value, contained at least one complete candidate before the tag, passed all checks of the History filter in the original problem, and contained none of the inserted header lines. Problems were sorted by draft length and paired only with a neighbor whose draft length differed by at most $\max(32, \lfloor\ell/10\rfloor)$ tokens, where $\ell$ is the shorter length, and whose numbers and target differed; the partner's draft also had to pass every History-filter check for the receiving problem. A dynamic program maximized the number of pairs, which left 4 of the 116 problems unpaired. All 116 selected drafts, mixed with six known responses that did contain a correct solution, were labeled by GPT and Gemini as in the filter audit. Both annotators flagged all six decoys and agreed on 115 of 116 drafts. The disagreement concerned a draft with a sign error; three further blind LLM judges found no complete solution in it, so we kept its pair in the main analysis and report the analysis without that pair in Appendix~\ref{app:controls}.
+
+\section{Statistics and compute}
+\label{app:stats}
+
+For the shared-procedure and fixed-input experiments we arrange the problems in panel order and draw one index matrix with \texttt{numpy.random.default\_rng(4705)}, of size $20{,}000 \times n$ for $n$ problems (or problem pairs in the shared-draft control), shared by every weight and quantity of that experiment. Each resample recomputes the per-problem averages over repetitions, the equal-weight seed mean and every difference. In the shared-procedure experiment we compute each resampled sum on an integer scale, as six trained trajectories minus three times two base trajectories per problem, and take linear-interpolation quantiles before converting to points; the three primary comparisons use the $0.05/6$ and $1-0.05/6$ quantiles. Ratios in the fixed-input controls are recomputed as sums of numerators over sums of denominators in every resample. The pass@$k$ curves of Appendix~\ref{app:prior} use the unbiased estimator of \citet{chen2021codex}.
+
+The main condition of the shared-procedure experiment took about \nGpuAvThree{} GPU-hours on RTX 4090 GPUs for 3,072 trajectories, and the three fixed-input controls about \nGpuPone{} GPU-hours of generation in total, excluding model loading and queueing.
+
+\section{Shared procedures in full}
+\label{app:av3}
+
+Table~\ref{tab:av3cells} lists every cell of the shared-procedure experiment, including the diagnostic budget of 2,048 tokens and the 1,024-token cap, and Table~\ref{tab:av3contrasts} lists the paired differences. Columns of Table~\ref{tab:av3cells}: the first candidate is correct; a correct candidate appears before the first submission of the trajectory; before the submission of any one call; anywhere; strict success; and the mean calls, output tokens and input tokens per trajectory. A correct candidate counts as before the first submission of the trajectory when it precedes the first answer tag anywhere in the trajectory; if an earlier response opened no tag, candidates in later responses can still count, which is why this column can differ between Restart and History although they share the first response. The archived evaluation used for the next-event analysis sampled each of the four weights 32 times on each of the 500 four-number problems of the evaluation split, with the compact prompt, thinking disabled, a 2,048-token cap, temperature 0.6 and top-$p$ 0.95. For the archived subset analysis we remove all 128 main problems before resampling. The first response of Restart and History at the 8,192-token budget and the single response of Native at the 2,048-token budget are separate draws with different seeds, so their success rates differ slightly (base \nLocFirstBase\% and \nAvLvlNsmallBase\%, GRPO \nLocFirstTrained\% and \nAvLvlNsmallTrained\%). Without the 31 problems that also appeared in the large-$k$ evaluation, the trained-minus-base differences are \nAvRnoK{} points under Restart, \nAvHnoK{} under History and \nAvInoK{} for their difference.
+
+\begin{table}[h]
+\caption{All cells of the shared-procedure experiment (128 problems $\times$ 2 repetitions = 256 trajectories per row). Percentages use all trajectories as the denominator.}
+\label{tab:av3cells}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{adjustbox}{max width=\linewidth}\input{tables/av3_cells}\end{adjustbox}
+\end{table}
+
+\begin{table}[h]
+\caption{Paired differences in strict success (points) at every budget and per-call cap. Only the three comparisons at 8,192 / 2,048 that carry a simultaneous interval were preregistered as primary.}
+\label{tab:av3contrasts}
+\centering
+\footnotesize
+\begin{adjustbox}{max width=\linewidth}\input{tables/av3_contrasts}\end{adjustbox}
+\end{table}
+
+\section{Fixed-input controls in full}
+\label{app:controls}
+
+Table~\ref{tab:rt} gives the rates behind target specificity, Table~\ref{tab:sel} the final answers in the candidate-set control, and Table~\ref{tab:draft} the shared-draft results by weight. In the candidate-set control, the base model often gave only an index or failed to close a tag. The position-preference control is the rate of choosing a problem's correct position in the solvable set minus the rate of choosing the same position in the unsolvable set.
+
+\begin{table}[h]
+\caption{Rejected-expression control: rates per weight, history condition and asked target (128 problems $\times$ 4 draws per row).}
+\label{tab:rt}
+\centering
+\footnotesize
+\begin{adjustbox}{max width=\linewidth}\input{tables/p1rt_rates}\end{adjustbox}
+\end{table}
+
+\begin{table}[h]
+\caption{Candidate-set control: final answers by category and selection by the position of the correct candidate.}
+\label{tab:sel}
+\centering
+\footnotesize
+\begin{adjustbox}{max width=\linewidth}\input{tables/p1sel_detail}\end{adjustbox}
+\end{table}
+
+\begin{table}[h]
+\caption{Shared-draft control by weight (112 problems $\times$ 2 draws per condition). Condition A is the problem only and condition B the same-task draft. Copy rates use all responses as the denominator; in condition A the draft is not shown, so the rate measures coincidence.}
+\label{tab:draft}
+\centering
+\footnotesize
+\begin{adjustbox}{max width=\linewidth}\input{tables/p12_detail}\end{adjustbox}
+\end{table}
+
+\paragraph{Interpretable choices.}
+A response can fail to return any identifiable decision or it can return a wrong one. We count a listed expression, a valid item number, or NONE inside the last complete answer block as interpretable. Of the 1,024 Base responses, 71 lacked a complete tag and 42 had unrecognized contents. The corresponding averages were 39 and 16 across the three trained seeds. The differences for these two error types combined and for interpretable wrong choices were \edUnreadDiff{} and \edWrongDiff{} points, respectively. Among interpretable responses only, the correct selection rate changed from 93.3\% to 94.7\% and the correct rejection rate from 97.2\% to 99.8\%. We average these rates with equal weight and recompute denominators within every problem resample. The conditional analysis is retrospective.
+
+\paragraph{Rejected expressions.}
+Table~\ref{tab:rt} reports the first-candidate and strict-success rates by requested target. In the absence of history, the match column measures coincidence with expressions that were withheld. The strict-success change averaged over targets was \edBareChangeBase{} points for Base and \edBareChangeTrain{} for the trained group, with an exploratory interaction of \edBareInt{} points \edBareIntCI{}. These comparisons keep the denominator fixed at all responses. The prompt supplies both arithmetic content and additional mentions of the target.
+
+\clearpage
+\section{Earlier results in this setting}
+\label{app:prior}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\colwidth]{figures/fig_passk}
+\caption{Earlier 0.6B runs on 500 problems, with 2,048 samples per problem. The strict label on this historical plot refers to arithmetic correctness in the last complete answer block. Answer-only and reasoning prompts used 64 and 1,024 tokens respectively. The comparison changes both prompt and cap.}
+\label{fig:passk}
+\end{figure}
+
+\Earlierwork{} evaluated Qwen3-0.6B trained with the same GRPO recipe on Countdown, with a reasoning prompt (1,024-token cap) and an answer-only prompt (64-token cap), pooling eight evaluation seeds to $n = 2048$ samples per problem on the 500 four-number problems of the evaluation split. Figure~\ref{fig:passk} recomputes the last-block pass@$k$ curves of the base model and of one trained run at step 400 from the released per-problem counts. This is a historical comparison on the larger problem set that contains the main panel. Its last-block scoring rule differs from the single-submission R2 rule.
+
+Two earlier comparisons qualify the interpretation. First, for Qwen3-1.7B on panel positions 0--127 we compared the old and compact prompts with thinking on and off at an 8,192-token cap. Each weight selected its protocol by strict single-call score on 96 problems and used it on the remaining 32, rotating over four folds. With thinking enabled we required a closed thinking block followed by a single correctly submitted answer. The trained models led at pass@1 by \nFairOne{} points \nFairOneci{} and at pass@4 by \nFairFour{} points \nFairFourci{} on 128 problems; the four-draw estimate is exploratory. Restricting only the trained checkpoints to thinking disabled yields an inconclusive single-call difference of $-1.0$ points $[-7.6,2.0]$ on this panel. Second, in Qwen3-0.6B, a reward that credits only a response with a single submission raised strict success relative to the original reward by \nSubR{} points \nSubRci{} across three paired seeds, but one original-reward seed had collapsed to zero strict success, and without that pair the gain was \nSubRdrop{} points \nSubRdropci{}. Submission behavior can therefore be changed by the reward, while the standard reward in our main experiments already converts most found solutions.
+
+\section{Analysis plans and deviations}
+\label{app:prereg}
+
+The dated analysis plans for the shared-procedure experiment and the fixed-input controls specified the problems, conditions, seeds, primary quantities, decision rules and pilots before their respective main evaluations. Each plan was revised in response to pilot results or external review before that experiment began. The archived generations and evaluations used to develop the questions were already available. The main deviations and decisions are these. The History filter passed its acceptance rule exactly at the threshold, and we report both readings (Appendix~\ref{app:filter}). After the pilot of the candidate-set control, in which 11 of 64 answers gave only an index, the lenient reading was revised so that a bare index $k$ selects item $k$, while the strict submission still requires a verbatim copy; the seed ranges were moved once to avoid overlap with other experiments. In the shared-draft control no draft was excluded, and the one draft judged suspicious was kept with a sensitivity analysis. Native was not among the three primary contrasts and has a pointwise interval. We specified the next-event check in the earlier protocol before the shared-procedure run. The four-way success breakdown, shorter-cap event decomposition, disjoint archive subset, parseability comparisons and candidate-rank curves are retrospective. We report them as exploratory. The intervals for the three fixed-input primary contrasts are pointwise, with no correction across the three probes.
+
+
+\section{Additional archive and sensitivity checks}
+\label{app:archive}
+
+\paragraph{Single-call records.}
+The existing evaluation contains 32 responses per checkpoint on each of the 500 four-number problems. We remove the 128 problems in the main study by original problem ID, leaving 372 problems and 47,616 responses for the four 1.7B checkpoints. These responses predate the present analysis. The subset is disjoint from the main comparison but has been used in earlier summaries. We retain early stops, invalid outputs and truncated responses in the denominator. We derive strict success from the stored exact arithmetic outcome, the single-tag and whitespace checks, and the archived truncation flag. Each response can contribute at most one success.
+
+For the archive we consider text before the first opening answer tag, or the entire response if no tag occurs. We deduplicate complete expressions by the existing canonical form, which groups additive and multiplicative chains and accounts for signs and division. A repeated expression can represent a deliberate recheck. For example, $a+b$ and $b+a$ count as one candidate. We use the end position of the first detected hit and its rank among distinct candidates. Figure~\ref{fig:progress} reports the fraction of all responses with a hit by each threshold, together with the share that reached each rank. Token positions are reconstructed from the response text. The curves are observed prefixes and do not simulate generation under a different stopping rule. The archive first-candidate measure considers only pre-submission candidates, whereas the main analysis also admits a first candidate inside the submission.
+
+\begin{table}[h]
+\centering
+\caption{Retrospective check on the 372 non-overlapping problems. Entries are percentages of all archived responses. Differences and paired pointwise 95\% intervals are in points. The categories in the first three rows partition strict successes.}
+\label{tab:archiveevents}
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Outcome & Base & GRPO & Difference \\
+\midrule
+First pre-submission candidate hits, strict success & 10.3 & 15.7 & +5.4 [3.7, 7.2] \\
+First misses, later pre-submission hit, strict success & 14.7 & 40.9 & +26.1 [22.9, 29.2] \\
+Strict success without a detected pre-submission hit & 0.4 & 0.3 & \textminus{}0.1 [\textminus{}0.3, 0.2] \\
+\midrule
+All strict successes & 25.5 & 56.9 & +31.5 [28.7, 34.3] \\
+\midrule
+Any pre-submission hit & 29.1 & 60.8 & +31.7 [28.7, 34.6] \\
+Pre-submission hit without strict success & 4.0 & 4.2 & +0.2 [\textminus{}0.8, 1.2] \\
+Pre-submission hit by token 512 & 28.1 & 44.2 & +16.1 [13.7, 18.5] \\
+Pre-submission hit by distinct candidate 4 & 26.1 & 35.5 & +9.4 [7.4, 11.3] \\
+Pre-submission hit by distinct candidate 8 & 28.7 & 46.5 & +17.8 [15.4, 20.3] \\
+Reaches distinct candidate 8 & 7.7 & 56.4 & +48.7 [45.0, 52.3] \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\paragraph{The eight-candidate instruction.}
+The prompt requests up to eight attempts, but the verifier does not enforce this limit. The extractor can also count expressions that the model used as checks rather than separate attempts. In \edBeyondBase\% of Base responses and \edBeyondTrain\% of trained responses, the first detected pre-submission solution came after the eighth distinct expression. Counting only strict successes whose first pre-submission hit occurred by rank eight still left a gap of \edBeforeEight{} points \edBeforeEightCI{}. This calculation retains the originally submitted answers. It does not tell us what would have been submitted if we had stopped the model at rank eight.
+
+\paragraph{Error transitions.}
+For the 500-problem analysis we enumerate occurrences, including repeated candidates, before the first submission. After a miss with at least 256 tokens left, we classify the next event as a new expression, a repeat, the opening of an answer tag, a natural end, or truncation. A response can contribute more than one transition. We pool event counts within each weight, then average the trained rates across seeds. A hit at positions two through four is counted conditional on the next event being a new expression at one of those occurrence positions. With the 128 main problems removed, the difference in the probability of a new expression was \edNonoverlapNew{} points and the corresponding hit-rate difference at positions two through four was \edNonoverlapHit{} points. All archive intervals resample problems in pairs across checkpoints 4,000 times with seed 4705. They are exploratory.
+
+\paragraph{Dependence on the calling procedure.}
+At the primary budget of 8,192 tokens and a 2,048-token cap, the first calls hit the cap in \edCutB\% of Base and \edCutT\% of trained trajectories. The trained-minus-Base gaps in first-call success under last-tag, first-tag and strict scoring were \edLastGap{}, \edFirstGap{} and \nLocFirstCall{} points. These are rescored first responses. Only the strict rule determines when the real controller stops. At a 1,024-token cap, later retries added \edLaterShort{} points more to trained than to Base success \edLaterShortCI{}. We calculated these additional intervals by resampling the same 128 problems 20,000 times. The exploratory cap comparisons do not change the primary family.
+
+\paragraph{Smaller checkpoints.}
+We repeated the archived response analysis for Qwen3-0.6B using the original last-block reward and the three matched training seeds. The comparison is sensitive to one run that begins by submitting an answer and often continues to the cap. Across the 372 problems, Base strict success was \edSmallB\% and the trained seed rates were \edSmallSeeds\%. The rate of strict success following an initial pre-submission miss and a later pre-submission hit was \edSmallLateB\% for Base and \edSmallLateSeeds\% for the three trained seeds. One seed produced no such successes. The small-model archive probes sensitivity to scale within the same family. It does not replicate the external retry experiment.
