@@ -1,7 +1,10 @@
 # Released data (per-problem eval counts, chance rates, trace pairs)
 
-Everything needed to check or extend the paper's analysis without the model checkpoints.
-Written by `scripts/export_release_data.py` (rerun it to refresh); do not edit by hand.
+These files support checks of the original preprint's evaluation results ([arXiv:2612.19439](https://arxiv.org/abs/2612.19439))
+without the model checkpoints. They include per-problem counts, run metadata (`tags.csv`), exact chance rates and
+paired base/GRPO traces. The revised manuscript's per-trajectory outputs are not included; see
+[Data](../README.md#data) for the release scope. The data files are written by `scripts/export_release_data.py`
+(rerun it to refresh); do not edit them by hand.
 
 ## `tags.csv`: one row per evaluated model and setting
 
@@ -19,8 +22,11 @@ strict and the lenient score), the strict outcome of every sample (`correct`, `w
 `wrong_numbers`, `malformed`, `no_answer`; they add up to `n`), `truncated` (samples cut by the token cap) and
 `mean_tokens`. A sample is *valid* if its outcome is `correct`, `wrong_value` or `div_by_zero`.
 
-Unbiased pass@k of one problem: `1 - C(n - c, k) / C(n, k)` (Chen et al. 2021), averaged over problems. The paper
-reports k <= n/2 and weighs "all" as 245 three-number and 255 four-number problems.
+Unbiased pass@k of one problem: `1 - C(n - c, k) / C(n, k)` (Chen et al. 2021), averaged over the problems of a number
+count. The fixed split contains 245 three-number and 500 four-number problems; a proportional draw would include 255
+four-number problems. To account for this oversampling, `scripts/passk_report.py` uses 245 : 255 stratum weights by
+default for means, fractions, curves and confidence intervals over "all"; `--all-weights problems` gives each problem
+equal weight. Summary counts are not reweighted. The original preprint limits claims to k <= n/2.
 
 Spot-check targets (4-number problems, pooled n = 2048, from these files; the paper quotes the lenient score):
 
