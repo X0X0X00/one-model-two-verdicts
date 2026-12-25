@@ -154,7 +154,7 @@ def test_shot_example_is_not_a_training_problem():
     assert len(rows) == 489578 and not [r for r in rows if sorted(r["nums"]) == numbers]
 
 
-# Near-misses seen in base-model samples (CPU probe, 11/07): strict says no, lenient reads the expression.
+# Near-misses seen in base-model samples (CPU probe): strict says no, lenient reads the expression.
 @pytest.mark.parametrize("completion, strict, lenient", [
     (ans("44 + 19 + 35 = 98"), MALFORMED, CORRECT),
     (ans("98 = 44 + 19 + 35"), MALFORMED, CORRECT),

@@ -28,7 +28,7 @@ paired difference), and the share of pairs whose modal answers are the same. Eac
 pair's on the same resampled problems (paired 95% CI from a problem bootstrap stratified by number count and by
 membership of the headline set). The headline set leaves out the twins that countdown_eval_swap.meta.json lists as
 left out (hit count outside [0.5, 2] times the original's); "all_twins" keeps them. Problems without a twin are not
-sampled on the twin side. 4_numbers (the primary stratum, decision rule 1) is printed first; "all" and "all_twins"
+sampled on the twin side. 4_numbers (the primary stratum) is printed first; "all" and "all_twins"
 mix the number counts, so every mean and ratio in them gives each count the share of --all-weights (default
 245 : 255; a problem weighs share / problems of its count among those that enter the mean); counts stay counts.
 """
@@ -185,8 +185,8 @@ def measure(pair, args, twins, originals, extractors):
 
 def factor(keep, n_nums, shares):
     """Per-problem weights over the problems in keep (0 elsewhere): 1 when keep holds one number count (or shares is
-    None), else each count's share divided by its problems in keep (decision rule 1), so that a weighted sum over keep
-    divided by the weights' sum is the share-weighted mean."""
+    None), else each count's share divided by its problems in keep, so that a weighted sum over keep divided
+    by the weights' sum is the share-weighted mean."""
     v = keep.astype(float)
     groups = np.unique(n_nums[keep]).tolist()
     if shares is None or len(groups) < 2:

@@ -1,4 +1,4 @@
-"""Budget analyses (A07): pooled seeds, token-cap curves, the sample exchange rate, and the token-matched comparison."""
+"""Budget analyses: pooled seeds, token-cap curves, the sample exchange rate, and the token-matched comparison."""
 import gzip
 import hashlib
 import importlib.util
@@ -263,7 +263,7 @@ def test_pooled_groups_and_compare(tmp_path, monkeypatch):
     assert r["groups"]["a+1"]["caps"][20]["all"]["strict"][4] == pytest.approx(passk.curve(c, 16, [4])[0])
     same = r["compare"][0]["caps"][20]["strict"]["all"]
     assert same["band_holds_zero"] and same["max_abs_diff"] == 0 and r["compare"][1]["caps"][64]["n"] == 8
-    # what the band certifies is read at k <= n/2 (decision rule 3): 8 for the pool of n 16, 4 for b (n 8)
+    # what the band certifies is read at k <= n/2: 8 for the pool of n 16, 4 for b (n 8)
     assert r["compare"][0]["caps"][20]["claim_k_max"] == 8 and same["certified"]["k_max"] == 8
     assert same["certified"]["ahead"] == [] and same["certified"]["behind"] == []
     other = r["compare"][1]["caps"][64]
@@ -336,7 +336,7 @@ def test_exchange_rate_resamples_the_token_ratio(tmp_path):
     idx = passk.bootstrap_indices(40, 300, 3, groups=np.array(n_nums))
     for name, m in pooling.strata(np.array(n_nums)).items():
         sub = passk.subset(idx, m)
-        w = passk.mask_weights(np.array(n_nums), m)  # "all": 245 : 255 (decision rule 1)
+        w = passk.mask_weights(np.array(n_nums), m)  # "all": 245 : 255
         ratio = passk.resample_means(tb[m], sub, w) / passk.resample_means(tm[m], sub, w)
         row = r["strata"][name]["at_k"][8]
         assert row["rate"] == pytest.approx(1) and row["rate_ci95"] == pytest.approx([1, 1])
@@ -411,7 +411,7 @@ def test_compute_matched_old_flags_and_pooled_sides(tmp_path):
     pooled = compute_matched.main(["--evals", str(tmp_path), "--a", "r", "--b", "d", "d-s1", "--bootstrap", "50"])
     assert pooled["b"] == "d+1" and list(pooled["strata"]["all"]["at_a_k"]) == [1, 2]  # 20 of 32
     row = pooled["strata"]["all"]["at_a_k"][2]
-    w = passk.mask_weights(np.array(n_nums))  # "all": 245 : 255 (decision rule 1)
+    w = passk.mask_weights(np.array(n_nums))  # "all": 245 : 255
     assert row["b"] == pytest.approx(passk.wmean(passk.per_problem(c1 + c2, 32, [20]), w)[0])
     old = compute_matched.main(["--evals", str(tmp_path), "--a", "r", "--b", "d", "d-s1", "--bootstrap", "50",
                                 "--all-weights", "problems"])
@@ -420,8 +420,8 @@ def test_compute_matched_old_flags_and_pooled_sides(tmp_path):
 
 
 def test_all_is_reweighted_in_the_budget_scripts(tmp_path):
-    """Decision rule 1: cap_curve.py, exchange_rate.py and compute_matched.py give "all" the strata's 245 : 255 (review
-    11/21, stats issue 4); --all-weights problems gives back the plain mean over the problems."""
+    """cap_curve.py, exchange_rate.py and compute_matched.py give "all" the strata's 245 : 255; --all-weights problems
+    gives back the plain mean over the problems."""
     rng = np.random.default_rng(12)
     n_nums = np.array([3] * 12 + [4] * 30)
     tb, tm = rng.uniform(100, 900, 42), rng.uniform(100, 900, 42)

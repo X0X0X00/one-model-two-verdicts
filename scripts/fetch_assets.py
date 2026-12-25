@@ -1,5 +1,6 @@
 #!/usr/bin/env python
-"""Fetch the datasets and models at pinned revisions into $GRPO_PASSK_DATA and write data/manifest.json.
+"""Fetch the datasets and models at pinned revisions into $GRPO_PASSK_DATA and write
+$GRPO_PASSK_DATA/data/manifest.json.
 
 python scripts/fetch_assets.py [--models Qwen3-0.6B Qwen3-1.7B Qwen3-8B] [--local-models ~/models]
 

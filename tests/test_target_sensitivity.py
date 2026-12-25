@@ -192,7 +192,7 @@ def test_pass_at_1_difference_and_pooled_originals(swap):
     assert m["n"] == {"orig": 128, "twin": 32} and m["orig"] == ["half", "half-s1"]
     counts = {tag: {p["index"]: p["c"] for p in json.loads((ev / tag / "counts.json").read_text())["problems"]}
               for tag in ("half", "half-s1", "half-swap")}
-    def mix(values):  # decision rule 1: the 3- and 4-number twins of the headline set at 245 : 255
+    def mix(values):  # the 3- and 4-number twins of the headline set at 245 : 255
         by = {k: [v for t, v in zip(twins, values) if t["index"] not in left_out and len(t["nums"]) == k]
               for k in (3, 4)}
         return 0.49 * np.mean(by[3]) + 0.51 * np.mean(by[4])
@@ -242,8 +242,8 @@ def test_refuses_a_twin_tag_from_another_file(swap):
 
 
 def test_all_is_share_weighted_and_four_numbers_lead(swap):
-    """Decision rule 1: "all" (the headline twins) gives the 3- and 4-number twins 245 : 255 in every mean; 4_numbers
-    comes first; --all-weights problems gives back the plain mean over the twins (review 11/21, plan issue 7)."""
+    """The "all" stratum (the headline twins) gives the 3- and 4-number twins 245 : 255 in every mean; 4_numbers comes
+    first; --all-weights problems gives back the plain mean over the twins."""
     root, twins, left_out, sha = swap
     ev, _ = build(root, twins, sha, "direct", 64, 32, {"blind": 0.0, "half": 0.5}, "d3")
     r = run(root, ev, "blind:blind-swap", ["half:half-swap"])

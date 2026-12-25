@@ -1,4 +1,4 @@
-"""grpo_passk/evalset.py (pooling eval seeds) and scripts/seed_report.py (seeds as replicates, rule 7, Holm)."""
+"""grpo_passk/evalset.py (pooling eval seeds) and scripts/seed_report.py (seeds as replicates, late change, Holm)."""
 import importlib.util
 import json
 import math
@@ -156,7 +156,7 @@ def test_band_verdict_counts_reference_ahead(evals, tmp_path):
     r = report["vs_base"]["strata"]["all"]
     dead = r["seeds"]["dead-400"]
     assert dead["ahead_through"] == 0 and dead["ref_ahead"] == [[1, 32]]
-    # claims stop at k = n/2 = 16 (decision rule 3): the certified ranges and the verdicts end there
+    # claims stop at k = n/2 = 16: the certified ranges and the verdicts end there
     assert dead["claim_k_max"] == 16 and dead["certified"]["behind"] == [[1, 16]]
     assert dead["certified"]["ahead_up_to"] == 0 and dead["certified"]["k_max"] == 16
     v = r["verdicts"]
@@ -184,8 +184,8 @@ def test_late_change_rule7(evals, tmp_path):
                  "--late-k", "16")
     q = report["late"]["strata"]["4_numbers"]["rule7"]
     lt = report["late"]["strata"]["4_numbers"]["seed_mean"][16]
-    # registered rule 7 (problem bootstrap) says narrowing; the text claims "with training" only if the seed-level
-    # interval (t on 1 df and combined) is below zero too, which two seeds this far apart do not give
+    # the registered late-change rule (problem bootstrap) says narrowing; the text claims "with training" only if the
+    # seed-level interval (t on 1 df and combined) is below zero too, which two seeds this far apart do not give
     assert q["narrowing"] and q["mean"] < 0 and lt["boot_ci95"][1] < 0
     assert q["seed_level_ci95"] == lt["seed_level_ci95"] and q["seed_level_ci95"][1] > 0
     assert not q["narrowing_over_seeds"] and q["text"].startswith("narrowing in these 2 runs (problem bootstrap")
@@ -248,7 +248,7 @@ def test_shipped_endpoint_file_is_rule_8():
     for r in rows:
         if r["kind"] == "late":
             assert len(r["from"]) == len(r["to"])
-    # reason-mode seeds are the replicates of the main recipe (rule 5, A09), not the G = 4 / 16 ablation arms
+    # reason-mode seeds are the replicates of the main recipe, not the G = 4 / 16 ablation arms
     allowed = ("main-", "main-s1-", "long-s2-", "long-s3-", "long-s4-")
     for r in rows:
         if r["name"].startswith("reason") and r["kind"] == "vs_base":
@@ -258,8 +258,8 @@ def test_shipped_endpoint_file_is_rule_8():
 
 
 def test_rule7_text_claims_no_more_than_the_seed_level_interval():
-    """Rule 7 as registered reads the problem-bootstrap interval (these seeds); "narrowing with training" needs the
-    seed-level interval (t over seeds and combined) below zero too (review 11/21, stats issue 1)."""
+    """The late-change rule as registered reads the problem-bootstrap interval (these seeds); "narrowing with
+    training" needs the seed-level interval (t over seeds and combined) below zero too."""
     per = {f"s{i}": {128: {"ci95": [-0.1, hi]}} for i, hi in enumerate((-0.01, 0.02, 0.03))}
     base = {"mean": -0.02, "S": 3, "t_ci95": [-0.05, 0.01], "combined_ci95": [-0.06, 0.02]}
     both = seed_report.rule7(base | {"boot_ci95": [-0.03, -0.01], "seed_level_ci95": [-0.06, -0.001]}, per, 128)
@@ -292,7 +292,7 @@ def _size(S, tau, reps, P=200, B=200, seed=11):
 def test_seed_level_test_holds_its_size_with_two_seeds():
     """With S = 2 and a seed spread about 2.5 times the problem SE, the combined Welch-Satterthwaite test alone
     rejects a true zero far more often than 5% and the problem bootstrap much more; the seed-level test (both must
-    reject) stays near 5% (review 11/21, stats issue 2: simulated 0.12 / 0.45 / 0.04 with 1000 datasets)."""
+    reject) stays near 5% (simulated 0.12 / 0.45 / 0.04 with 1000 datasets)."""
     se = 0.25 / math.sqrt(200)
     size = _size(2, 2.5 * se * math.sqrt(2), 500)
     assert size["p_combined"] > 0.08 and size["p_boot"] > 0.25
@@ -303,7 +303,7 @@ def test_seed_level_test_holds_its_size_with_two_seeds():
 
 
 def test_all_is_reweighted(evals, tmp_path):
-    """Decision rule 1: "all" = shares of the strata (default 245 : 255), not a mean over the problems."""
+    """The "all" numbers use the strata's shares (default 245 : 255), not a mean over the problems."""
     report = run(evals, tmp_path, "--base", "base-s0+base-s1", "--seeds", "a-400", "b-400", "--late-from", "a-200",
                  "b-200")
     st = report["vs_base"]["strata"]
@@ -349,8 +349,8 @@ def _run_dir(root, run, **args):
 
 
 def test_seeds_must_share_one_recipe(tmp_path):
-    """Training seeds are replicates (plan A09): a G 4 run among G 8 runs is an ablation arm and is refused (review
-    11/21, stats issue 3); the seed, the run length and the save interval may differ."""
+    """Training seeds are replicates: a G 4 run among G 8 runs is an ablation arm and is refused; the seed, the run
+    length and the save interval may differ."""
     runs = tmp_path / "runs"
     rng = np.random.default_rng(3)
     theta = rng.beta(0.5, 3.0, size=len(N_NUMS))
@@ -382,7 +382,7 @@ def test_seeds_must_share_one_recipe(tmp_path):
 
 
 def test_ablation_contrast_on_the_pooled_seed_sd(tmp_path):
-    """Plan A09: an ablation arm against the replicate seeds, t-interval on the pooled between-seed SD; a clearly
+    """An ablation arm against the replicate seeds, t-interval on the pooled between-seed SD; a clearly
     better arm is resolved, an arm drawn like the seeds is not."""
     runs = tmp_path / "runs"
     rng = np.random.default_rng(21)
@@ -414,8 +414,8 @@ def test_ablation_contrast_on_the_pooled_seed_sd(tmp_path):
 
 
 def test_trend_rank_correlation_and_permutation_p(tmp_path):
-    """Plan R06: Spearman's rho of the per-seed difference with log cap; the permutation p is exact for up to 8 pairs
-    (a perfect monotone trend over 6 pairs with distinct caps has p = 2 / 720)."""
+    """The cap dose-response test: Spearman's rho of the per-seed difference with log cap; the permutation p is exact
+    for up to 8 pairs (a perfect monotone trend over 6 pairs with distinct caps has p = 2 / 720)."""
     rng = np.random.default_rng(5)
     theta = rng.beta(0.5, 3.0, size=len(N_NUMS))
     ev = tmp_path / "evals"

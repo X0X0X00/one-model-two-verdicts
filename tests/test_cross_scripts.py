@@ -30,7 +30,7 @@ def pooled(tmp_path):
         script("pool_counts").main(["--evals", str(evals), "--output-root", str(evals), "--tags", *tags,
                                     "--out-tag", f"{tags[0]}-pool"])
     none = str(tmp_path / "none.json")
-    # every script's default "all" is the 245 : 255 reweighting (decision rule 1), so "all" agrees too
+    # every script's default "all" is the 245 : 255 reweighting, so "all" agrees too
     rep = script("passk_report").main(["--evals", str(evals), "--base", "b-pool", "--models", "m-pool",
                                        "--bootstrap", "50", "--floor", none, "--template-prior", none])
     return tmp_path, evals, rep

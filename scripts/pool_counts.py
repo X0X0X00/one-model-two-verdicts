@@ -24,13 +24,13 @@ when they differ) and sampling.seed becomes the list of seeds.
 --indices-file (a JSON list of eval indices, as sample_eval.py --indices-file reads it) keeps only those problems,
 e.g. to compare a pooled full-set tag with a tag sampled on a subset; every index must be in every source.
 
-Before pooling it tests whether the seeds are iid binomial draws of each problem (passk.binomial_dispersion, the
-test of tmp/paper_wf/stat/seedvar.py): per problem Pearson's homogeneity statistic over the seeds, summed per stratum
-and score. A ratio near 1 (p not small) means the seeds behave like one larger sample; a ratio well above 1 means
-they differ beyond binomial noise (a changed setting, a different checkpoint) and the pooled tag would understate the
-spread. The test is printed and stored under "pooled_from.dispersion"; it does not stop the pooling, but every score
-and stratum with p < 0.05 is named in a WARNING line (stdout and stderr): the pooled n is then not one sample of one
-sampler, and the eval-seed spread should be reported beside the binomial one (base lenient and direct-400 on 11/21).
+Before pooling it tests whether the seeds are iid binomial draws of each problem (passk.binomial_dispersion): per
+problem Pearson's homogeneity statistic over the seeds, summed per stratum and score. A ratio near 1 (p not small)
+means the seeds behave like one larger sample; a ratio well above 1 means they differ beyond binomial noise (a changed
+setting, a different checkpoint) and the pooled tag would understate the spread. The test is printed and stored under
+"pooled_from.dispersion"; it does not stop the pooling, but every score and stratum with p < 0.05 is named in a
+WARNING line (stdout and stderr): the pooled n is then not one sample of one sampler, and the eval-seed spread should
+be reported beside the binomial one (as for base lenient and direct-400).
 """
 import argparse
 import gzip

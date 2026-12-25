@@ -5,9 +5,9 @@ python scripts/plot_passk.py $GRPO_PASSK_DATA/analysis/main.json [--out-dir DIR]
 
 - passk_curves.png: pass@k against k (log2 axis) per stratum, the base in black, the guessing floor dashed and,
   with a template prior, its sampler dash-dotted and the greedy template list dotted;
-- d_k.png: d_k = model - ref with its simultaneous 95% band, one row per model. A report with claim_k_max (passk_report
-  since 11/21) is drawn up to k = n/2 only and titled with what the band certifies there (decision rule 3: ahead /
-  behind ranges, certified crossover); the point crossover k* is shown only for older reports;
+- d_k.png: d_k = model - ref with its simultaneous 95% band, one row per model. A report with claim_k_max (current
+  passk_report output) is drawn up to k = n/2 only and titled with what the band certifies there (ahead / behind
+  ranges, certified crossover); the point crossover k* is shown only for older reports;
 - steps.png: pass@1, pass@K and the above-luck fraction against training step for tags named <prefix>-<step>, with the
   base at step 0. K is the largest n that every point of a run shares (intermediate checkpoints get n = 64), and
   pass@n of the points sampled with the largest n is drawn dotted with open markers;
@@ -77,7 +77,7 @@ def _ranges(runs):
 
 
 def band_title(s):
-    """What the band certifies at k <= n/2 (new reports), or the point crossover label (reports before 11/21)."""
+    """What the band certifies at k <= n/2 (new reports), or the point crossover label (older reports)."""
     c = s.get("certified")
     if c is None:
         cross = SHORT.get(s["crossover"], f"k* = {s['crossover']}")
@@ -129,7 +129,7 @@ def plot_band(plt, report, tags, out):
                              squeeze=False, layout="constrained")
     for row, tag in zip(axes, rows):
         vs = report["models"][tag]["vs_ref"]
-        top = vs.get("claim_k_max") or vs["n"]  # decision rule 3: no claim beyond n/2
+        top = vs.get("claim_k_max") or vs["n"]  # no claim beyond n/2
         k = np.arange(1, top + 1)
         for ax, name in zip(row, strata):
             s = vs["strata"][name]

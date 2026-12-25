@@ -319,8 +319,8 @@ def test_plot_script(evals, tmp_path, monkeypatch):
 
 
 def test_plot_band_stops_at_the_claim_limit(evals, tmp_path):
-    """Decision rule 3 in the figures: a new report's d_k panel is drawn to k = n/2 and titled with what the band
-    certifies there, never with the point crossover k* (review 11/21, plan issue 5)."""
+    """In the figures, a new report's d_k panel is drawn to k = n/2 and titled with what the band certifies there,
+    never with the point crossover k*."""
     report(evals, "--base", "base", "--models", "main-400")
     rep = json.loads((tmp_path / "report.json").read_text())
     plot = script("plot_passk")

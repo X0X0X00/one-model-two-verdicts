@@ -105,7 +105,7 @@ def test_paired_ci_matches_the_file(files, monkeypatch):
         for s, row in r["pairs"][f"{tag}_vs_base"]["strata"].items():
             d = row["nll_diff"]
             file = reports[tag]["paired"]
-            if s == "all":  # decision rule 1: the strata's 245 : 255 mix; the file's plain mean under "problems"
+            if s == "all":  # the strata's 245 : 255 mix; the file's plain mean under "problems"
                 assert d["value"] == pytest.approx(0.49 * file["3_numbers"]["nll_diff"]
                                                    + 0.51 * file["4_numbers"]["nll_diff"])
                 assert plain["pairs"][f"{tag}_vs_base"]["strata"]["all"]["nll_diff"]["value"] == pytest.approx(

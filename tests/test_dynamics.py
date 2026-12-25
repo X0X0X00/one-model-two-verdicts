@@ -164,8 +164,8 @@ def test_attempts_answers_and_refs(data):
 
 
 def test_all_is_reweighted_and_answers_ignore_whitespace(data):
-    """Decision rule 1: "all" gives the 3- and 4-number problems 245 : 255 (review 11/21, stats issue 4); and a final
-    answer is the same answer however it is spaced (attempts.final_answer_strings, rule 6's definition)."""
+    """The "all" stratum gives the 3- and 4-number problems 245 : 255; and a final answer is the same answer however it
+    is spaced (attempts.final_answer_strings, the shared definition of distinct final answers)."""
     tmp_path, c = data
     att = tmp_path / "attempts"
     att.mkdir()

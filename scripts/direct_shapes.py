@@ -5,26 +5,24 @@ python scripts/template_null.py --tags direct-base direct-400 --out-dir OUT/temp
 python scripts/direct_shapes.py --null-dir OUT/template_null --ref direct-base --tags direct-50 direct-400 \\
     --groups direct-400-x2=direct-400,direct-seed1-400 --out OUT/direct_shapes.json
 
-Each tag (and each group of tags, e.g. one checkpoint sampled with several seeds, pooled) is described per number
-count and for all problems ("all" gives the number counts the shares of --all-weights, default 245 : 255, decision
-rule 1: every mean, share and lift, and the median as a weighted median; counts stay counts; 4_numbers, the primary
-stratum, is printed first):
+Each tag (and each group of tags, e.g. one checkpoint sampled with several seeds, pooled) is described per number count
+and for all problems ("all" gives the number counts the shares of --all-weights, default 245 : 255, in every mean, share
+and lift, and the median as a weighted median; counts stay counts; 4_numbers, the primary stratum, is printed first):
 - the pooled lift of its valid final answers over two target-blind nulls: sum c / sum(r * valid), the correct answers
   over those expected if every valid answer hit at the null's rate r. "prior" is the larger of the guessing floor and
   template_prior.py's rate, "own" the larger of that and template_null.py's leave-one-out rate from the model's own
   answer shapes on the other problems (the file in --null-dir). These are passk_report.py's pooled_lift. A group sums
   c and r * valid over its tags, each tag against its own template_null file. A lift of 1 is what a sampler blind to
   the target gets; 95% CIs come from a problem bootstrap stratified by number count.
-- the answers themselves. A valid final answer (div_by_zero, wrong_value or correct) is identified by its canonical
-  form (grpo_passk/attempts.canonical: reordering and regrouping + - chains and * / chains gives the same answer).
-  Per problem: the modal answer (ties go to the one sampled first), its share of all samples and of the valid ones,
-  whether it is correct, the number of distinct valid answers in canonical form (distinct_valid: mean and median over
-  the problems with a valid answer) and their effective number exp(entropy). Also the distinct final-answer strings
+- the answers themselves. A valid final answer (div_by_zero, wrong_value or correct) is identified by its canonical form
+  (grpo_passk/attempts.canonical: reordering and regrouping + - chains and * / chains gives the same answer). Per
+  problem: the modal answer (ties go to the one sampled first), its share of all samples and of the valid ones, whether
+  it is correct, the number of distinct valid answers in canonical form (distinct_valid: mean and median over the
+  problems with a valid answer) and their effective number exp(entropy). Also the distinct final-answer strings
   (answer_strings: attempts.final_answer_strings, the final answer of every sample, valid or not, whitespace removed;
   mean and median over all problems, a problem without an answer counting 0): this is the "distinct final answers per
-  problem" of decision rule 6 and of dynamics.py --answers. The two differ: a verify-then-answer reason model that
-  writes one correct answer has 1 distinct valid answer while its malformed and wrong final strings still vary. Per
-  tag also the
+  problem" that dynamics.py --answers counts too. The two differ: a verify-then-answer reason model that writes one
+  correct answer has 1 distinct valid answer while its malformed and wrong final strings still vary. Per tag also the
   effective number of shapes from the template_null summary (exp(entropy) of the rank templates of all valid answers,
   each problem weighted equally; for a group, the mean over its tags), the validity and the truncation rate.
 - with --ref (a tag or group): the paired difference of each lift from the reference's on the same resamples; how
@@ -363,8 +361,8 @@ def _ci(x, fmt="{:.2f}"):
 
 def show(report):
     print(f"score {report['score']}; pooled lift = correct / expected under the null (1 = target-blind); "
-          f"modal share of all samples; answers = distinct final-answer strings per problem, median over all problems "
-          f"(decision rule 6); valid = distinct valid answers in canonical form, median over the problems with one; "
+          f"modal share of all samples; answers = distinct final-answer strings per problem, median over all problems; "
+          f"valid = distinct valid answers in canonical form, median over the problems with one; "
           f"effective numbers exp(entropy); 'all' weighs {report.get('all_weights', 'problems')}")
     for name, size in report["strata"].items():
         print(f"\n{name} ({size} problems)")

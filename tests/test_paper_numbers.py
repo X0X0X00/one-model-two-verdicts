@@ -185,7 +185,7 @@ def test_check_finds_hand_typed_numbers_only(tmp_path):
 
 
 def test_shipped_paper_text_has_no_hand_typed_numbers():
-    """The skeleton itself passes the check (the writer keeps it that way)."""
+    """The text of docs/paper passes the check."""
     hits = pn.check_files(pn.paper_text_files(paper.PAPER_DIR))
     assert hits == []
 
@@ -215,7 +215,7 @@ def test_a_decision_read_from_a_partial_run_is_only_provisional(tmp_path):
 
 
 def a11_report(pair=True):
-    """The part of annotation_score.py's report.json the A11 numbers read."""
+    """The part of annotation_score.py's report.json the annotation numbers read."""
     def prf(n, ext, ann, both):
         return {"traces": n, "extractor": ext, "annotator": ann, "both": both, "precision": both / ext,
                 "recall": both / ann, "f1": 2 * both / (ext + ann)}
@@ -236,7 +236,8 @@ def a11_report(pair=True):
 
 
 def test_a11_annotation_numbers(tmp_path):
-    """The A11 report sits next to analysis/paper; kappa between the annotators waits for both annotators' sheets."""
+    """The annotation report sits next to analysis/paper; kappa between the annotators waits for both annotators'
+    sheets."""
     (tmp_path / "paper").mkdir()          # the report path goes through analysis/paper/..
     write(tmp_path, "annotation/a11_main120/report.json", a11_report(pair=False))
     recs, _ = records(paper.Inputs(tmp_path / "paper", "paper", default_evals=False))

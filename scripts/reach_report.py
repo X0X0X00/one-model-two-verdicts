@@ -1,7 +1,6 @@
 #!/usr/bin/env python
 """What was within the base's reach: problems solved only by the model or only by the base at matched n, per-problem
-exact tests, zero-count bounds, and the E7 / X4 resample sets (it replaces the hand-made
-analysis/e7_gained_20261119.json).
+exact tests, zero-count bounds, and the resample sets of gained and lost problems (SETS).
 
 python scripts/reach_report.py --pair t0.6 base+base-s1+base-s2+base-s3 \
     main-400+main-seed1-400+main-seed2-400+main-seed3-400 --reach-base base+base-s1 --out reach.json
@@ -21,9 +20,9 @@ stratum (all, 3 and 4 numbers):
 - zero counts: a side with 0 of n has a rate below 3 / n (rule of three; the exact one-sided 95% bound
   1 - 0.05 ** (1 / n) is given too); for each model-only problem the exact one-sided 95% lower bound of the rate ratio
   model / base, conditional on the total count (inference.rate_ratio_lower); likewise base / model for base-only;
-- the C6 rule: 'not new reach' may be written only if model-only <= certified losses, where a certified loss is a
-  base-only problem whose base-higher test survives Benjamini-Hochberg (checked at every pair; the paper needs it at
-  both temperatures).
+- the not-new-reach rule: 'not new reach' may be written only if model-only <= certified losses, where a certified
+  loss is a base-only problem whose base-higher test survives Benjamini-Hochberg (checked at every pair; the paper
+  needs it at both temperatures).
 --union LABEL PAIR_A PAIR_B reports the model of PAIR_A against the union of both pairs' bases (solved in either base
 sample): reach at T 0.6, T 1.0 or both. Set counts only; the base side has more samples, so it is never matched.
 
@@ -32,10 +31,11 @@ n = 256 tags it was made from (the rule is recorded in SETS below) and the repor
 the file; then the n = 2048 resamples of the base and of each model on that set are compared as above, on the whole
 set and on each model's own part of it (the problems that model gained, or lost, at n = 256), with pass@k on the set.
 --reach-base SPEC adds a second base sample for the gained sets (E7): within reach = solved by the resampled base
-or by SPEC. Each count is labeled by its sample's temperature and n, because C6 defines reach at T 0.6, at T 1.0 or
-their union: with the resampled base at T 0.6 (n 2048), SPEC should be the base at T 1.0 pooled to n 2048
-(base-t1+base-t1-s1+...); then the three counts are exactly C6's. When both samples have the same temperature the
-union is a larger sample at one temperature, not C6's union, and the report says so (c6_union False).
+or by SPEC. Each count is labeled by its sample's temperature and n, because reach is defined at T 0.6, at T 1.0
+or their union: with the resampled base at T 0.6 (n 2048), SPEC should be the base at T 1.0 pooled to n 2048
+(base-t1+base-t1-s1+...); then the three counts are reach at T 0.6, at T 1.0 and in their union. When both samples
+have the same temperature the union is a larger sample at one temperature, not the union of the two temperatures, and
+the report says so (c6_union False).
 """
 import argparse
 import json
@@ -49,20 +49,20 @@ from grpo_passk import evalset, inference, passk
 SETS = {
     "E7": {"file": "gained.json", "rule": "gained", "score": "strict", "ref": "base",
            "models": ["main-50", "main-100", "main-200", "main-400"],
-           "built_by": "scripts/passk_report.py --base base --models main-50 main-100 main-200 main-400 --gained-out "
-                       "(11/19): problems with base c = 0 of 256 and c > 0 of 256 in at least one of the models",
+           "built_by": "scripts/passk_report.py --base base --models main-50 main-100 main-200 main-400 --gained-out: "
+                       "problems with base c = 0 of 256 and c > 0 of 256 in at least one of the models",
            "base": "base-gained", "resampled": {"main-gained-400": "main-400"}},
     "X4-reason": {"file": "lost_reason_20261120.json", "rule": "lost", "score": "strict", "ref": "base",
                   "models": ["main-400", "main-s1-400", "g16-s1-400"],
-                  "built_by": "by hand (11/20, no script; rule rebuilt here): problems with base c > 0 of 256 and "
-                              "c = 0 of 256 in at least one of the models",
+                  "built_by": "selected without a script (the rule is rebuilt here): problems with base c > 0 of 256 "
+                              "and c = 0 of 256 in at least one of the models",
                   "base": "base-lost",
                   "resampled": {"main-lost-400": "main-400", "main-s1-lost-400": "main-s1-400",
                                 "g16-s1-lost-400": "g16-s1-400"}},
     "X4-direct": {"file": "lost_direct_20261120.json", "rule": "lost", "score": "strict", "ref": "direct-base",
                   "models": ["direct-400"],
-                  "built_by": "by hand (11/20, no script; rule rebuilt here): problems with direct-base c > 0 of 256 "
-                              "and direct-400 c = 0 of 256",
+                  "built_by": "selected without a script (the rule is rebuilt here): problems with direct-base c > 0 "
+                              "of 256 and direct-400 c = 0 of 256",
                   "base": "direct-base-lost", "resampled": {"direct-lost-400": "direct-400"}},
 }
 SHOW_KS = (1, 16, 256)
@@ -282,8 +282,9 @@ def show(report, stratum):
               f", model 0 of {p['n_model']} on {z['model_zero']} (rate < {z['model_rate_below']:.2g}); rate-ratio "
               f"lower bound > 1: {rr['model_only']['above_1']} of {rr['model_only']['problems']} model-only, "
               f"{rr['base_only']['above_1']} of {rr['base_only']['problems']} base-only")
-        print(f"  C6: model-only {r['c6']['model_only']} vs certified losses {r['c6']['certified_losses']} -> "
-              f"'not new reach' {'allowed' if r['c6']['not_new_reach_allowed'] else 'not allowed'}")
+        print(f"  not-new-reach rule: model-only {r['c6']['model_only']} vs certified losses "
+              f"{r['c6']['certified_losses']} -> 'not new reach' "
+              f"{'allowed' if r['c6']['not_new_reach_allowed'] else 'not allowed'}")
         exp = nf["expected_one_half_only"]
         print("  noise floor at n/2: expected one-half-only " + ", ".join(
             f"{t} {v.get(stratum, v.get('all')):.1f}" for t, v in exp.items() if v.get(stratum) is not None))
@@ -319,14 +320,14 @@ def show(report, stratum):
 
 
 def _reach(r, tag):
-    """The reach counts of C6, each labeled with its sample's temperature and n."""
+    """The reach counts, each labeled with its sample's temperature and n."""
     a, x = r["resampled_base_setting"], r["extra_base_setting"]
-    text = (f"reach (C6): {tag} at T {a['temperature']} (n {a['n']}) {r['resampled_base']}, {r['extra_base']} at "
+    text = (f"reach: {tag} at T {a['temperature']} (n {a['n']}) {r['resampled_base']}, {r['extra_base']} at "
             f"T {x['temperature']} (n {x['n']}) {r['extra_base_solved']}, ")
     if r["c6_union"]:
         return text + f"union of the two temperatures {r['union']}"
-    return text + (f"either {r['union']} (both at T {a['temperature']}: a larger sample at one temperature, not C6's "
-                   f"union; give the T 1.0 base as --reach-base)")
+    return text + (f"either {r['union']} (both at T {a['temperature']}: a larger sample at one temperature, not the "
+                   f"union of T 0.6 and T 1.0; give the T 1.0 base as --reach-base)")
 
 
 def main(argv=None):

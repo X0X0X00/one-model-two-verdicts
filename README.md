@@ -4,8 +4,10 @@ When a model trained with Group Relative Policy Optimization (GRPO) solves more 
 
 | Version | Question | Materials |
 |---|---|---|
-| [Revised manuscript (v4)](docs/paper_v4/) | How much of the gain on Qwen3-1.7B appears within the first response? | [Anonymous ICML source](docs/paper_v4/icml.tex) · [Signed preprint source](docs/paper_v4/arxiv.tex) · [Tables](docs/paper_v4/tables/) · [Figures](docs/paper_v4/figures/) |
+| [Revised manuscript](docs/paper_v4/) | How much of the gain on Qwen3-1.7B appears within the first response? | [Anonymous version, ICML 2027 format](docs/paper_v4/icml.tex) · [Signed version](docs/paper_v4/arxiv.tex) · [Tables](docs/paper_v4/tables/) · [Figures](docs/paper_v4/figures/) |
 | [Original preprint](https://arxiv.org/abs/2612.19439) | How do output format and budget affect pass@k on Qwen3-0.6B relative to exact chance baselines? | [Manuscript](docs/paper/) · [Code](grpo_passk/) · [Evaluation data](release/) · [Reproduction instructions](#reproduce-original-paper) |
+
+The original paper is public on arXiv. The revised manuscript is released only in this repository; it has not been posted to arXiv and has not been peer reviewed. The anonymous build uses the ICML 2027 style file unchanged, so its footer carries the template's standard submission notice; this does not mean the manuscript is under review.
 
 ## Most of the GRPO Gain on Countdown Appears Before the First Retry
 
@@ -29,7 +31,7 @@ Restart and History share the first response for each checkpoint, problem and re
 
 Gaps use unrounded rates. The first-response interval is pointwise. The final intervals are simultaneous 95% intervals for the two procedure gaps and their difference. History lowered strict success for both groups. The estimated change in the gap was +5.2 points [−1.3, 12.0].
 
-**Inside the first response.** The largest difference occurred when the first candidate missed, a later candidate reached the target before submission and the response ended in strict success. This sequence occurred in 14.5% of all base trajectories and 38.0% of trained trajectories, a gap of +23.6 points [16.9, 30.2]. The gap in first-candidate accuracy alone was +2.73 points [−1.30, 6.77]. An exploratory check on 372 other problems in the response archive showed a similar pattern.
+**Inside the first response.** In an exploratory breakdown of Restart successes, the largest difference occurred when the first candidate missed, a later candidate reached the target before submission and the response ended in strict success. This sequence occurred in 14.5% of all base trajectories and 38.0% of trained trajectories, a gap of +23.6 points [16.9, 30.2]. The gap in first-candidate accuracy alone was +2.73 points [−1.30, 6.77]. An exploratory check on 372 other problems in the response archive showed a similar pattern.
 
 **Fixed inputs and prompting.** Three probes give each checkpoint identical inputs. A separate single-call experiment checks how sensitive the comparison is to the prompting protocol.
 
@@ -42,7 +44,7 @@ Gaps use unrounded rates. The first-response interval is pointwise. The final in
 
 ## Original pass@k study
 
-The [original paper](https://arxiv.org/abs/2612.19439) compares Qwen3-0.6B before and after GRPO training with either answer-only or reasoning prompts. Each comparison uses matched decoding and simultaneous pass@k bands with 2,048 samples per problem. Exact target-blind guessing curves provide a reference for coverage at large k.
+The [original paper](https://arxiv.org/abs/2612.19439) compares Qwen3-0.6B before and after GRPO training with either answer-only or reasoning prompts. Base and trained models are decoded identically. The main comparisons pool eight evaluation seeds into 2,048 samples per problem and report simultaneous pass@k bands. Exact target-blind guessing curves provide a reference for coverage at large k.
 
 ## Layout
 
@@ -71,6 +73,7 @@ one-model-two-verdicts/
 │   │   compute_matched.py, target_swap.py, nll_report.py, base_logprob.py   # budget, format and robustness analyses
 │   ├── annotation_sample.py, annotation_score.py   # validation of the candidate extractor
 │   ├── paper_numbers.py, paper_tables.py, paper_figs.py, paper_trace.py, trace_pair_facts.py   # the paper's numbers, tables, figures
+│   ├── plot_passk.py               # PNG figures from one passk_report.py report
 │   ├── export_release_data.py      # writes release/
 │   ├── push_hf.py                  # uploads runs and evals to a Hugging Face repo
 │   └── smoke_test.py               # CPU check of the whole pipeline on a tiny random model
@@ -107,7 +110,7 @@ cd one-model-two-verdicts
 scripts/bootstrap.sh                 # .venv from the lock file (PYTHON=/path/to/python3.12 to choose the interpreter)
 source .venv/bin/activate
 export PYTHONPATH=$PWD               # makes grpo_passk importable
-export GRPO_PASSK_DATA=/path/to/data # models, runs, evals and analysis outputs (default: data/ in this repository)
+export GRPO_PASSK_DATA=/path/to/data # models, runs, evals and analysis outputs; set it before running the Python scripts
 python scripts/fetch_assets.py       # pinned models and datasets into $GRPO_PASSK_DATA
 pytest                               # unit tests
 python scripts/smoke_test.py         # CPU: the whole pipeline on a tiny random model
@@ -118,13 +121,13 @@ python scripts/smoke_test.py         # CPU: the whole pipeline on a tiny random 
 **Original release.** The [data guide](release/README.md) documents the columns and gives reference values for pass@k.
 
 - [Fixed evaluation split](splits/countdown_eval.jsonl) contains 245 three-number and 500 four-number problems.
-- [Target-swap split](splits/countdown_eval_swap.jsonl) changes the target while keeping the same numbers for 716 problems.
+- [Target-swap split](splits/countdown_eval_swap.jsonl) changes the target while keeping the same numbers for 716 problems (sha256 `f127a9295c8f0a9c49a42593845d75144961cb6aacbad9a7ec6b88ab6c84fdfa`).
 - [Fresh split](splits/countdown_fresh.jsonl) contains 745 problems generated after training for a [preregistered check](docs/fresh_split_prereg.md).
 - [Per-problem counts](release/counts/) include strict and lenient successes, failure types, truncation and output lengths. The release also provides [chance rates](release/nulls/) and [paired traces](release/qualitative/trace_pairs.md).
 
-**Revised manuscript.** The study uses a panel of 454 four-number problems. For each problem, the second target comes from the target-swap split. The third is chosen so that the numbers of valid expressions reaching the three targets differ by at most a factor of two. The main comparison uses 128 problems from that panel. [Appendix A](docs/paper_v4/body/appendix.tex) describes the selection procedure.
+**Revised manuscript.** The study draws on the 500 four-number problems of the fixed evaluation split above. Its new experiments use a panel of 454 of them; its response archive covers all 500, and the archive analyses that must stay disjoint from the main comparison use the other 372. For each problem, the second target comes from the target-swap split. The third is chosen so that the numbers of valid expressions reaching the three targets differ by at most a factor of two. The main comparison uses 128 problems from that panel. [Appendix A](docs/paper_v4/body/appendix.tex) describes the selection procedure.
 
-The [v4 directory](docs/paper_v4/) contains the manuscript and precomputed numbers, tables and figures. The new evaluation code and response archives are outside this release.
+The [revised manuscript directory](docs/paper_v4/) contains the manuscript and precomputed numbers, tables and figures. The new evaluation code and response archives are outside this release.
 
 ## Reproduce (original paper)
 
@@ -151,20 +154,20 @@ python scripts/analyze_attempts.py --tags base main-50 main-100 main-200 main-40
 | Topic | How |
 |---|---|
 | Training seeds | `--run-name main-s1 --seed 1`. Only the data order changes. |
-| n = 2048 per problem | Pool eight n-256 eval seeds of one model with `pool_counts.py`. It refuses tags that differ in anything but the seed. Claims stop at k = n/2. |
+| n = 2048 per problem | Pool eight n-256 eval seeds of one model with `pool_counts.py`. It refuses tags that differ in model, checkpoint, prompt, problem set or any sampling setting other than the seed (n may differ). Claims stop at k = n/2. |
 | Ablations | `--beta 0.04` (KL), `--num-generations 16`, `--loss-type dapo` or `dr_grpo`, longer training, and Qwen3-1.7B. See `python scripts/train_grpo.py --help`. |
 | Script inputs and outputs | Documented in each script's docstring and `--help`. |
 
 ## Building the manuscripts
 
-For the [original paper](docs/paper/main.tex), run `latexmk -pdf main.tex` in `docs/paper/`. The scripts `scripts/paper_numbers.py`, `scripts/paper_tables.py` and `scripts/paper_figs.py` generate the files in `docs/paper/generated/` and `docs/paper/figures/`. With the environment above, run `python scripts/paper_numbers.py --check` from the repository root to check the original text for hard-coded results.
+For the [original paper](docs/paper/main.tex), run `latexmk -pdf main.tex` in `docs/paper/`. The scripts `scripts/paper_numbers.py`, `scripts/paper_tables.py`, `scripts/paper_figs.py` and `scripts/paper_trace.py` generate the files in `docs/paper/generated/` and `docs/paper/figures/`. With the environment above, run `python scripts/paper_numbers.py --check` from the repository root to check the original text for hard-coded results.
 
 The [revised manuscript](docs/paper_v4/) has two entry files that share the body, tables, figures and bibliography. The repository includes both compiled bibliographies.
 
 ```bash
 cd docs/paper_v4
-latexmk -pdf icml.tex     # Anonymous manuscript in ICML 2027 format
-latexmk -pdf arxiv.tex    # Signed preprint manuscript
+latexmk -pdf icml.tex     # anonymous version, ICML 2027 format
+latexmk -pdf arxiv.tex    # signed version
 ```
 
 ## Citing the original paper

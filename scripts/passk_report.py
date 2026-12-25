@@ -9,7 +9,7 @@ python scripts/passk_report.py --base base-n2048 --models main-400-n2048 --max-k
 Every number is given per number count (3_numbers, 4_numbers) and for all problems. The eval set doubled the
 4-number stratum (500 problems where the proportional draw gives 255), so every mean, fraction, curve and CI over
 "all" gives each number count its --all-weights share (default 3:245,4:255, the proportional draw; "problems" weighs
-every problem the same, as reports before 11/21 did); counts (problems, gained, lost, above luck) stay plain counts.
+every problem the same, the unweighted mean); counts (problems, gained, lost, above luck) stay plain counts.
 Per model:
 - pass@k at every k up to n (printed at 1, 2, 4, ...) with a 95% percentile CI over problems (bootstrap_ci), the
   headline columns pass@1 and pass@(n/2) with their CIs (claims stop at k = n/2), the outcome mix, Cover@tau
@@ -47,9 +47,10 @@ sampler and the greedy template list (k distinct target-blind guesses). Against 
 above-luck fraction gets a paired 95% CI. --valid-k K (default 128) repeats the analysis on valid samples only, on
 the problems where every tag has at least K: pass@K over valid samples, and above-luck coverage at exactly K valid
 samples (hypergeometric thinning), so a model that is valid more often gets no more power from it. --gained-out
-writes the eval indices that some --models tag solves and --ref never does, for resampling both at a larger n (E7);
---lost-out the mirror, the indices --ref solves and some --models tag never does (X4). Both are plain JSON lists for
-sample_eval.py --indices-file; the report JSON records which tags and reference made them.
+writes the eval indices that some --models tag solves and --ref never does, for resampling both at a larger n
+(reach_report.py --sets compares the resamples); --lost-out the mirror, the indices --ref solves and some --models
+tag never does. Both are plain JSON lists for sample_eval.py --indices-file; the report JSON records which tags and
+reference made them.
 """
 import argparse
 import json
@@ -69,8 +70,8 @@ VALID = (DIV_BY_ZERO, WRONG_VALUE, CORRECT)  # a well-formed expression over exa
 FIELDS = {"strict": ("c", "outcomes"), "lenient": ("c_lenient", "outcomes_lenient")}
 NULLS = ("floor", "prior", "own")  # each null's rate is the largest of itself and the ones before it
 CURVE_NULLS = ("floor", "prior_sampler", "greedy_list")  # the target-blind pass@k curves (model - null)
-SHARES = passk.ALL_SHARES  # "all" weights: the proportional draw of the eval split (README; decision rule 1)
-MAX_K = 256  # the null curves' default reach (the fixed value of reports before 11/21)
+SHARES = passk.ALL_SHARES  # "all" weights: the proportional draw of the eval split (README)
+MAX_K = 256  # the null curves' default reach (the fixed value of the earlier version)
 
 
 def load(evals, tag, score="strict"):
@@ -554,7 +555,7 @@ def _all_weights(report):
     w = report.get("all_weights")
     if isinstance(w, dict):
         return '"all" gives ' + " and ".join(f"{name} {share:.3f}" for name, share in w.items()) + " (--all-weights)"
-    return '"all" weighs every problem the same' + (" (--all-weights problems)" if w else " (report before 11/21)")
+    return '"all" weighs every problem the same' + (" (--all-weights problems)" if w else " (older report format)")
 
 
 def _cert(c):
@@ -683,15 +684,16 @@ def main(argv=None):
                     help="directory of template_null.py files (own-template null per tag)")
     ap.add_argument("--valid-k", type=int, default=128,
                     help="valid-only analysis at this many valid samples per problem (0: off)")
-    ap.add_argument("--gained-out", type=Path, help="write the eval indices gained by any --models tag (for E7)")
+    ap.add_argument("--gained-out", type=Path,
+                    help="write the eval indices gained by any --models tag (to resample at a larger n)")
     ap.add_argument("--lost-out", type=Path,
-                    help="write the eval indices that --ref solves and some --models tag never does (for X4)")
+                    help="write the eval indices that --ref solves and some --models tag never does")
     ap.add_argument("--max-k", type=int, default=MAX_K,
                     help="the floor, prior sampler and greedy list go to this k (the greedy list only as far as its "
                          "file; model - null differences stop at min(n, this))")
     ap.add_argument("--all-weights", type=parse_shares, default=SHARES,
                     help="number count:share of every 'all' number (default 3:245,4:255, the proportional draw); "
-                         "'problems' weighs every problem the same, as reports before 11/21 did")
+                         "'problems' weighs every problem the same (the unweighted mean)")
     ap.add_argument("--bootstrap", type=int, default=2000)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", type=Path)

@@ -217,7 +217,7 @@ def run_decompose(root, *args):
 
 def test_decompose_parts_and_known_answers(tags, tmp_path):
     out = tmp_path / "r.json"
-    # the known answers hold for any weighting; "all" over the 60 problems keeps the tolerances of the 11/21 test
+    # the known answers hold for any weighting; "all" over the 60 problems keeps the tolerances of the earlier test
     rep = run_decompose(tags, "--base", "base", "--models", "twin", "deep", "sharp", "fmt", "--out", str(out),
                         "--all-weights", "problems")
     assert json.loads(out.read_text()) == rep
@@ -255,7 +255,7 @@ def test_decision_rule_and_seed_mean(tags):
     sd = st["seed_mean"]
     d = sd["decision_rule_9"]
     # two seeds: the problem bootstrap is inside the margin, the t-interval on 1 df is not, so the verdict holds for
-    # these runs only (review 11/21: rule 4 reads seed means with the t-interval)
+    # these runs only (seed means are read with the t-interval)
     assert d["about_as_good_problems_only"] and not d["about_as_good"]
     assert d["verdict"].startswith("about as good as the base in these 2 runs") and "not resolved" in d["verdict"]
     s, one, two = (x["lenient"]["by_extrapolation"]["model"]["terms"]["persistence"]
@@ -356,7 +356,7 @@ def test_diversity_known_answers(tmp_path, monkeypatch):
     assert s["union"]["value"] == 1 and s["first_modal_share"]["value"] == 1 and s["first_entropy"]["value"] == 0
     assert s["final_answers_distinct"]["value"] == 1 and s["final_modal_share"]["value"] == 1
     words = [len(comps[0].split()) for _, comps in same]
-    words = 0.49 * np.mean(words[:3]) + 0.51 * np.mean(words[3:])  # "all" = 245 : 255 of the strata (rule 1)
+    words = 0.49 * np.mean(words[:3]) + 0.51 * np.mean(words[3:])  # "all" = 245 : 255 of the strata
     assert s["prefix_words"]["value"] == pytest.approx(words) == s["words_per_sample"]["value"]  # identical samples
     assert s["candidates_per_sample"]["value"] == 1 and s["new_per_candidate"]["value"] == 1 / n
     assert w["union"]["value"] == 4 and w["first_modal_share"]["value"] == 0.25
@@ -400,7 +400,7 @@ def test_rule9_needs_the_t_interval_inside_too(tags, tmp_path):
 
 
 def test_all_is_reweighted_search(tags):
-    """Decision rule 1: in "all" the 3- and 4-number problems get 245 : 255; linear means are the shares' mix of the
+    """In "all" the 3- and 4-number problems get 245 : 255; linear means are the shares' mix of the
     strata and the split is the one of the reweighted means."""
     rep = run_decompose(tags, "--base", "base", "--models", "deep")
     st = rep["strata"]
@@ -422,8 +422,8 @@ def test_all_is_reweighted_search(tags):
 
 
 def test_seeds_must_share_one_recipe_search(tags, tmp_path):
-    """search_decompose.py --seeds are replicates too (review 11/21, stats issue 3): runs of another G are refused
-    unless --allow-mixed-recipes; tags without a counts.json are not checked."""
+    """search_decompose.py --seeds are replicates too: runs of another G are refused unless --allow-mixed-recipes;
+    tags without a counts.json are not checked."""
     runs, ev = tmp_path / "runs", tmp_path / "evals"
     for tag, run, g in (("deep", "r-a", 8), ("deep2", "r-b", 16)):
         (runs / run / "checkpoint-400").mkdir(parents=True)

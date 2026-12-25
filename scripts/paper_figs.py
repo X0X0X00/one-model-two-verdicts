@@ -1,17 +1,16 @@
 #!/usr/bin/env python
-"""The paper's figures F1-F7 and the appendix figures FA1-FA3 as vector PDFs (plan A15).
+"""The paper's figures F1-F7 and the appendix figures FA1-FA3 as vector PDFs.
 
 python scripts/paper_figs.py [--input-dir $GRPO_PASSK_DATA/analysis/paper] [--layout auto|paper|fix] [--evals DIR]
     [--score lenient|strict] [--out-dir docs/paper/figures] [--only f1 f3 ...]
 
 Each figure draws whatever inputs exist. A series or panel whose report does not exist yet is not drawn and is
 listed in a red "pending: ..." note inside its panel, so a figure is never silently incomplete; a rerun after new
-reports fills it. Settings (tmp/paper_wf/toolchain.md section 3): 5.5 in wide (the NeurIPS text width), STIX fonts
-to match the Times body, pdf.fonttype 42 (no Type 3 fonts), 8 pt labels and 7 pt ticks; colours from
-scripts/plot_passk.py's palette (it passed the dataviz validator in light mode); its three low-contrast hues are not
-used for lines here. Every figure: base black, reasoning GRPO blue, answer-only GRPO orange, long training purple,
-target-blind nulls grey; T 1.0 dashed. Claims stop at k = n/2 (decision rule 3), so curves are drawn to n/2.
-Lenient score unless --score strict (the thesis quotes lenient first).
+reports fills it. Settings: 5.5 in wide (the NeurIPS text width), STIX fonts to match the Times body,
+pdf.fonttype 42 (no Type 3 fonts), 8 pt labels and 7 pt ticks; colours from scripts/plot_passk.py's palette; its
+three low-contrast hues are not used for lines here. Every figure: base black, reasoning GRPO blue, answer-only
+GRPO orange, long training purple, target-blind nulls grey; T 1.0 dashed. Claims stop at k = n/2, so curves are
+drawn to n/2. Lenient score unless --score strict (the paper quotes lenient first).
 """
 import argparse
 import importlib.util
@@ -248,8 +247,8 @@ def f1(inp, score, out_dir, report):
         shade(q, cert, BLUE, INK)
     draw_nulls(q, inp, rsrc, st, 1024, legend=False)
     q.need("base T 0.6, n 2048", lambda: q.ax.plot(*curve(inp, rsrc, "base-n2048", st), color=INK, lw=1.4, zorder=4))
-    q.need("base T 1.0 (R04)", lambda: q.ax.plot(*curve(inp, t1src, "base-t1-n2048", st), color=INK, lw=1.2,
-                                                 ls="--", label="base, T 1.0", zorder=4))
+    q.need("base T 1.0", lambda: q.ax.plot(*curve(inp, t1src, "base-t1-n2048", st), color=INK, lw=1.2,
+                                           ls="--", label="base, T 1.0", zorder=4))
     seed_family(q, inp, rsrc, ["main-400-n2048", "main-s1-400-n2048"], f"seeds_reason_t06_{score}.json", st, BLUE,
                 "-", "GRPO step 400")
     if inp.exists(t1src):
@@ -258,7 +257,7 @@ def f1(inp, score, out_dir, report):
         seed_family(q, inp, t1src, [f"long-s{s}-t1-3200-n1024" for s in (2, 3, 4)], None, st, PURPLE, "--",
                     "GRPO step 3200, T 1.0")
     else:
-        q.missing.append(("T 1.0 curves, step 400 and 3200 (R04, R13)", t1src))
+        q.missing.append(("T 1.0 curves, step 400 and 3200", t1src))
     log2_axis(q.ax, 1024)
     q.ax.set_xlabel("$k$")
     q.finish()
@@ -476,9 +475,9 @@ def f4(inp, score, out_dir, report):
                 if k in s["d"]:
                     pts.append((cap, int(k), s["d"][k]["mean"], *s["d"][k]["ci95"], temp))
     p.need("answer-only, cap 64", lambda: seed_diffs(f"seeds_direct_t06_{score}.json", 64, 0.6))
-    p.need("answer-only, cap 64, T 1.0 (R04)", lambda: seed_diffs(f"seeds_direct_t1_{score}.json", 64, 1.0))
+    p.need("answer-only, cap 64, T 1.0", lambda: seed_diffs(f"seeds_direct_t1_{score}.json", 64, 1.0))
     p.need("reasoning, cap 1024", lambda: seed_diffs(f"seeds_reason_t06_{score}.json", 1024, 0.6))
-    p.need("reasoning, cap 1024, T 1.0 (R04)", lambda: seed_diffs(f"seeds_reason_t1_{score}.json", 1024, 1.0))
+    p.need("reasoning, cap 1024, T 1.0", lambda: seed_diffs(f"seeds_reason_t1_{score}.json", 1024, 1.0))
 
     def report_diffs(src, tags, cap, temp):
         data = inp.load(src)[0]
@@ -493,11 +492,11 @@ def f4(inp, score, out_dir, report):
                     got += 1
         if not got:
             raise Missing(f"{src}: none of {tags}")
-    p.need("cap 128 (R06)", lambda: report_diffs(f"passk_cap128_{score}.json", ["len128-400", "len128-s1-400"], 128, 0.6))
-    p.need("cap 128, T 1.0 (R06)", lambda: report_diffs(f"passk_cap128_t1_{score}.json",
-                                                         ["len128-t1-400", "len128-s1-t1-400"], 128, 1.0))
-    p.need("cap 2048 (X7)", lambda: report_diffs(f"passk_cap2048_{score}.json", ["len2k-400", "len2k-s1-400"], 2048,
-                                                 0.6))
+    p.need("cap 128", lambda: report_diffs(f"passk_cap128_{score}.json", ["len128-400", "len128-s1-400"], 128, 0.6))
+    p.need("cap 128, T 1.0", lambda: report_diffs(f"passk_cap128_t1_{score}.json",
+                                                  ["len128-t1-400", "len128-s1-t1-400"], 128, 1.0))
+    p.need("cap 2048", lambda: report_diffs(f"passk_cap2048_{score}.json", ["len2k-400", "len2k-s1-400"], 2048,
+                                            0.6))
 
     def caparms(src, temp):
         data = inp.load(src)[0]
@@ -507,8 +506,8 @@ def f4(inp, score, out_dir, report):
                 for k in ("1", "128"):
                     if k in at:
                         pts.append((int(cap), int(k), at[k]["mean"], *at[k]["ci95"], temp))
-    p.need("caps 256 / 512 (R06)", lambda: caparms("cap_arms_t06.json", 0.6))
-    p.need("caps 256 / 512, T 1.0 (R06)", lambda: caparms("cap_arms_t1.json", 1.0))
+    p.need("caps 256 / 512", lambda: caparms("cap_arms_t06.json", 0.6))
+    p.need("caps 256 / 512, T 1.0", lambda: caparms("cap_arms_t1.json", 1.0))
     rng = np.random.default_rng(0)
     for cap, k, d, lo, hi, temp in pts:
         x = cap * 2 ** (rng.uniform(-0.12, 0.12) + (0.18 if temp == 1.0 else -0.18) * 0.5)
@@ -533,7 +532,7 @@ def f4(inp, score, out_dir, report):
         verdict = pn.rule6(inp)[0]
         p.ax.text(128, 0.02, f"rule 6: {verdict}", transform=p.ax.get_xaxis_transform(), fontsize=6, ha="center")
     except Missing:
-        p.missing.append(("rule-6 verdict (R06)", ""))
+        p.missing.append(("budget-or-format verdict", ""))
     log2_axis(p.ax, 2048, 64)
     p.ax.set_xticks([64, 128, 256, 512, 1024, 2048], ["64", "128", "256", "512", "1024", "2048"])
     p.ax.set_xlim(48, 2900)
@@ -654,7 +653,7 @@ def f5(inp, score, out_dir, report):
         pa.ax.axhspan(*pk["ci95"], color=INK, alpha=0.08, lw=0)
         pa.ax.axhline(pk["mean"], color=INK, ls=ls, lw=0.8, label=lab)
     pa.need("base T 0.6 band", lambda: ref_band("base", "-", "base pass@128, T 0.6"))
-    pa.need("base T 1.0 band (R04)", lambda: ref_band("base-t1", "--", "base pass@128, T 1.0"))
+    pa.need("base T 1.0 band", lambda: ref_band("base-t1", "--", "base pass@128, T 1.0"))
     pa.ax.set_ylim(0, 1)
 
     def sd_series(src, key, runs, sub=None):
@@ -807,7 +806,7 @@ def fa3(inp, score, out_dir, report):
             got += 1
         if not got:
             raise Missing("nll_report.json: no step series")
-    p.need("step series (R14)", nll)
+    p.need("step series", nll)
     p.ax.axhline(0, color=INK, lw=0.6)
     p.ax.set_xlabel("training step")
     p.ax.set_ylabel("$\\Delta$ NLL per token (nats), 4-number")
@@ -843,7 +842,7 @@ RUN_LABEL = {"main-50": "seed 0, 50", "main-200": "seed 0, 200", "main-400": "se
              "main-s1-400": "seed 1, 400", "long-s2-400": "seed 2, 400", "long-s3-400": "seed 3, 400",
              "long-s4-400": "seed 4, 400", "beta0.04-400": "$\\beta$ 0.04, 400", "dapo-400": "dapo, 400"}
 
-# ------------------------------------------------------------------------------------- F6, F7 (added 11/24)
+# ------------------------------------------------------------------------------------------------------- F6, F7
 
 def _counts(inp, tag):
     """counts.json of an eval tag from the first evals root that has it (Missing otherwise)."""

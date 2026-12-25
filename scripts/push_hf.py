@@ -12,8 +12,8 @@ A checkpoint keeps only what evaluation needs (weights, configs, tokenizer, trai
 (optimizer.pt, about two thirds of a checkpoint), scheduler.pt and rng states never leave the disk, so a backup cannot
 resume training. Pass run directories one by one: runs/ as a whole would be filtered as results and lose the weights,
 so it is refused. Each line says how many files the filters skip. --dry-run lists the files and the total size and
-makes no network call. The token comes from HF_TOKEN / HF_TOKEN_PATH (env.sh) and the proxy from HTTPS_PROXY; neither
-is printed.
+makes no network call. The token comes from HF_TOKEN / HF_TOKEN_PATH and the proxy from HTTPS_PROXY; neither is
+printed.
 """
 import argparse
 import os
@@ -40,7 +40,7 @@ def parse_args(argv=None):
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args(argv)
     if not args.data_root:
-        ap.error("set GRPO_PASSK_DATA (source env.sh) or pass --data-root")
+        ap.error("set GRPO_PASSK_DATA or pass --data-root")
     return args
 
 

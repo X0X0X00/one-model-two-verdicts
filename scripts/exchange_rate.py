@@ -22,8 +22,7 @@ in the censored region is None (the rate is then only known to exceed n_base / k
 is reported. Several tags per side are pooled (grpo_passk/pooling.py): seeds of one eval setting add up to one
 sample of n = the sum of their n, so eight n = 256 base seeds reach k = 2048. Rows at k = 1, 2, 4, ... n_model; the
 headline is k = n_model / 2. All problems and per number count ("all" gives the number counts the shares of
---all-weights, default 245 : 255, decision rule 1: curves and token means); --score lenient reads the lenient
-verifier's counts.
+--all-weights, default 245 : 255, in curves and token means); --score lenient reads the lenient verifier's counts.
 """
 import argparse
 import json

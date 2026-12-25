@@ -117,8 +117,8 @@ def test_blind_sampler_has_lift_one_and_reader_more(setup):
 
 
 def test_lift_matches_passk_report(setup):
-    # both scripts give "all" the shares 245 : 255 by default (decision rule 1) and weigh every problem the same under
-    # --all-weights problems; the strata agree either way
+    # both scripts give "all" the shares 245 : 255 by default and weigh every problem the same under --all-weights
+    # problems; the strata agree either way
     tmp_path, _ = setup
     for weights in ([], ["--all-weights", "problems"]):
         r = run(tmp_path, "--tags", "blind", "reader", *weights)
@@ -191,7 +191,7 @@ def test_collapsed_model_modal_answers_and_lost(setup):
     v = r["models"]["constant"]["vs_ref"]["strata"]["all"]
     same = np.array([rows[i]["modal"] == blind[i]["modal"] for i in rows], float)
     three = np.array([rows[i]["n_nums"] == 3 for i in rows])
-    def mix(x):  # "all" = 245 : 255 of the strata (decision rule 1)
+    def mix(x):  # "all" = 245 : 255 of the strata
         return 0.49 * x[three].mean() + 0.51 * x[~three].mean()
     assert v["same_modal"] == pytest.approx(mix(same))
     right = np.array([rows[i]["modal_correct"] for i in rows], float) - [blind[i]["modal_correct"] for i in rows]
@@ -244,9 +244,9 @@ def test_group_refuses_what_is_not_one_sampler(setup):
 
 
 def test_answer_strings_are_rule_6_distinct_answers(setup):
-    """Decision rule 6 counts distinct final answers per problem over all samples (attempts.final_answer_strings,
-    as dynamics.py --answers): a model that writes its one correct answer when it can and varying malformed answers
-    otherwise has 1 distinct valid answer but several answer strings (review 11/21, plan issue 2)."""
+    """answer_strings counts distinct final answers per problem over all samples (attempts.final_answer_strings, as
+    dynamics.py --answers): a model that writes its one correct answer when it can and varying malformed answers
+    otherwise has 1 distinct valid answer but several answer strings."""
     tmp_path, problems = setup
 
     def verifier(p):

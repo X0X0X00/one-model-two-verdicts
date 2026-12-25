@@ -194,7 +194,7 @@ def test_compute_matched(evals, capsys):  # noqa: F811
             p["mean_tokens"] = tokens
         path.write_text(json.dumps(meta))
     module = script("compute_matched")
-    # "all" over the problems as before 11/21 (the default reweighting is tested in test_budget.py)
+    # "all" as the plain mean over the problems (the default reweighting is tested in test_budget.py)
     r = module.main(["--evals", str(evals / "evals"), "--a", "base", "--b", "direct", "--bootstrap", "100",
                      "--all-weights", "problems"])
     s = r["strata"]["all"]

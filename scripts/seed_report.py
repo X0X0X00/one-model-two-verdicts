@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 """Training seeds as the unit of replication: per-seed differences from a reference, the seed mean and its intervals,
-the late-change statistic (decision rule 7) and the Holm-adjusted confirmatory endpoints (decision rule 8).
+the late-change statistic and the Holm-adjusted confirmatory endpoints.
 
 python scripts/seed_report.py --base base+base-s1+base-s2 --seeds main-400 main-s1-400 g4-400 --out seeds.json
 python scripts/seed_report.py --base direct-base --seeds direct-400 direct-s1-400 \
@@ -13,17 +13,17 @@ python scripts/seed_report.py --trend 128=len128-400:base-L128 128=len128-s1-400
 
 A tag spec "a+b+c" pools eval seeds of one model (grpo_passk/evalset.py), e.g. the base sampled with eight eval seeds.
 Each --seeds entry is one training run's checkpoint (itself possibly pooled over eval seeds). The seeds must be
-replicates of one training recipe (plan A09: main, main-s1, long-s2..s4, all G 8 and beta 0); runs whose
+replicates of one training recipe (main, main-s1, long-s2..s4, all G 8 and beta 0); runs whose
 run_config.json differs in anything but the seed, the run length and the save interval (G, beta, loss, cap, ...) are
 refused (evalset.recipe_differences) unless --allow-mixed-recipes: those are ablation contrasts, not replicates.
 Per stratum (all, 3 and 4 numbers) and k = 1 .. the smallest n ("all" gives the number counts the shares of
---all-weights, default 245 : 255, decision rule 1; within one number count every problem weighs the same):
+--all-weights, default 245 : 255; within one number count every problem weighs the same):
 - per seed, d_s(k) = pass@k(seed) - pass@k(--base) with a paired percentile 95% CI over problems (shared bootstrap
   indices, stratified by number count, so every seed and the reference are resampled alike), and the simultaneous 95%
   band over every k (passk.simultaneous_band): the k up to which the band has the seed ahead at every k
   ("ahead through K"), the k ranges where the reference is ahead, and whether the band certifies a crossover. The
-  band covers k = 1 .. the smallest n, but what it certifies is read at k <= n/2 of the smallest n (claim_k_max;
-  decision rule 3, as in passk_report.py): "certified" holds passk.band_ranges there, and the printed ranges and the
+  band covers k = 1 .. the smallest n, but what it certifies is read at k <= n/2 of the smallest n (claim_k_max,
+  as in passk_report.py): "certified" holds passk.band_ranges there, and the printed ranges and the
   's of S seeds' verdicts come from it. ahead_through, model_ahead, ref_ahead and certified_crossover read the
   whole band;
 - the seed mean of d_s with: a t-interval on S - 1 df (between-seed spread: the seeds are the replicates, for the same
@@ -40,14 +40,14 @@ Per stratum (all, 3 and 4 numbers) and k = 1 .. the smallest n ("all" gives the 
 - per-seed band verdicts as "s of S seeds" at k <= claim_k_max: ahead up to k, seed ahead at k, reference ahead at k,
   certified crossover.
 --late-from TAG... (one per --seeds entry, same order) adds the late change, d_s(k) = pass@k(seed) - pass@k(from),
-with the same intervals. Decision rule 7 as registered: 'narrowing' only if the problem-bootstrap interval of the seed
-mean at k = --late-k (default 128) lies below zero (rule7.narrowing). That interval holds the training seeds fixed
-(these runs, new problems), so the printed text claims "narrowing with training" only when the seed-level interval
-(rule 4: t over seeds, and the combined one) lies below zero as well (rule7.narrowing_over_seeds); when only the
+with the same intervals. The late-change rule, fixed in advance: 'narrowing' only if the problem-bootstrap interval
+of the seed mean at k = --late-k (default 128) lies below zero (rule7.narrowing). That interval holds the training
+seeds fixed (these runs, new problems), so the printed text claims "narrowing with training" only when the seed-level
+interval (t over seeds, and the combined one) lies below zero as well (rule7.narrowing_over_seeds); when only the
 bootstrap one does, it reads "narrowing in these S runs (problem bootstrap); over training seeds: change of x
 [seed-level interval]"; otherwise "change of x [lo, hi]" with the three intervals.
 
---ablation NAME=TAG[,TAG...] (plan A09) sets each ablation arm (runs of one other recipe: G, beta, loss, cap, ...)
+--ablation NAME=TAG[,TAG...] sets each ablation arm (runs of one other recipe: G, beta, loss, cap, ...)
 against the --seeds replicates, per stratum at the shown k: the contrast mean(arm d) - mean(seed d), d the difference
 from --base, with the pooled between-seed SD (the seeds and every arm with two or more runs, pooled over their
 degrees of freedom), SE = sd sqrt(1 / runs + 1 / S) and a t-interval on the pooled df; the effect is claimed only if
@@ -55,19 +55,19 @@ that interval excludes zero ("arm higher" / "arm lower"), otherwise "not resolve
 the contrast (these runs, new problems) is given beside it; the arm's runs must share one recipe, and the keys in which
 it differs from the seeds are listed.
 
---trend CAP=MODEL:BASE ... (plan R06, F4) is the cap dose-response test, alone: per pair the 4-number difference
+--trend CAP=MODEL:BASE ... is the cap dose-response test, alone: per pair the 4-number difference
 pass@k(MODEL) - pass@k(BASE) at k = --trend-k (128), BASE sampled at the same cap; Spearman's rank correlation of
 those differences with log cap (average ranks for ties) and its two-sided permutation p-value (exact over every
 permutation for up to 8 pairs, else --trend-permutations random ones, seed --seed).
 
---endpoints FILE runs the confirmatory family instead (docs/confirmatory_endpoints.json is decision rule 8): a JSON
+--endpoints FILE runs the confirmatory family instead (docs/confirmatory_endpoints.json is the family of the paper in docs/paper): a JSON
 list of endpoints, or {"endpoints": [...], notes}, each {"name", "kind": "vs_base" | "late", "k", "score", "stratum"
 (default 4_numbers), and "base" + "seeds" (vs_base) or "from" + "to" (late, paired by position)}. Seeds whose tags
 lack counts.json are left out and listed; an endpoint with no seed (or no base) is 'missing' and enters Holm as p = 1,
 so the adjustment is the one for the whole family. With two or more seeds the p-value is the seed-level one,
 max(p_combined, p_t) (see above: the combined test alone rejects a true zero about 12% of the time with two seeds),
 with a single seed the problem-bootstrap one (p_source says which); Holm at --alpha (default 0.05) over all endpoints
-of the file decides 'reject'. p_holm_combined (the combined test alone, the rule before 11/21) and p_holm_t (the
+of the file decides 'reject'. p_holm_combined (the combined test alone, as in the earlier version) and p_holm_t (the
 seeds-only t-test on S - 1 df; with two seeds it has one degree of freedom) are given beside it. An endpoint's seeds
 must be replicates of one recipe as above ("mixed_recipes_ok": true in the endpoint lifts that).
 """
@@ -158,7 +158,7 @@ def paired_differences(pairs, idx, mask, kmax, w=None):
 
 
 def claim_k(kmax):
-    """The largest k a claim is read at: n/2 of the smallest n (decision rule 3), at least 1."""
+    """The largest k a claim is read at: n/2 of the smallest n, at least 1."""
     return max(1, kmax // 2)
 
 
@@ -220,8 +220,8 @@ def seeds_block(seed_sets, ref, idx, masks, shares=passk.ALL_SHARES, ks_extra=(6
 
 
 def rule7(x, per_seed, late_k):
-    """Decision rule 7 at late_k from the seed-mean statistics x: the registered verdict (problem-bootstrap interval
-    below zero) and the seed-level one, and the text that claims no more than both support."""
+    """The late-change rule at late_k from the seed-mean statistics x: the registered verdict (problem-bootstrap
+    interval below zero) and the seed-level one, and the text that claims no more than both support."""
     lo, hi = x["boot_ci95"]
     s = len(per_seed)
     seeds_lo, seeds_hi = x.get("seed_level_ci95") or [None, None]
@@ -272,7 +272,7 @@ def load_all(evals, specs, score):
 
 def ablation_block(arms, seed_sets, ref, idx, masks, shares=passk.ALL_SHARES, alpha=0.05, ks_extra=(64, 128)):
     """Per arm and stratum: the contrast of the arm's mean difference from ref with the seeds', on the pooled
-    between-seed SD (plan A09)."""
+    between-seed SD."""
     every_set = seed_sets + [s for sets in arms.values() for s in sets]
     kmax = min([ref["n"]] + [s["n"] for s in every_set])
     ks = show_ks(kmax, ks_extra)
@@ -352,7 +352,7 @@ def permutation_p(x, y, permutations, seed):
 
 
 def trend_block(items, evals, score, k, bootstrap, seed, permutations):
-    """The cap dose-response (plan R06): per CAP=MODEL:BASE the 4-number difference at k, then Spearman with log cap."""
+    """The cap dose-response test: per CAP=MODEL:BASE the 4-number difference at k, then Spearman with log cap."""
     pairs = []
     for item in items:
         cap, _, rest = item.partition("=")
@@ -383,8 +383,8 @@ def check_recipes(models, what, allow):
     if diff and not allow:
         lines = "; ".join(f"{k}: " + ", ".join(f"{Path(run).name} {v}" for run, v in runs.items())
                           for k, runs in diff.items())
-        raise SystemExit(f"{what}: the runs are not seeds of one recipe ({lines}). Training seeds are replicates "
-                         f"(plan A09); G, beta, loss or cap are ablation contrasts. Pass --allow-mixed-recipes "
+        raise SystemExit(f"{what}: the runs are not seeds of one recipe ({lines}). Training seeds are replicates; "
+                         f"G, beta, loss or cap are ablation contrasts. Pass --allow-mixed-recipes "
                          f"(endpoint: \"mixed_recipes_ok\": true) to treat them as replicates anyway.")
     return diff
 
@@ -555,7 +555,7 @@ def show(report, stratum):
                   + (f"  t {_ci(*x['t_ci95'])}  combined {_ci(*x['combined_ci95'])}" if x["S"] >= 2 else ""))
         if "rule7" in lr:
             q = lr["rule7"]
-            print(f"  rule 7 at k = {q['k']} (registered: problem-bootstrap interval below zero: "
+            print(f"  late-change rule at k = {q['k']} (registered: problem-bootstrap interval below zero: "
                   f"{'yes' if q['narrowing'] else 'no'}; seed level below zero: "
                   f"{'yes' if q['narrowing_over_seeds'] else 'no'}): {q['text']}; seeds with their own CI below "
                   f"zero: {q['seeds_below_zero']} of {q['S']}")
@@ -577,7 +577,7 @@ def show_ablation(report, stratum):
 
 def show_trend(report):
     t = report["trend"]
-    print(f"cap dose-response (R06): 4-number pass@{t['k']} difference to the base at the same cap, {t['score']}")
+    print(f"cap dose-response: 4-number pass@{t['k']} difference to the base at the same cap, {t['score']}")
     for r in t["pairs"]:
         print(f"  cap {r['cap']:>5}  {r['model'][:28]:28} - {r['base'][:28]:28} {r['d']:+.3f} {_ci(*r['ci95'])}")
     rho = "-" if t["spearman_log_cap"] is None else f"{t['spearman_log_cap']:+.3f}"
@@ -607,15 +607,15 @@ def main(argv=None):
     ap.add_argument("--base", help="reference tag spec (a+b pools eval seeds)")
     ap.add_argument("--seeds", nargs="*", default=[], help="one tag spec per training seed")
     ap.add_argument("--late-from", nargs="*", help="earlier checkpoint per --seeds entry, same order (late change)")
-    ap.add_argument("--late-k", type=int, default=128, help="k of the rule-7 verdict (default 128)")
+    ap.add_argument("--late-k", type=int, default=128, help="k of the late-change verdict (default 128)")
     ap.add_argument("--endpoints", type=Path, help="JSON list of confirmatory endpoints (replaces --base/--seeds)")
     ap.add_argument("--alpha", type=float, default=0.05, help="family-wise level of the Holm correction")
     ap.add_argument("--score", choices=sorted(evalset.FIELDS), default="strict")
     ap.add_argument("--all-weights", type=passk.shares_arg, default=passk.ALL_SHARES, help=passk.ALL_WEIGHTS_HELP)
     ap.add_argument("--allow-mixed-recipes", action="store_true",
                     help="accept --seeds from runs that differ in G, beta, loss, cap, ... (not replicates)")
-    ap.add_argument("--ablation", nargs="*", help="NAME=TAG[,TAG...]: ablation arm against the --seeds (plan A09)")
-    ap.add_argument("--trend", nargs="*", help="CAP=MODEL:BASE pairs of the cap dose-response test (plan R06)")
+    ap.add_argument("--ablation", nargs="*", help="NAME=TAG[,TAG...]: ablation arm against the --seeds")
+    ap.add_argument("--trend", nargs="*", help="CAP=MODEL:BASE pairs of the cap dose-response test")
     ap.add_argument("--trend-k", type=int, default=128, help="k of the trend test (default 128)")
     ap.add_argument("--trend-permutations", type=int, default=20000, help="random permutations above 8 pairs")
     ap.add_argument("--show", default="4_numbers", help="stratum printed on stdout (the JSON has all)")

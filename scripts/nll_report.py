@@ -7,7 +7,7 @@ python scripts/nll_report.py --files A_vs_base.json B_vs_base.json --scale base-
 base_logprob.py scores the correct completions of a tag and of a reference tag (--ref-tag) under the base model and
 compares the two on the problems both solved: per problem the token-weighted mean NLL, then the mean over problems.
 For each such file (per number count, 4_numbers first, and for all problems: "all" is the share-weighted sum of the
-number counts' results, --all-weights, default 245 : 255, decision rule 1, each resample alike) this script gives:
+number counts' results, --all-weights, default 245 : 255, each resample alike) this script gives:
 - the paired difference tag - ref (equal to the file's paired nll_diff) with a 95% CI from a problem bootstrap
   stratified by number count, and the token-pooled difference (all scored tokens of those problems) with its CI;
 - drift on a reference scale: the difference divided by the gap between a hotter and a cooler sample of the same
@@ -55,8 +55,8 @@ def load_pair(path):
 
 def combine(fn, m, n_nums, keep, shares):
     """fn(mask) (a number or an array) on the problems in mask; when mask holds several number counts among the
-    problems in keep and shares is given, the share-weighted sum of fn on each of them (decision rule 1), the shares
-    renormalized over the counts present."""
+    problems in keep and shares is given, the share-weighted sum of fn on each of them, the shares renormalized
+    over the counts present."""
     groups = np.unique(n_nums[m & keep]).tolist()
     if shares is None or len(groups) < 2:
         return fn(m)

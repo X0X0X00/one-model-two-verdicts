@@ -188,7 +188,7 @@ def test_dispersion_iid_and_overdispersed():
     d = passk.binomial_dispersion(iid, n)
     assert d["seeds"] == 7 and d["df"] == 6 * d["problems"]
     assert abs(d["ratio"] - 1) < 0.05 and d["p_value"] > 1e-3, d
-    # with equal n the statistic is seedvar.py's: sum_s (c_s - cbar)^2 / (cbar (1 - cbar / n))
+    # with equal n the statistic is sum_s (c_s - cbar)^2 / (cbar (1 - cbar / n))
     c = iid[:6]
     cbar = c.mean(axis=0)
     live = (cbar > 0) & (cbar < 256)
@@ -306,8 +306,8 @@ def test_split_half_noise_is_exact():
 
 
 def test_pool_warns_when_the_seeds_are_not_iid(tmp_path, capsys):
-    """Seeds of one tag that differ beyond binomial noise still pool, with a WARNING naming the score and stratum
-    (review 11/21, stats issue 5); iid seeds give none."""
+    """Seeds of one tag that differ beyond binomial noise still pool, with a WARNING naming the score and stratum; iid
+    seeds give none."""
     rng = np.random.default_rng(9)
     theta = rng.beta(0.6, 2.0, size=len(N_NUMS))
     evals = tmp_path / "evals"

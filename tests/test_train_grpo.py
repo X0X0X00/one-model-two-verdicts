@@ -136,8 +136,8 @@ def test_config_diff(tmp_path, monkeypatch):
     assert set(train_grpo.config_diff(old, edited)) == {"prompt", "eval_split_sha256"}
 
 
-# args of runs/len2k-s1/run_config.json (paths replaced), written on 11/20 before --loss-type and --no-vllm-is existed (the run was
-# still training when they were added)
+# args of runs/len2k-s1/run_config.json (paths replaced), written before --loss-type and --no-vllm-is existed (the run
+# was still training when they were added)
 LEN2K_S1_ARGS = {
     "run_name": "len2k-s1", "model": "/data/grpo-passk/models/Qwen3-0.6B", "prompt_style": "reason",
     "beta": 0.0, "num_generations": 8, "temperature": 1.0, "rollouts_per_step": 256, "micro_batch": 4,
@@ -156,7 +156,7 @@ def test_config_diff_fills_flags_added_later(tmp_path, monkeypatch):
     def diff(*argv):
         return train_grpo.config_diff(old, train_grpo.run_config(parse(tmp_path, monkeypatch, *command, *argv)))
 
-    assert diff() == {}                                           # the lane's own command: a restart resumes
+    assert diff() == {}                                           # the run's own command: a restart resumes
     assert diff("--loss-type", "dapo") == {"loss_type": ("grpo", "dapo")}
     assert diff("--no-vllm-is") == {"no_vllm_is": (False, True)}
     assert diff("--seed", "2") == {"seed": (1, 2)}
@@ -221,7 +221,7 @@ KILLED_IN_STEP_4 = _LOAD + ("from transformers import TrainerCallback\n"
 
 
 def script(data, *argv, code=None):
-    """scripts/train_grpo.py in a process of its own, as a queue line runs it; code stands in for the script."""
+    """scripts/train_grpo.py in a process of its own, as a shell runs it; code stands in for the script."""
     cmd = [sys.executable, "-c", code] if code else [sys.executable, "scripts/train_grpo.py"]
     env = {**os.environ, "GRPO_PASSK_DATA": str(data), "PYTHONPATH": str(ROOT), "TMPDIR": str(data),
            "HF_HOME": str(data / "hf"), "HF_HUB_OFFLINE": "1", "CUDA_VISIBLE_DEVICES": "", "OMP_NUM_THREADS": "2"}
@@ -255,7 +255,7 @@ def test_finished_run_returns_before_heavy_imports(tmp_path, monkeypatch):
 
 def test_copied_checkpoint_is_not_a_finished_run(tmp_path):
     # what scripts/continue_from.sh leaves: checkpoint-400 in a new run directory and nothing else. With --max-steps
-    # at its default of 400 that is not a finished run (rc 0 would put the queue line into .done with nothing trained)
+    # at its default of 400 that is not a finished run (rc 0 would report success with nothing trained)
     run = tmp_path / "runs" / "x"
     last = make_ckpt(run, 400)
     (last / "trainer_state.json").write_text(json.dumps({"global_step": 400}))
@@ -287,9 +287,9 @@ def test_unfinished_run_goes_on_to_the_resume(tmp_path, monkeypatch, capsys):
 
 @needs_qwen
 def test_tiny_dapo_run_killed_resumed_rerun(tmp_path):
-    """The three processes of a queue line and its retries on a tiny random Qwen3 (CPU, about 35 s): a 4-step
-    --loss-type dapo run killed as step 4 begins, the same command again (resumes from checkpoint-2), and once more
-    (finished: returns at once and writes nothing)."""
+    """The same command run three times on a tiny random Qwen3 (CPU, about 35 s): a 4-step --loss-type dapo run
+    killed as step 4 begins, the same command again (resumes from checkpoint-2), and once more (finished: returns at
+    once and writes nothing)."""
     import pyarrow as pa
     import pyarrow.parquet as pq
     import torch

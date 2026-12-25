@@ -1,11 +1,11 @@
 {
- "what": "The confirmatory family of decision rule 8 (plan_final.json, notes), 4-number problems, Holm at 0.05 over all nine endpoints: scripts/seed_report.py --endpoints docs/confirmatory_endpoints.json. Seeds are training runs; a tag spec a+b pools eval seeds of one checkpoint. Seeds whose tags do not exist yet are left out and listed; an endpoint with none enters Holm as p = 1. With two or more seeds an endpoint's p is the seed-level one, max(p combined, p seeds-only t) (seed_report.py; review 11/21: the combined test alone is liberal with two or three seeds).",
+ "what": "The confirmatory family, 4-number problems, Holm at 0.05 over all nine endpoints: scripts/seed_report.py --endpoints docs/confirmatory_endpoints.json. Seeds are training runs; a tag spec a+b pools eval seeds of one checkpoint. Seeds whose tags do not exist yet are left out and listed; an endpoint with none enters Holm as p = 1. With two or more seeds an endpoint's p is the seed-level one, max(p combined, p seeds-only t) (seed_report.py; the combined test alone is liberal with two or three seeds).",
  "choices": [
-  "Score: lenient for every endpoint (rule 8 names it for reason pass@1; the trained models score the same under both, the base higher under lenient, so lenient is the smaller difference). Rerun with \"score\": \"strict\" for the parenthesized numbers.",
-  "Reason-mode seeds at step 400: the replicates of the main recipe (beta = 0, G = 8, loss grpo, cap 1024): main, main-s1 and the fresh seeds long-s2..s4 of R01 (decision rule 5 and plan A09); at T 1.0 the same runs' X6 / R04 / R01 tags. g4, g16 and g16-s1 (G = 4 and 16) are ablation arms, not seeds (review 11/21; they were in this list before), and seed_report.py refuses runs of different recipes as seeds.",
+  "Score: lenient for every endpoint (lenient was fixed in advance for reason pass@1; the trained models score the same under both, the base higher under lenient, so lenient is the smaller difference). Rerun with \"score\": \"strict\" for the parenthesized numbers.",
+  "Reason-mode seeds at step 400: the replicates of the main recipe (beta = 0, G = 8, loss grpo, cap 1024): main, main-s1 and the fresh seeds long-s2..s4; at T 1.0 the same runs. g4, g16 and g16-s1 (G = 4 and 16) are ablation arms, not seeds, and seed_report.py refuses runs of different recipes as seeds.",
   "Reference: the base pooled over its eight eval seeds (n 2048) at the matching temperature.",
-  "k = 512 at T 1.0 needs n >= 1024 per seed: main and main-s1 pooled over eight eval seeds (R04), long-s2..s4 over four (R13 step-400 half).",
-  "Late change: last step minus step 400 of the three fresh seeds (R01, 3200 steps; rule 7 also names R02's main-long / main-s1-long to 1600, not in this family) and of the three fresh direct seeds (R07)."
+  "k = 512 at T 1.0 needs n >= 1024 per seed: main and main-s1 pooled over eight eval seeds, long-s2..s4 over four.",
+  "Late change: last step minus step 400 of the three fresh seeds (3200 steps; main-long / main-s1-long, trained to 1600 steps, are a further late-change comparison outside this family) and of the three fresh direct seeds."
  ],
  "endpoints": [
   {

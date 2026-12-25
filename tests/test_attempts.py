@@ -158,7 +158,7 @@ def test_probe_without_index(tmp_path, monkeypatch):
     assert (row["index"], row["g"], row["hits"]) == (None, 8 / 192, 1)  # g counted, as there is no floor entry
 
 
-@pytest.mark.skipif(not (PROBES / "cpu_probe" / "cot_t06.jsonl").exists(), reason="CPU probe files not on this machine")
+@pytest.mark.skipif(not (PROBES / "cpu_probe" / "cot_t06.jsonl").exists(), reason="needs the unreleased CPU probe files under $GRPO_PASSK_DATA/analysis/cpu_probe")
 def test_analyze_probe_files(tmp_path, monkeypatch):
     monkeypatch.setenv("GRPO_PASSK_DATA", str(tmp_path))
     probes = [PROBES / "cpu_probe" / "cot_t06.jsonl", PROBES / "cpu_probe" / "eval_t06.jsonl"]

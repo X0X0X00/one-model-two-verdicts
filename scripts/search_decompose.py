@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Split the change in log pass@1 into answer format, persistence (depth) and proposal quality (plan item A05).
+"""Split the change in log pass@1 into answer format, persistence (depth) and proposal quality.
 
 python scripts/search_decompose.py --base base --models main-400 main-s1-400 g4-400 g16-400 g16-s1-400 \\
     --seeds main-400 main-s1-400 g4-400 g16-400 g16-s1-400 --out search_decompose.json
@@ -11,7 +11,7 @@ the extractor never runs again; --attempts-dir picks the extractor (analysis/att
 The search inside a completion is read as a sequence of candidates (grpo_passk/search.py): persistence c_j (the
 chance to write candidate j after j - 1 misses) and hazard h_j (the chance that candidate j hits when it is written),
 from which P(hit) = P(some candidate hits). Every mean is problem-weighted; in "all" the number counts get the shares of
---all-weights (default 245 : 255, decision rule 1) and within one count every problem weighs the same. With
+--all-weights (default 245 : 255) and within one count every problem weighs the same. With
 s = P(correct | hit) and
 e = P(correct, no hit),
   pass@1 = P(hit) s + e,
@@ -35,10 +35,10 @@ defined beyond rank 1). Against the base, F(j) is compared at ranks 1-4 only, on
 (common support), as a relative difference. Beyond rank 4 each tag is compared with the target-blind template list
 only (analysis/template_prior.json: the list hits by rank j on a problem iff its greedy_k <= j).
 
-Decision rule 9 (fixed before extractor v2 ran): "about as good as the base" requires the seed-mean relative difference
-of the stratified first-hit probability within --margin-rank (4) candidates to lie within --margin (20%) with its 95%
-CI. The problem-bootstrap CI holds the training seeds fixed (these runs, new problems), and decision rule 4 reads seed
-means with a t-interval on S - 1 df, so the verdict needs both inside the margin (about_as_good;
+The equivalence rule (fixed before extractor v2 ran): "about as good as the base" requires the seed-mean relative
+difference of the stratified first-hit probability within --margin-rank (4) candidates to lie within --margin (20%)
+with its 95% CI. The problem-bootstrap CI holds the training seeds fixed (these runs, new problems), and seed means
+are read with a t-interval on S - 1 df, so the verdict needs both inside the margin (about_as_good;
 about_as_good_problems_only is the bootstrap CI alone). When only the bootstrap CI is inside, the text says "about as
 good as the base in these S runs" and that it is not resolved over training seeds; otherwise the change is stated as
 x% with the seed range, the problem-bootstrap CI and the t-interval over seeds. The same verdict is printed for the
@@ -49,7 +49,7 @@ runs whose run_config.json, found through --evals/<tag>/counts.json, differs in 
 unless --allow-mixed-recipes, as in seed_report.py) get a seed mean of every term (bootstrap CI:
 the mean in each resample; t-interval over seeds) and a pooled model (their completions taken together). CIs are 95%
 percentiles of a problem-level bootstrap stratified by number count with the same indices for every tag, so every
-comparison is paired. --recall BASE MODEL (the extractor recall measured by the annotation, A11) thins the candidates
+comparison is paired. --recall BASE MODEL (the extractor recall measured by the annotation) thins the candidates
 of the tag with the higher recall at random to the lower one before anything is computed. Beside the split, the
 registered scripts/decompose.py table (H2: validity and breadth explain more than half of the gain; refuted if the
 v + M share is at most 0.5) is printed with the reason the two differ.
@@ -266,8 +266,8 @@ def _pct(c):
 
 
 def verdict(values, boot_mean, margin, t95):
-    """Decision rule 9 on one statistic: the seed values, the bootstrap of their mean (these seeds, new problems), the
-    t-interval over seeds (rule 4), the margin. about_as_good needs both intervals inside the margin."""
+    """The equivalence rule on one statistic: the seed values, the bootstrap of their mean (these seeds, new problems),
+    the t-interval over seeds, the margin. about_as_good needs both intervals inside the margin."""
     vals = [v for v in values if v is not None]
     if not vals:
         return {"seed_mean": None, "range": None, "ci95": None, "t95": None, "within_margin": False,
@@ -337,7 +337,7 @@ def seed_recipes(evals, seeds, allow):
     diff = evalset.recipe_differences(models)
     if diff and not allow:
         raise SystemExit(f"--seeds are not seeds of one recipe (they differ in {', '.join(diff)}): training seeds are "
-                         f"replicates (plan A09); pass --allow-mixed-recipes to average them anyway")
+                         f"replicates; pass --allow-mixed-recipes to average them anyway")
     return diff
 
 
@@ -516,7 +516,7 @@ def show(report):
             print(f"\n  seed mean over {', '.join(sd['seeds'])}")
             show_split(sd["decomposition"], t95=True)
             d = sd["decision_rule_9"]
-            print(f"  decision rule 9 ({d['statistic']}): {d['verdict']}")
+            print(f"  equivalence rule ({d['statistic']}): {d['verdict']}")
             print(f"    pooled hazards: {d['pooled_hazard_verdict']}; all variants agree: {d['all_variants_agree']}")
     if "registered" in report:
         print("\nregistered decompose.py, 4-number problems: Delta log(vqs), share of v + M [95% CI], H2")
@@ -556,8 +556,9 @@ def main(argv=None):
     ap.add_argument("--support-rank", type=int, default=4, help="compare base and model hazards up to this rank")
     ap.add_argument("--min-at-risk", type=int, default=200,
                     help="a rank enters the comparison only with this many base completions at risk")
-    ap.add_argument("--margin", type=float, default=0.2, help="decision rule 9: equivalence margin (relative)")
-    ap.add_argument("--margin-rank", type=int, default=4, help="decision rule 9: first hit within this many candidates")
+    ap.add_argument("--margin", type=float, default=0.2, help="equivalence rule: margin (relative)")
+    ap.add_argument("--margin-rank", type=int, default=4,
+                    help="equivalence rule: first hit within this many candidates")
     ap.add_argument("--table-ranks", type=int, default=16, help="ranks listed in the first-hit curves")
     ap.add_argument("--recall", type=float, nargs=2, metavar=("BASE", "MODEL"),
                     help="extractor recall of base and model traces: thin the higher one to the lower")

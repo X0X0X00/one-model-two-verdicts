@@ -363,9 +363,9 @@ def summarize_completion(completion, nums, target, extractor="v1"):
 def final_answer_strings(completions, lenient=False):
     """The final answer of each completion as verify() reads it (countdown.final_expression: the last <answer> block,
     lenient also the last boxed), with all whitespace removed, or None without one. The one definition of "distinct
-    final answers per problem" (decision rule 6): the distinct strings among the n samples of a problem, valid or not,
-    with the median taken over all problems (a problem without an answer counts 0). dynamics.py --answers,
-    direct_shapes.py (answer_strings) and search_diversity.py (final_answers_distinct) all count it this way."""
+    final answers per problem": the distinct strings among the n samples of a problem, valid or not, with the median
+    taken over all problems (a problem without an answer counts 0). dynamics.py --answers, direct_shapes.py
+    (answer_strings) and search_diversity.py (final_answers_distinct) all count it this way."""
     out = []
     for text in completions:
         expr = final_expression(text, lenient=lenient)

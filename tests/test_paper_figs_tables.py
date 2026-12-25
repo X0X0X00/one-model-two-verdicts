@@ -55,7 +55,7 @@ def pooled(base, models, n=8):
 
 @pytest.fixture
 def fixture_dir(tmp_path):
-    d = tmp_path / "paper_inputs"
+    d = tmp_path / "paper"
     d.mkdir()
     for sc in ("lenient", "strict"):
         (d / f"passk_reason_t06_{sc}.json").write_text(json.dumps(pooled("base-n2048", ["main-400-n2048"])))
@@ -104,7 +104,7 @@ def test_tables_fill_present_rows_and_mark_missing_ones(fixture_dir, tmp_path):
     assert r"\nAheadToMainFour{}" in main_row and r"\nGainedMainFour{}" in main_row
     # T 1.0 reports do not exist: their rows collapse into one pending cell naming the report and the experiment
     t1_rows = [l for l in t1.splitlines() if r"\multicolumn{8}{l}{\pendingrow{passk\_reason\_t1" in l]
-    assert t1_rows and "R04" in t1_rows[0]
+    assert t1_rows and "T 1.0 evals" in t1_rows[0]
     for p in out.glob("*.tex"):
         body = p.read_text()
         assert body.count(r"\begin{tabular}") == 1 and body.count(r"\end{tabular}") == 1
@@ -118,8 +118,8 @@ def test_unknown_number_in_a_table_template_stops(fixture_dir):
 
 
 def test_ta4_validation_rows(fixture_dir, tmp_path):
-    """TA4's A11 rows: precision / recall filled from the adjudicated sheet; the kappa row pending until both
-    annotators' sheets are scored."""
+    """TA4's human-validation rows: precision / recall filled from the adjudicated sheet; the kappa row pending until
+    both annotators' sheets are scored."""
     cell = {"traces": 60, "extractor": 10, "annotator": 10, "both": 10, "precision": 1.0, "recall": 1.0, "f1": 1.0}
     rep = {"extractor": {"adjudicated": {s: cell for s in ("base", "main-400")}},
            "extractor_v2": {"adjudicated": {s: cell for s in ("base", "main-400")}},
@@ -136,4 +136,4 @@ def test_ta4_validation_rows(fixture_dir, tmp_path):
     assert ta4[i + 1].startswith(r" & v2 & \multicolumn{5}{l}{\nAnnPrecBase{} / \nAnnRecBase{}")
     assert any(l.startswith("precision / recall, trained traces") and r"\nAnnRecMainVOne{}" in l for l in ta4)
     kappa = next(l for l in ta4 if l.startswith(r"Cohen's $\kappa$"))
-    assert r"\pendingrow{A11: needs both annotators' sheets}" in kappa
+    assert r"\pendingrow{needs both annotators' sheets}" in kappa

@@ -8,7 +8,7 @@ or when one of several tags is itself pooled on disk (scripts/pool_counts.py; li
 align() puts several loaded sets in the problem order of the first one and refuses sets with other problems.
 recipe() reads the training recipe of a checkpoint (runs/<run>/run_config.json next to the checkpoint directory) and
 recipe_differences() lists what differs between the runs given as training seeds: seeds are replicates of one recipe
-(plan A09: main, main-s1 and long-s2..s4 at G 8, beta 0), and G, beta, loss or cap are ablation contrasts, not seeds.
+(main, main-s1 and long-s2..s4 at G 8, beta 0), and G, beta, loss or cap are ablation contrasts, not seeds.
 """
 import json
 from pathlib import Path

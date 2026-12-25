@@ -198,7 +198,7 @@ def test_reach_base_union(sets, tmp_path):
     big = evalset.restrict(evalset.load(ev, "b-big"), gained)
     assert reach["union"] == int(((b["c"] > 0) | (big["c"] > 0)).sum())
     assert reach["union"] + reach["neither"] == len(gained)
-    # both at one temperature: a larger sample, not C6's union of T 0.6 and T 1.0 (review 11/21, plan issue 6)
+    # both at one temperature: a larger sample, not the union of T 0.6 and T 1.0
     assert reach["resampled_base_setting"] == {"temperature": 0.6, "n": 64} and not reach["c6_union"]
 
 

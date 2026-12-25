@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build the venv: scripts/bootstrap.sh [VENV_DIR, default <repo>/.venv]
-# Same script here and on a rented box. Needs Python 3.12 (override with PYTHON=/path/to/python3.12) and
-# uses whatever pip index the machine is configured with.
+# Needs Python 3.12 (override with PYTHON=/path/to/python3.12) and uses whatever pip index the machine is
+# configured with.
 # Installs env/requirements-lock.txt (exact set, no re-resolve) when it exists, else env/requirements.txt.
 set -euo pipefail
 ROOT=$(dirname "$(dirname "$(readlink -f "$0")")")

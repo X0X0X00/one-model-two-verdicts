@@ -1,11 +1,11 @@
 #!/usr/bin/env python
-"""GRPO on Countdown with TRL. The defaults are the proposal's main run (Table 1); flags cover the ablations.
+"""GRPO on Countdown with TRL. The defaults are the main run; flags cover the ablations.
 
 python scripts/train_grpo.py --run-name main
 python scripts/train_grpo.py --run-name beta0.04 --beta 0.04
 python scripts/train_grpo.py --run-name g16 --num-generations 16   # same rollouts per step, half the prompts
 python scripts/train_grpo.py --run-name direct --prompt-style direct
-python scripts/train_grpo.py --run-name dapo --loss-type dapo      # TRL's default loss instead of Eq. 1
+python scripts/train_grpo.py --run-name dapo --loss-type dapo      # TRL's default loss instead of the per-response mean
 
 Writes $GRPO_PASSK_DATA/runs/<run-name>/: checkpoint-50, -100, ..., -400, run_config.json (args, prompt text, eval
 split sha256), log_history.jsonl (one line per log entry as it happens, so a crash keeps the logs), log_history.json at
@@ -62,8 +62,9 @@ def parse_args(argv=None):
     ap.add_argument("--learning-rate", type=float, default=1e-6)
     ap.add_argument("--epsilon", type=float, default=0.2)
     ap.add_argument("--loss-type", choices=["grpo", "dapo", "dr_grpo"], default="grpo",
-                    help="what the summed token losses are divided by: grpo = each response's own length (Eq. 1), "
-                         "dapo = the tokens of the whole batch, dr_grpo = rollouts x --max-completion-length")
+                    help="what the summed token losses are divided by: grpo = each response's own length (a "
+                         "per-response token mean), dapo = the tokens of the whole batch, dr_grpo = rollouts x "
+                         "--max-completion-length")
     ap.add_argument("--max-completion-length", type=int, default=1024)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--vllm-gpu-memory-utilization", type=float, default=0.3)
@@ -94,7 +95,7 @@ def make_config(args, output_dir):
         max_steps=args.max_steps,
         learning_rate=args.learning_rate,
         lr_scheduler_type="constant",
-        # Eq. 1: per-response token mean, group-normalized advantage, clipped ratio, k3 KL to the initial model.
+        # The loss: per-response token mean, group-normalized advantage, clipped ratio, k3 KL to the initial model.
         # --loss-type changes the first part only: dapo and dr_grpo sum the token losses of a micro-batch and divide
         # by one number for all responses, so a response weighs in proportion to its length.
         loss_type=args.loss_type,

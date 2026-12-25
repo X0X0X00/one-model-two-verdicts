@@ -1,12 +1,12 @@
 #!/usr/bin/env python
-"""Depth against breadth: how many candidates one sample writes, and how many different ones n samples find (A06).
+"""Depth against breadth: how many candidates one sample writes, and how many different ones n samples find.
 
 python scripts/search_diversity.py --tags base main-50 main-200 main-400 --base base --pairs main-400:main-200 \\
     --out search_diversity.json
 python scripts/search_diversity.py --attempts-dir $GRPO_PASSK_DATA/analysis/attempts_v2 --tags base main-400
 
 Per problem, over its n samples (problems in eval order; within one number count every problem weighs the same, and
-"all" gives the counts the shares of --all-weights, default 245 : 255, decision rule 1; the correlations over problems
+"all" gives the counts the shares of --all-weights, default 245 : 255; the correlations over problems
 are unweighted):
 - from the candidates of scripts/analyze_attempts.py (its .npz in --attempts-dir; --attempts-dir picks the extractor):
   candidates per sample (depth); distinct candidates in the union of the n samples and its expected growth U(k) with
@@ -17,8 +17,8 @@ are unweighted):
 - extractor-free twins, from the samples themselves: the shared prefix of two samples in words (whitespace tokens;
   exact mean over all pairs), words per sample; lines containing "=" (attempts.normalize, whitespace collapsed):
   distinct per sample and in the union, with growth; final answers (attempts.final_answer_strings: the last <answer>
-  block, whitespace removed; decision rule 6's definition): distinct in the union, with growth, and the modal share
-  over the samples that give one;
+  block, whitespace removed; the definition direct_shapes.py and dynamics.py share): distinct in the union, with
+  growth, and the modal share over the samples that give one;
 - pass@k at k = --relate-k (default 128) from counts.json, lenient and strict.
 Each measure gets a 95% CI from a problem-level bootstrap stratified by number count with the same indices for every
 tag, and paired differences against --base and for every --pairs TAG:REF (e.g. step 400 against step 200 of the same

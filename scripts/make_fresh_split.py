@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Write a fresh Countdown confirmation split that no training run can have seen (11/24, before 11/26 GPU expiry).
+"""Write a fresh Countdown confirmation split that no training run can have seen.
 
 python scripts/make_fresh_split.py [--seed 20261124] [--out splits/countdown_fresh.jsonl]
 

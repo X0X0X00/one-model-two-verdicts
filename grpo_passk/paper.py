@@ -1,18 +1,18 @@
 """Shared input layer of the paper pipeline (scripts/paper_numbers.py, paper_figs.py, paper_tables.py).
 
-The pipeline reads the analysis reports that the commands of tmp/paper_wf/analysis_wf/fix/paper_inputs.sh write into
-$GRPO_PASSK_DATA/analysis/paper (called "P" there), under the names that script gives them, plus a few per-tag
-evals/<tag>/counts.json files. A report that does not exist yet is not an error: every number, figure panel and table
-row that needs it is marked pending, so a later rerun fills it.
+The pipeline reads the analysis reports in $GRPO_PASSK_DATA/analysis/paper, under their canonical names, plus a few
+per-tag evals/<tag>/counts.json files. A report that does not exist yet is not an error: every number, figure panel
+and table row that needs it is marked pending, so a later rerun fills it.
 
-Layouts. "paper" (the default for analysis/paper) reads the canonical names; a report that analysis/paper/rerun_all.sh
-could run only on the inputs that exist so far sits under the same name in analysis/paper/partial/ and is read from
-there, marked "partial run" in its provenance (its per-model and per-seed rows are final; its aggregates over seeds or
-models -- seed means, ranges, "s of S", Holm -- will change, so numbers of that kind read from it are status partial). "fix" reads the 11/21 fix run
-(tmp/paper_wf/analysis_wf/fix, subdirectories a1..a5 and new): FIX_ALIASES maps a canonical name to the fix run's file
-made by the same script with the same base, temperature, cap and score, only with fewer models or seeds. Files of the
-fix run whose setting differs from the canonical one (transition_split with T 0.6 bins, the mixed-G support_all
-reports) have no alias, so a draft built from the fix run can never show a number under another setting's label.
+Layouts. "paper" (the default for analysis/paper) reads the canonical names; a report that could be run only on the
+inputs that exist so far sits under the same name in analysis/paper/partial/ and is read from there, marked "partial
+run" in its provenance (its per-model and per-seed rows are final; its aggregates over seeds or models -- seed means,
+ranges, "s of S", Holm -- will change, so numbers of that kind read from it are status partial). "fix" reads the
+fix run, an earlier run whose reports sit in subdirectories a1..a5 and new of the input directory: FIX_ALIASES maps a
+canonical name to the fix run's file made by the same script with the same base, temperature, cap and score, only
+with fewer models or seeds. Files of the fix run whose setting differs from the canonical one (transition_split with
+T 0.6 bins, the mixed-G support_all reports) have no alias, so a draft built from the fix run can never show a number
+under another setting's label.
 "auto" picks "fix" when the input directory has the fix run's a1/ directory and no canonical report.
 """
 import json
@@ -26,10 +26,10 @@ DEFAULT_INPUT = DATA / "analysis" / "paper"
 DEFAULT_EVALS = DATA / "evals"
 REPO = Path(__file__).resolve().parents[1]
 PAPER_DIR = REPO / "docs" / "paper"
-STRATA = ("4_numbers", "3_numbers")  # decision rule 1: 4-number problems first; no unweighted "all"
-SCORES = ("lenient", "strict")       # the thesis quotes lenient first, strict in parentheses
+STRATA = ("4_numbers", "3_numbers")  # 4-number problems first; no unweighted "all" number
+SCORES = ("lenient", "strict")       # the paper quotes lenient first, strict in parentheses
 
-# canonical name in analysis/paper -> (file of the 11/21 fix run, what it lacks against the canonical file)
+# canonical name in analysis/paper -> (file of the fix run, what it lacks against the canonical file)
 FIX_ALIASES = {}
 for _sc in SCORES:
     FIX_ALIASES.update({
@@ -60,9 +60,9 @@ FIX_ALIASES.update({
     "cap_reason_t06.json": ("a3/cap_curve_pooled.json", "same pooled pair"),
     "cap_reason_single.json": ("a3/cap_curve_reason.json", "tags base, base-L2k, base-t1, main-400, main-L2k-400"),
     "cap_direct.json": ("a3/cap_curve_direct.json", "same pooled pair plus the single tags"),
-    "direct_shapes.json": ("a5/direct_shapes.json", "the direct tags of 11/21"),
+    "direct_shapes.json": ("a5/direct_shapes.json", "the direct tags of the fix run only"),
     "direct_shapes_pooled.json": ("a5/direct_shapes_pooled.json", "groups direct-base-x8, direct-400-x8 only"),
-    "nll_report.json": ("a5/nll_report.json", "the seven X5 pairs; no T 1.0 scale"),
+    "nll_report.json": ("a5/nll_report.json", "seven of the pairs only; no T 1.0 scale"),
     "target_swap_direct.json": ("new/target_swap_direct.json", "same models"),
     "target_swap_reason.json": ("new/target_swap_reason.json", "same models"),
 })
@@ -105,7 +105,7 @@ def camel(tag):
 
 
 MACRO_NAME = re.compile(r"^[A-Za-z]+$")
-PARTIAL_NOTE = "partial run (analysis/paper/partial: some inputs still queued; aggregates over seeds or models will change)"
+PARTIAL_NOTE = "partial run (analysis/paper/partial: some inputs missing; aggregates over seeds or models will change)"
 # JSON keys whose values aggregate over training seeds, models or endpoints (they change when a partial run completes)
 AGGREGATE_KEYS = {"seed_mean", "verdicts", "ablation", "late", "endpoints", "seeds", "unions", "decision_rule_9"}
 

@@ -27,15 +27,16 @@ same source, cap and tokenizer is read back instead of cut again; one from anoth
 --output-root nothing but --out is written.
 
 Curves: pass@k at 1, 2, 4, ... n per cap, all problems and per number count, strict and lenient, with mean tokens and
-the truncated share ("all" gives the number counts the shares of --all-weights, default 245 : 255, decision rule 1;
-the compare and check differences and their bands too). --pool TAG [TAG ...] adds the pool of several seeds of one sampler at each cap, named <first
-tag>+<number of other tags> (grpo_passk/pooling.py). --compare MODEL:REF (tags or pool names) gives the paired
+the truncated share ("all" gives the number counts the shares of --all-weights, default 245 : 255; the compare and check
+differences and their bands too). --pool TAG [TAG ...] adds the pool of several seeds of one sampler at each cap, named
+<first tag>+<number of other tags> (grpo_passk/pooling.py). --compare MODEL:REF (tags or pool names) gives the paired
 difference MODEL - REF at each cap: one bootstrap over problems, stratified by number count, shared by both sides;
-pointwise 95% CI and the 95% simultaneous band over every k up to the smaller n; what the band certifies at k <= n/2
-(decision rule 3, as passk_report.py reads it: "certified", passk.band_ranges), i.e. the k ranges where it puts one
-side ahead and whether it certifies a crossover; model_ahead, ref_ahead and certified_crossover read the whole band. --check CUT:DIRECT cuts CUT at DIRECT's sampled cap and sets it
-against DIRECT's own counts.json: the counts are identical when both are the same samples (CUT = DIRECT); otherwise
-(another seed or another sampled cap) they share only the distribution, and the band should hold 0 at every k.
+pointwise 95% CI and the 95% simultaneous band over every k up to the smaller n; what the band certifies at k <= n/2 (as
+passk_report.py reads it: "certified", passk.band_ranges), i.e. the k ranges where it puts one side ahead and whether it
+certifies a crossover; model_ahead, ref_ahead and certified_crossover read the whole band. --check CUT:DIRECT cuts CUT
+at DIRECT's sampled cap and sets it against DIRECT's own counts.json: the counts are identical when both are the same
+samples (CUT = DIRECT); otherwise (another seed or another sampled cap) they share only the distribution, and the band
+should hold 0 at every k.
 """
 import argparse
 import contextlib

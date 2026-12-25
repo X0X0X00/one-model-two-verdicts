@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Cross-mode transition table at matched base solve rate, with split-sample bins (plan A10, C2 / C5, TA2).
+"""Cross-mode transition table at matched base solve rate, with split-sample bins.
 
 python scripts/transition_split.py \
     --mode reason base-t1,base-t1-s1,base-t1-s2,base-t1-s3,base-t1-s4,base-t1-s5,base-t1-s6,base-t1-s7 main-400 \

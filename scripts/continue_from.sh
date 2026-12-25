@@ -1,17 +1,17 @@
 #!/bin/bash
 # Copy checkpoint-400 (weights + Adam state) of a finished run into a new run directory, so that training can go on
 # under a new run name, and set the save interval the continued run will use: a resume takes it from the checkpoint's
-# trainer_state.json, not from --save-steps (2026-11-20, for the queue of scripts/pool2.sh).
+# trainer_state.json, not from --save-steps.
 #   bash scripts/continue_from.sh <source run> <new run> <save steps>
-# Run after `source env.sh`. Does nothing when the new run already has a complete checkpoint, so the line can be
-# queued again. The copy is made as checkpoint-400.tmp and gets its name only when it is whole; a failed copy is
+# Needs GRPO_PASSK_DATA. Does nothing when the new run already has a complete checkpoint, so the command can be
+# run again. The copy is made as checkpoint-400.tmp and gets its name only when it is whole; a failed copy is
 # removed. The source run is not touched.
 set -eu
 [ $# = 3 ] || { echo "usage: continue_from.sh <source run> <new run> <save steps>" >&2; exit 2; }
 for name in "$1" "$2"; do  # a run is one directory under runs/: no empty name, no path
   case $name in ''|.|..|*/*) echo "continue_from: '$name' is not a run name" >&2; exit 2;; esac
 done
-runs=${GRPO_PASSK_DATA:?source env.sh first}/runs
+runs=${GRPO_PASSK_DATA:?set GRPO_PASSK_DATA first}/runs
 src=$runs/$1/checkpoint-400 dst=$runs/$2/checkpoint-400 save=$3
 case $save in ''|*[!0-9]*|0*) echo "continue_from: <save steps> is a positive number, not '$save'" >&2; exit 2;; esac
 [ "$1" != "$2" ] || { echo "continue_from: the new run needs another name than '$1'" >&2; exit 2; }

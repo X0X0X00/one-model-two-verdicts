@@ -15,8 +15,8 @@ samples it uses pass@n (beyond_n is the share of such resamples: above 0.025 the
 None). Also reported: the smallest number of B samples whose pass@k reaches A's pass@1, and its tokens.
 Several tags per side are pooled (grpo_passk/pooling.py: seeds of one eval setting, n adds up). --reason and
 --direct are the old names of --a and --b. "all" gives the number counts the shares of --all-weights (default
-245 : 255, decision rule 1: token means, curves and differences); --all-weights problems gives the plain mean over
-the problems, as before 11/21.
+245 : 255 in token means, curves and differences); --all-weights problems gives the plain mean over the problems, as
+earlier versions of this script did.
 """
 import argparse
 import json

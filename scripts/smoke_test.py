@@ -1,14 +1,15 @@
 #!/usr/bin/env python
-"""Check the setup without touching a GPU. Source env.sh and run fetch_assets.py and make_split.py first.
+"""Check the setup without touching a GPU. Set PYTHONPATH and GRPO_PASSK_DATA (see README) and run fetch_assets.py
+and make_split.py first.
 
-1. versions, data, the non-thinking chat template, GRPOConfig defaults the plan overrides;
+1. versions, data, the non-thinking chat template, GRPOConfig defaults the main run overrides;
 2. two TRL GRPO steps on a tiny random Qwen3 with a reward that varies, so the loss and KL are real numbers;
 3. the project pipeline on that tiny model: train_grpo.py --cpu (rerun, config guard, logs, optimizer pruning) ->
    sample_eval.py / eval_run.py --backend hf -> passk_report.py (strict and lenient) -> plot_passk.py ->
    analyze_attempts.py -> push_hf.py --dry-run. base_logprob.py needs correct samples, which a random tiny model does
    not write; tests/test_misc_scripts.py covers it with a fake eval.
 
-vLLM generation is only imported here; it needs a GPU, so the pilot is its first real test.
+vLLM generation is only imported here; it needs a GPU, so the first GPU run is its first real test.
 """
 import json
 import math
@@ -32,7 +33,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = Path(os.environ["GRPO_PASSK_DATA"])
 MODEL = DATA / "models" / "Qwen3-0.6B"
 
-# GRPOConfig fields the plan relies on, and the value the proposal needs where TRL's default differs.
+# GRPOConfig fields the main run relies on, and the value it needs where TRL's default differs.
 PLAN = {
     "num_generations": 8,
     "epsilon": 0.2,
@@ -78,7 +79,7 @@ def check_config_fields():
     assert not missing, f"GRPOConfig has no {missing}"
     for k, want in PLAN.items():
         default = fields[k].default
-        print(f"  {k:24} default {default!r:12} plan {want!r}{'' if default == want else '  <- must be set'}")
+        print(f"  {k:24} default {default!r:12} needed {want!r}{'' if default == want else '  <- must be set'}")
 
 
 def make_tiny(tok, tmp):

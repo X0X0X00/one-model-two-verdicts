@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""The paper's tables T1-T3 and TA1-TA4 as booktabs LaTeX (plan A15).
+"""The paper's tables T1-T3 and TA1-TA4 as booktabs LaTeX.
 
 python scripts/paper_tables.py [--input-dir $GRPO_PASSK_DATA/analysis/paper] [--layout auto|paper|fix] [--evals DIR]
     [--out-dir docs/paper/generated/tables]
@@ -26,19 +26,24 @@ pn = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(pn)
 
 TOKEN = re.compile(r"@([A-Za-z]+)")
-# which queued experiment produces a missing report (plan_final.json experiments; tmp/paper_wf/STATUS.md)
+# the runs or analysis behind a report, printed after the report name in its pending cell
 SOURCE_LABEL = [
-    ("passk_reason_t1_n256", "R04/R05"), ("passk_reason_t1", "R04"), ("seeds_reason_t1", "R04"),
-    ("passk_direct_t1", "R04"), ("seeds_direct_t1", "R04"), ("passk_reason_adversarial", "R04"),
-    ("seeds_reason_late", "R01/R13"), ("seeds_reason_200to400", "R01"), ("seeds_direct_late", "R07"),
-    ("passk_cap128", "R06"), ("len128_answers", "R06"), ("trend_cap", "R06"), ("cap_arms", "R06"),
-    ("passk_cap2048", "X1/X7"), ("passk_q17", "R03"), ("seeds_q17", "R03"), ("passk_base_controls", "R11"),
-    ("passk_vs_base", "R10"), ("passk_vs_direct_base", "R10"), ("passk_base_hot", "R10"), ("passk_t12", "R10"),
-    ("passk_reason_n256", "A03"), ("passk_direct_n256", "R07/R12"), ("search_decompose", "A05"),
-    ("search_diversity", "A06"), ("nll_report", "R14"), ("target_swap", "R18"), ("transition_split", "A10"),
-    ("reach_", "R04"), ("confirmatory", "R01/R04/R07"), ("direct_shapes", "A12"), ("evals/q17", "R03"),
-    ("evals/dapo", "R05"), ("evals/len", "R06"), ("evals/base-persist", "R11"), ("evals/base-shot", "R11"),
-    ("evals/base-t0", "R10"), ("evals/base-greedy", "R10"),
+    ("passk_reason_t1_n256", "T 1.0 evals"), ("passk_reason_t1", "T 1.0 evals"), ("seeds_reason_t1", "T 1.0 evals"),
+    ("passk_direct_t1", "T 1.0 evals"), ("seeds_direct_t1", "T 1.0 evals"),
+    ("passk_reason_adversarial", "T 1.0 evals"), ("seeds_reason_late", "long runs"),
+    ("seeds_reason_200to400", "long runs"), ("seeds_direct_late", "answer-only long runs"),
+    ("passk_cap128", "token-cap runs"), ("len128_answers", "token-cap runs"), ("trend_cap", "token-cap runs"),
+    ("cap_arms", "token-cap runs"), ("passk_cap2048", "token-cap runs"), ("passk_q17", "Qwen3-1.7B runs"),
+    ("seeds_q17", "Qwen3-1.7B runs"), ("passk_base_controls", "base prompt controls"),
+    ("passk_vs_base", "decoding controls"), ("passk_vs_direct_base", "decoding controls"),
+    ("passk_base_hot", "decoding controls"), ("passk_t12", "decoding controls"),
+    ("passk_reason_n256", "n 256 single evals"), ("passk_direct_n256", "answer-only long runs and knobs"),
+    ("search_decompose", "search decomposition"), ("search_diversity", "search diversity"),
+    ("nll_report", "base NLL"), ("target_swap", "target-swap twins"), ("transition_split", "transition table"),
+    ("reach_", "T 1.0 evals"), ("confirmatory", "long runs and T 1.0 evals"), ("direct_shapes", "answer-only shapes"),
+    ("evals/q17", "Qwen3-1.7B runs"), ("evals/dapo", "dapo runs"), ("evals/len", "token-cap runs"),
+    ("evals/base-persist", "base prompt controls"), ("evals/base-shot", "base prompt controls"),
+    ("evals/base-t0", "decoding controls"), ("evals/base-greedy", "decoding controls"),
 ]
 
 
@@ -119,7 +124,7 @@ def t1(b):
                "for pass@1; 'ahead / behind' = K / k: the model certified ahead at every k <= K and the base certified "
                "ahead from k on (simultaneous band, k <= n/2; 'none' if never); gained / lost at matched pooled n, base "
                "rows give the split-half noise floor; cut = share of samples cut by the token cap. 'all seeds' rows: "
-               "ranges over training seeds at n 256 (decision rule 4).", sep="2.5pt")
+               "ranges over training seeds at n 256.", sep="2.5pt")
     nc = len(cols)
 
     def pooled(label, m, st="Four", base=False, n="2048"):
@@ -212,7 +217,7 @@ def t2(b):
                "candidates per sample, tokens per candidate (ratio of means), hit rate of the first candidate, "
                "P(some candidate hits), P(correct | hit), P(correct | finished), share cut by the cap; across 256 "
                "samples: distinct candidates and entropy (nats) of the first candidate; S = target sensitivity from "
-               "the target-swap twins (R18). Lenient score.")
+               "the target-swap twins. Lenient score.")
     nc = len(cols)
 
     def row(label, t):
@@ -233,7 +238,7 @@ def t2(b):
     for label, t in T2_DIRECT:
         L.append(row(label, t))
     block(L, "Qwen3-1.7B", nc)
-    for label, t in T2_Q17:   # R03: search_decompose on the 1.7B samples; the diversity and swap columns were not run
+    for label, t in T2_Q17:   # search_decompose on the 1.7B samples; the diversity and swap columns were not run
         c = camel(t)
         L.append(b.row(label, [f"@Cands{c}", "--", f"@FirstHitRate{c}", f"@PHit{c}", f"@Selection{c}", f"@CorrFin{c}",
                                f"@TruncSearch{c}", "--", "--", "--"]))
@@ -355,7 +360,7 @@ def ta1(b):
     elif all(b.status_of(n) != "pending" for n in lifts):
         own = ["nOwnCovChangeDirThreeStr", "nOwnCovChangeDirSOneThreeStr"]
         if any(b.status_of(n) == "pending" for n in own):
-            h5 = r"lift below 2; own-null coverage \pending{A03}"
+            h5 = r"lift below 2; own-null coverage \pending{missing}"
         elif all(b.value(n)[1] and b.value(n)[1][0] > 0 for n in own):
             h5 = ("refuted: lift below 2, but own-null coverage grows (@OwnCovChangeDirThreeStr "
                   "@OwnCovChangeDirThreeStrCI; @OwnCovChangeDirSOneThreeStr @OwnCovChangeDirSOneThreeStrCI)")
@@ -415,7 +420,7 @@ def ta2(b):
 
 def ta3(b):
     cols = ["endpoint (4-number, lenient)", "$S$", "seed mean [seed-level CI]", "$p$", "Holm $p$"]
-    L = header(cols, "lrlrr", font=r"\scriptsize", intro="TA3 the nine confirmatory endpoints of decision rule 8 (seed-level p = max of the "
+    L = header(cols, "lrlrr", font=r"\scriptsize", intro="TA3 the nine confirmatory endpoints (seed-level p = max of the "
                "combined and the seeds-only t test; Holm over the nine at 0.05), and the eval-seed dispersion test.")
     for label, short in pn.CONF.items():
         L.append(b.row(label, [f"@Conf{short}S", f"@Conf{short} @Conf{short}CI", f"@Conf{short}P",
@@ -436,8 +441,8 @@ def ta3(b):
 def ta4(b):
     from grpo_passk.paper import camel
     cols = ["", "extractor", "cand.", "1st hit", "P(hit)", "no cand.", "P(c$\\mid$fin.)"]
-    L = header(cols, "llrrrrr", "TA4 extractor v1 (proposal) against v2 (chains), 4-number problems; and the "
-               "human validation of plan A11 (two blind annotators and an adjudicated sheet, 120 traces).")
+    L = header(cols, "llrrrrr", "TA4 extractor v1 against v2 (chains), 4-number problems; and the human "
+               "validation (two blind annotators and an adjudicated sheet, 120 traces).")
     for label, t in (("Base", "base"), ("GRPO seed 0, step 400", "main-400"), ("GRPO seed 1, step 400", "main-s1-400"),
                      ("Answer-only GRPO, step 400", "direct-400")):
         c = camel(t)
@@ -451,11 +456,11 @@ def ta4(b):
                               ("v2", "", r"incl.\ step chains")):
             L.append(b.row(label if ver == "v1" else "",
                            [ver, rf"\multicolumn{{5}}{{l}}{{@AnnPrec{m}{vn} / @AnnRec{m}{vn} (@AnnRefCands{m}{vn} "
-                                 rf"{what})}}"], note="A11: adjudicated sheet", span=6))
+                                 rf"{what})}}"], note="adjudicated sheet", span=6))
     L.append(b.row(r"Cohen's $\kappa$, two annotators",
                    [r"\multicolumn{6}{l}{any hit @AnnKappaAnyHit, false success @AnnKappaFalseSucc, "
                     r"$\ge$2 cand.\ @AnnKappaMTwo; candidate-set $F_1$ @AnnCandFOne}"],
-                   note="A11: needs both annotators' sheets", span=6))
+                   note="needs both annotators' sheets", span=6))
     return footer(L)
 
 

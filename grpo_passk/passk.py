@@ -1,4 +1,4 @@
-"""pass@k from per-problem correct counts, and the paired statistics of the evaluation plan.
+"""pass@k from per-problem correct counts, and the paired statistics that compare two models.
 
 counts[i] is c_x, the number of correct samples out of n for problem i. Every comparison between two models is paired:
 both arrays list the same problems in the same order, and every model is resampled with the same bootstrap indices.
@@ -15,8 +15,9 @@ and band_ranges() says what the band certifies: the k ranges where it has the mo
 The eval set doubled the 4-number stratum (500 problems where the proportional draw gives 255), so a plain mean over
 all problems is not the average problem. stratum_weights() gives each number count its share; with stratified
 bootstrap indices every resample keeps the stratum sizes, so resample_means() and bootstrap_ci() take these weights.
-Decision rule 1 allows an "all" number only reweighted to 245 : 255 (ALL_SHARES); mask_weights() gives the weights of
-a stratum mask (None within one number count) and wmean() the weighted mean, for every report script.
+By default (and in the paper) an "all" number is reweighted to 245 : 255 (ALL_SHARES); --all-weights problems gives
+the plain mean. mask_weights() gives the weights of a stratum mask (None within one number count) and wmean() the
+weighted mean, for every report script.
 """
 import argparse
 from fractions import Fraction
@@ -209,7 +210,7 @@ def stratum_weights(groups, shares=None):
     return w
 
 
-ALL_SHARES = {3: 245, 4: 255}  # decision rule 1: "all" gives the number counts the shares of the proportional draw
+ALL_SHARES = {3: 245, 4: 255}  # "all" gives the number counts the shares of the proportional draw
 
 
 def parse_shares(text):
@@ -234,14 +235,14 @@ def shares_arg(text):
         raise argparse.ArgumentTypeError(str(e)) from None
 
 
-ALL_WEIGHTS_HELP = ("number count:share of every 'all' number (default 3:245,4:255, the proportional draw; decision "
-                    "rule 1); 'problems' weighs every problem the same, as this script did before 11/21")
+ALL_WEIGHTS_HELP = ("number count:share of every 'all' number (default 3:245,4:255, the proportional draw); "
+                    "'problems' weighs every problem the same, as earlier versions of this script did")
 
 
 def mask_weights(n_nums, mask=None, shares=ALL_SHARES):
     """Weights (summing to 1) of the problems in mask, or None when they all weigh the same: a mask that holds several
-    number counts (the "all" stratum) gives each count its share (decision rule 1); within one count, and with shares
-    None, every problem weighs the same."""
+    number counts (the "all" stratum) gives each count its share; within one count, and with shares None, every
+    problem weighs the same."""
     groups = np.asarray(n_nums) if mask is None else np.asarray(n_nums)[np.asarray(mask, dtype=bool)]
     if shares is None or len(np.unique(groups)) < 2:
         return None

@@ -19,10 +19,10 @@ least once in the n samples (breadth by coverage), the truncated share and mean 
 n_attempts) and P(some candidate hits) when --attempts-dir holds <tag>.npz of scripts/analyze_attempts.py; with
 --answers, distinct final answers per problem among the n samples (extractor-free breadth, from samples.jsonl.gz;
 comparable only at the same n; attempts.final_answer_strings: the strict final answer with all whitespace removed,
-the definition of decision rule 6 that direct_shapes.py and search_diversity.py share; before 11/21 this script
-collapsed whitespace instead of removing it). "all" gives the number counts the shares of --all-weights (default
-245 : 255, decision rule 1; the median is the weighted median); counts are not reweighted. Tags on a subset of
-problems or on another problem file are listed as skipped.
+the definition that direct_shapes.py and search_diversity.py share; an earlier version of this script collapsed
+whitespace instead of removing it). "all" gives the number counts the shares of --all-weights (default 245 : 255; the
+median is the weighted median); counts are not reweighted. Tags on a subset of problems or on another problem file are
+listed as skipped.
 
 The primary series of a run is its evals at --temperature (0.6), eval seed --eval-seed (0), n --n (256), the run's
 training token cap (or --eval-cap) and its prompt style; the other evals of a checkpoint (eval seeds, other caps or

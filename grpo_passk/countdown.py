@@ -4,7 +4,7 @@ Two main prompt styles. "reason" (the default) asks for step-by-step work before
 ~300 tokens and tries several candidate expressions. "direct" was the first prompt: in non-thinking mode the model
 ignores "Think briefly" and writes a bare ~20-token answer, so it is a one-shot guess (a cheap contrast condition).
 The wording is fragile: a variant of "reason" that ended with "end your reply with the final expression ... (no "=",
-no LaTeX)" made the model skip the reasoning (~18 tokens, CPU probe 11/07). Do not reword a prompt without a probe.
+no LaTeX)" made the model skip the reasoning (~18 tokens in a CPU probe). Do not reword a prompt without a probe.
 
 Two more styles are prompt controls for the base model: can an instruction or one worked example, without any weight
 update, make it search longer and answer only after a checked candidate? "persist" is "reason" plus one sentence (keep
@@ -36,7 +36,7 @@ from pathlib import Path
 import pyarrow.parquet as pq
 
 COUNTDOWN_PARQUET = "data/countdown/data/train-00000-of-00001.parquet"  # relative to $GRPO_PASSK_DATA
-# GRPO_PASSK_EVAL_SPLIT points every script at another problem file (the fresh confirmation split, 11/24); unset, the
+# GRPO_PASSK_EVAL_SPLIT points every script at another problem file (the fresh confirmation split); unset, the
 # fixed split. The guard in fixed_split_only() then compares against that file, so indices never cross splits.
 EVAL_SPLIT = Path(os.environ.get("GRPO_PASSK_EVAL_SPLIT")
                   or Path(__file__).resolve().parent.parent / "splits" / "countdown_eval.jsonl")
